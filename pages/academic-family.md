@@ -1,16 +1,16 @@
 ---
-title: Group members
+title: Advised Students
 ---
 
-People who have been affiliated and supported by my funding. 
+Students I have advised or co-advised.
 
-# Current Members
+# Current Students
 
-## PhD Students:
+## PhD Students
 
 1. [Yu Cong](https://talldoor.uk/about.html)
 
-## Masters Students:
+## Masters Students
 
 1. Fu Chen
 2. Quanmeng Jiang
@@ -18,7 +18,7 @@ People who have been affiliated and supported by my funding.
 4. [Yike Chen](https://stargazer-cyk.github.io/)
 5. Yajie Zhao
 
-# Previous Members
+# Alumni
 
 ## Undergraduate Students
 
@@ -26,6 +26,7 @@ People who have been affiliated and supported by my funding.
 2. [Ke Shi](https://keshi.pro/). Undergrad. Now Master student at USTC.
 
 ## Masters Students
-3. Dongyu Lv: Graduated 2025. Now at 美团. 
-4. Tianqi Song: Graduated 2025. 
+
+3. Dongyu Lv: Graduated 2025. Now at 美团.
+4. Tianqi Song: Graduated 2025.
 5. [Jianbo Wang](https://github.com/wangchienbo): Graduated 2025.

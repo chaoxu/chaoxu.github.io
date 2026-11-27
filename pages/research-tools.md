@@ -26,14 +26,10 @@ Write everything down.
 
 尽量不要花时间在排版上。在做最终version之前，排版是没有意义的。
 
-# 参考文献 （组里的图书馆）
+# 参考文献
 
-使用[Zotero](https://www.zotero.org/)做参考文献的整理。组里有自己的Zotero group, 加入之后可以看到我们组里的所有参考文献，还包括一些书籍，算是我们自己的线上图书馆了。
+使用[Zotero](https://www.zotero.org/)做参考文献与电子书的整理。
 
 # 远程协作
 
-我们组的远程合作和当地合作应该都很多。为此应该准备好非常支持远程合作的工具。
-
-其中我们有个自己的[coauthor](https://coauthor.tcsuestc.com/), [coauthor这里我写了个介绍](https://coauthor.tcsuestc.com/Public/m/MnXmhH8mXXhiYwDFn)。
-
-有个ipad之类的工具，在上面用apple pencil做个白板还是非常高效的。我本人用Notability做notes和弄画板。
+有个iPad之类的工具，在上面用Apple Pencil做个白板还是非常高效的。我本人用Notability做notes和弄画板。
