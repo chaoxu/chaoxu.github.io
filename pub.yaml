@@ -25,6 +25,7 @@ venues:
   ISAAC: International Symposium on Algorithms and Computation
   ECAI: European Conference on Artificial Intelligence
   TCS: Theoretical Computer Science
+  ToN: IEEE Transactions on Networking
 
 people:
   Chao Xu: https://chaoxu.prof
@@ -72,7 +73,7 @@ people:
   Yike Chen: https://stargazer-cyk.github.io/
   Yu Cong: https://talldoor.uk/about.html
   Yi Zhou: https://joey001.github.io/index_en/
-  Zhang-hua Fu: https://sse.cuhk.edu.cn/en/faculty/fuzhanghua
+  Zhang-Hua Fu: https://sse.cuhk.edu.cn/en/faculty/fuzhanghua
 
 types:
   conference: Conference Publications
@@ -100,6 +101,15 @@ types:
 # conference publications
 
 ---
+id: destroy-densest-subgraph
+title: How to Destroy the Densest Subgraph in Large Networks? An Exact Algorithmic Study
+type: conference
+show: []
+year: 2027
+bib: AAAI 2027
+authors: [Chenghao Zhu, Yi Zhou, Chao Xu, Zhang-Hua Fu]
+
+---
 id: unimodal-k-median
 title: "[Unimodal-Cost $k$-Median on a Line](https://doi.org/10.4230/LIPIcs.ESA.2026.79)"
 type: conference
@@ -113,7 +123,7 @@ abstract: >
 
 ---
 id: cart-mae-categorical
-title: Binary Split Categorical Feature with Mean Absolute Error Criteria in CART
+title: "[Binary Split Categorical Feature with Mean Absolute Error Criteria in CART](https://doi.org/10.1609/aaai.v40i33.40020)"
 type: conference
 show: [d]
 year: 2026
@@ -138,24 +148,35 @@ abstract: >
 ---
 id: milk
 show: [d]
-title: Exact Algorithms for Low-Capacity Multi-Depot Vehicle Routing with Restocking
+title: "[Exact Algorithms for Low-Capacity Multi-Depot Vehicle Routing with Restocking](https://doi.org/10.4230/LIPIcs.ISAAC.2026.61)"
 authors: [Chao Xu, Yichen Yang, Qian Zhang]
 type: conference
 pub: ISAAC
 year: 2026
-bib: ISAAC 2026, LIPIcs 399, Article 20
+bib: ISAAC 2026, LIPIcs 399, Article 61
 abstract: >
   We study metric multi-depot vehicle routing with restocking. A single vehicle starts and ends at a designated depot, may replenish at any depot, and must serve every customer. We focus on capacities $Q\in\{1,2\}$ and parameterize by the number of depots $k$.
   For capacity $1$, we give deterministic fixed-parameter algorithms for directed and undirected metrics. For undirected capacity $2$, we give a deterministic algorithm that is polynomial for every fixed $k$ under arbitrary metric costs, and a randomized fixed-parameter algorithm when costs are polynomially bounded integers. For directed capacity $2$, we prove W[1]-hardness in $k$ and polynomial-time equivalence to min-cost exact matching for every fixed $k\geq2$. With polynomially bounded integer costs, the latter equivalence is to exact matching and yields a randomized polynomial-time algorithm for fixed $k$. The algorithms use block-structured integer programming, representative-family dynamic programming, constrained $T$-joins, and matching with parity or balance constraints.
 
 ---
+id: matroid-intersection-lp-gap
+title: "An Improved Integrality-Gap Bound for the Weighted $k$-Matroid Intersection LP"
+type: conference
+show: []
+year: 2026
+bib: IJTCS-FAW 2026
+authors: [Yu Cong, Chao Xu, Yajie Zhao]
+abstract: >
+  The weighted $k$-matroid intersection problem asks for a maximum-weight set that is independent in each of $k$ matroids on a common ground set. The natural LP relaxation optimizes over the intersection of the $k$ matroid independent set polytopes. It is conjectured that this LP has integrality gap at most $k-1$. The conjecture is known for $k\le 3$, but for $k\ge 4$ the best general upper bound was $k$. We improve this bound to $k-1+1/k$. More generally, we prove that the natural LP of a $p$-matchoid has integrality gap at most $p-1+1/p$, with a deterministic LP-relative algorithm attaining the same factor. The matchoid extension resolves the $p$-matchoid part of a conjecture of Lee, Sviridenko, and Vondrák; projective planes give explicit tight instances whenever one of order $p-1$ exists.
+
+---
 id: graph-ride
-title: An Optimal Algorithm for the Stacker Crane Problem on Fixed Topologies
+title: "[An Optimal Algorithm for the Stacker Crane Problem on Fixed Topologies](https://doi.org/10.4230/LIPIcs.ISAAC.2025.18)"
 type: conference
 show: [d]
 year: 2025
 selected: true
-bib: ISAAC 2025
+bib: ISAAC 2025, LIPIcs 359, Article 18
 authors: [Yike Chen, Ke Shi, Chao Xu]
 abstract: >
   The Stacker Crane Problem (SCP) is a variant of the Traveling Salesman Problem. In SCP, 
@@ -170,7 +191,7 @@ abstract: >
 
 ---
 id: ecai-submodular
-title: Efficient Branch-and-Bound for Submodular Function Maximization under Knapsack Constraint
+title: "[Efficient Branch-and-Bound for Submodular Function Maximization under Knapsack Constraint](https://doi.org/10.3233/FAIA250896)"
 type: conference
 show: []
 year: 2025
@@ -189,7 +210,7 @@ abstract: >
 
 ---
 id: incentive-allocation
-title: Large-Scale Trade-Off Curve Computation for Incentive Allocation with Cardinality and Matroid Constraints
+title: "[Large-Scale Trade-Off Curve Computation for Incentive Allocation with Cardinality and Matroid Constraints](https://doi.org/10.24963/ijcai.2025/287)"
 type: conference
 show: []
 year: 2025
@@ -232,6 +253,8 @@ show: []
 year: 2024
 bib: COCOON 2024
 authors: [Rufan Bai, Chao Xu, Chenyang Xu, Ruilong Zhang]
+notes:
+  - The [journal version](#network-security-games-journal) appeared in IEEE Transactions on Networking.
 abstract: >
   In classic security games on the graph with contagious attacks, there is a defender
   and an attacker. The defender first distributes defending resources to the nodes of
@@ -262,7 +285,7 @@ abstract: >
 
 ---
 id: nested-ticketing
-title: Nested and Interlaced Ticketing for Multiple Travelers
+title: Nested and Interleaved Ticketing for Multiple Travelers
 type: conference
 show: [d]
 year: 2024
@@ -404,7 +427,7 @@ abstract: >
 
 ---
 id: multicritera-cuts
-title: Multicritera Cuts and Size-Constrained $k$-cuts in Hypergraphs
+title: Multicriteria Cuts and Size-Constrained $k$-cuts in Hypergraphs
 authors: [Calvin Beideman, Karthekeyan Chandrasekaran, Chao Xu]
 type: conference
 pub: RANDOM
@@ -417,7 +440,7 @@ abstract: >
     and size-constrained min-$k$-cut in hypergraphs.
 
     1. For an $r$-rank $n$-vertex hypergraph endowed with $t$ hyperedge-cost functions, we
-    show that the number of multiobjective min-cuts is $O(r2^{tr}n^{3t−1})$. In particular, this
+    show that the number of multiobjective min-cuts is $O(r2^{tr}n^{3t-1})$. In particular, this
     shows that the number of parametric min-cuts in constant rank hypergraphs for a constant
     number of criteria is strongly polynomial, thus resolving an open question by
     Aissi, Mahjoub, McCormick, and Queyranne (Math Programming, 2015). In addition,
@@ -425,8 +448,8 @@ abstract: >
     pareto-optimal cuts in strongly polynomial-time.
 
     2. We also address node-budgeted multiobjective min-cuts: For an $n$-vertex hypergraph endowed
-    with t vertex-weight functions, we show that the number of node-budgeted multiobjective min-cuts
-    is $O(r2^{r}nt+2)$, where $r$ is the rank of the hypergraph, and the number of node-budgeted
+    with $t$ vertex-weight functions, we show that the number of node-budgeted multiobjective min-cuts
+    is $O(r2^{r}n^{t+2})$, where $r$ is the rank of the hypergraph, and the number of node-budgeted
     $b$-multiobjective min-cuts for a fixed budget-vector $b$ is $O(n^2)$.
 
     3. We show that min-$k$-cut in hypergraphs subject to constant lower bounds on part sizes is
@@ -488,7 +511,7 @@ year: 2018
 notes:
   - The [journal version](#hypergraph-k-cut-journal) was serialized in Mathematical Programming. 
 abstract: >
-    In the hypergraph $k$-cut problem, the input is a hypergraph, and the goal is to find a smallest subset of hyperedges whose removal ensures that the remaining hypergraph has at least $k$ connected components. This problem is known to be at least as hard as the densest $k$-subgraph problem when k is part of the input ([Chekuri-Li, 2015](http://chekuri.cs.illinois.edu/papers/hypergraph-kcut.pdf)). We present a randomized polynomial time algorithm to solve the hypergraph $k$-cut problem for constant $k$.
+    In the hypergraph $k$-cut problem, the input is a hypergraph, and the goal is to find a smallest subset of hyperedges whose removal ensures that the remaining hypergraph has at least $k$ connected components. This problem is known to be at least as hard as the densest $k$-subgraph problem when $k$ is part of the input ([Chekuri-Li, 2015](https://doi.org/10.4086/toc.2020.v016a014)). We present a randomized polynomial time algorithm to solve the hypergraph $k$-cut problem for constant $k$.
 
     Our algorithm solves the more general hedge $k$-cut problem when the subgraph induced by every hedge has a constant number of connected components. In the hedge $k$-cut problem, the input is a hedgegraph specified by a vertex set and a disjoint set of hedges, where each hedge is a subset of edges defined over the vertices. The goal is to find a smallest subset of hedges whose removal ensures that the number of connected components in the remaining underlying (multi-)graph is at least $k$.
 
@@ -524,7 +547,7 @@ pub: SODA
 year: 2017
 notes:
   - Not practical. [Discussion/implementation](https://gist.github.com/chaoxu/c9350bcdd4d7f44ca1a1d7e9c8c905d9).
-  - Please see the ***[journal version](#subset-sum-journal)*** instead of this one. It combines with [Subset Sum Made Simple](https://arxiv.org/abs/1807.08248), features an additional $\tilde{O}(u^{5/4})$ time algorithm, and a unified and simplfied presentation. 
+  - Please see the ***[journal version](#subset-sum-journal)*** instead of this one. It combines with [Subset Sum Made Simple](https://arxiv.org/abs/1807.08248), features an additional $\tilde{O}(u^{5/4})$ time algorithm, and a unified and simplified presentation. 
 abstract: Given a multiset $S$ of $n$ positive integers and a target integer $t$, the subset sum problem is to decide if there is a subset of $S$ that sums up to $t$. We present a new divide-and-conquer algorithm that computes all the realizable subset sums up to an integer $u$ in $\tilde{O}\left(\min\{n\sqrt{u},u^{4/3},\sigma\}\right)$, where $\sigma$ is the sum of all elements in $S$ and $\tilde{O}$ hides polylogarithmic factors. This result improves upon the standard dynamic programming algorithm that runs in $O(nu)$ time. To the best of our knowledge, the new algorithm is the fastest general algorithm for this problem. We also present a modified algorithm for cyclic groups, which computes all the realizable subset sums within the group in $\tilde{O}\left(\min\{n\sqrt{m},m^{5/4}\}\right)$ time, where m is the order of the group.
 
 ---
@@ -577,9 +600,22 @@ abstract: A closed curve in the plane is weakly simple if it is the limit (in th
 
 # journal publications
 ---
+id: network-security-games-journal
+title: "[Tractability of General Contagious Attacks: A Unified Fair Partition Framework for Network Security Games](https://doi.org/10.1109/TON.2026.3739620)"
+authors: [Rufan Bai, Chao Xu, Chenyang Xu, Ruilong Zhang]
+type: journal
+pub: ToN
+year: 2026
+show: []
+notes:
+  - An [extended abstract](#resource-limited-game) of this work appeared in COCOON 2024.
+abstract: >
+  In classic security games on the graph with contagious attacks, there is a defender and an attacker. The defender first distributes defending resources to the nodes of the graph, and each unit of defending resource incurs a cost. The attacker picks a node to attack to maximize the damage after the transmission of the attack. Generally, the attacker has two attack types, uniform attack and adaptive attack, where the uniform attacker attacks each node uniformly and the adaptive attacker can select one node to attack according to the defender’s strategy. The usual objective in the literature is to minimize the total loss of the defender, including the damage caused by the attacker and the paid cost. However, we notice that in many real-world applications, the defending resources are often limited, and the existing objective fails to capture these scenarios. The paper handles this issue by considering the resource-limited setting of the security game, where there is a given upper bound on the paid resource cost and the defender aims to minimize the caused damage without violating the resource cost constraint. We first discuss the hardness, proving that for both attack types, the problem is NP-hard on general graphs. We then present a polynomial-time algorithm for the case of binary trees, showing that optimal defense can be computed efficiently in this important graph class. Then we focus on bounded treewidth graphs, a well-known graph class that includes many common graphs. For a graph with $n$ vertices and treewidth $d$, the dynamic programming approach runs in $n^{O(d)}$ time for both attack types. Thus, the running time is polynomial in $n$ for every fixed $d$, although its exponent increases with the treewidth. The formal model analyzed here has unit defense thresholds and unlimited spread in its positive algorithmic results. In that setting, the adaptive and uniform objectives coincide with the largest-component and connected-pair objectives studied in the Critical Node Problem literature. Our contribution is therefore positioned as a security-game derivation of these objectives, hardness for every fixed finite spread level, and one boundary-state framework for fixed finite $\ell_p$ component-size objectives.
+
+---
 id: ttp-journal
 show: []
-title: "The traveling tournament problem: Improved algorithms based on cycle packing"
+title: "[The traveling tournament problem: Improved algorithms based on cycle packing](https://doi.org/10.1016/j.tcs.2025.115519)"
 authors: [Jingyang Zhao, Mingyu Xiao, Chao Xu]
 type: journal
 pub: TCS
@@ -629,7 +665,7 @@ notes:
 
 ---
 id: multicritera-cuts-journal
-title: Multicritera Cuts and Size-Constrained $k$-cuts in Hypergraphs
+title: Multicriteria Cuts and Size-Constrained $k$-cuts in Hypergraphs
 authors: [Calvin Beideman, Karthekeyan Chandrasekaran, Chao Xu]
 type: journal
 pub: MP
@@ -642,14 +678,14 @@ abstract: >
   We address counting and optimization variants of multicriteria global min-cut and size-constrained min-$k$-cut in hypergraphs.
 
   1. For an $r$-rank $n$-vertex hypergraph endowed with $t$ hyperedge-cost functions, we show that the number of multiobjective 
-  min-cuts is $O(r2^{tr}n^{3t−1})$. In particular, this shows that the number of parametric min-cuts in constant rank hypergraphs 
+  min-cuts is $O(r2^{tr}n^{3t-1})$. In particular, this shows that the number of parametric min-cuts in constant rank hypergraphs 
   for a constant number of criteria is strongly polynomial, thus resolving an open question by 
   Aissi et al. (Math Program 154(1–2):3–28, 2015). 
   In addition, we give randomized algorithms to enumerate all multiobjective min-cuts and all pareto-optimal cuts in 
   strongly polynomial-time.
 
   2. We also address node-budgeted multiobjective min-cuts: For an $n$-vertex hypergraph endowed with $t$ vertex-weight functions,
-  we show that the number of node-budgeted multiobjective min-cuts is $O(r2^{r}nt+2)$, where $r$ is the rank of the hypergraph, 
+  we show that the number of node-budgeted multiobjective min-cuts is $O(r2^{r}n^{t+2})$, where $r$ is the rank of the hypergraph, 
   and the number of node-budgeted $b$-multiobjective min-cuts for a fixed budget-vector $b\in\R^t_{\geq 0}$ is $O(n^2)$.
 
   3. We show that min-$k$-cut in hypergraphs subject to constant lower bounds on part sizes is solvable in polynomial-time 
@@ -722,7 +758,7 @@ abstract: >
     recursive tree packings [M. Thorup, Minimum $k$-way cuts via deterministic greedy tree packing,
     in Proceedings of the Fortieth Annual ACM Symposium on Theory of Computing, ACM, 2008, pp. 159--166].
 
-    In this paper we revisit properties of an LP relaxation for cͅut proposed by Naor and Rabani
+    In this paper we revisit properties of an LP relaxation for $k$-cut proposed by Naor and Rabani
     [Tree packing and approximating $k$-cuts, in Proceedings of the Twelfth Annual ACM-SIAM Symposium
     on Discrete Algorithms, Vol. 103, SIAM, Philadelphia, 2001, pp. 26--27], and analyzed in
     [C. Chekuri, S. Guha, and J. Naor, SIAM J. Discrete Math., 20 (2006), pp. 261--271].
@@ -780,7 +816,7 @@ notes:
 abstract: >
   Given a (multi) set $S$ of $n$ positive integers and a target integer $u$, the subset sum problem is 
   to decide if there is a subset of $S$ that sums up to $u$. We present a series of new algorithms that 
-  compute and return <emph>all</emph> the realizable subset sums up to the integer $u$ in 
+  compute and return <em>all</em> the realizable subset sums up to the integer $u$ in 
   $\tilde{O}(\min\{\sqrt{n}u,u^{5/4},\sigma\})$, where $\sigma$ is the sum of all elements of $S$ 
   and $\tilde{O}$ hides polylogarithmic factors. We also present a modified algorithm for integers 
   modulo $m$, which computes all the realizable subset sums modulo $m$ in $\tilde{O}(\min \{\sqrt{n}m,m^{5/4}\})$ time. 
@@ -886,11 +922,29 @@ abstract: >
   In the game of Graph Nim, players take turns removing one or more edges incident
   to a chosen vertex in a graph. The player that removes the last edge in the graph
   wins. A spider graph is a champion if it has a Sprague-Grundy number equal to the
-  number of edges in the graph. We investigate the the Sprague-Grundy numbers of
+  number of edges in the graph. We investigate the Sprague-Grundy numbers of
   various spider graphs when the number of paths or length of paths increase.
 
 
 # manuscripts
+
+---
+id: six-unit-square-cover
+title: '[The largest square covered by six unit squares](https://arxiv.org/abs/2612.22711)'
+authors: [Chao Xu, Yajie Zhao]
+type: manuscript
+show: []
+year: 2026
+bib: arXiv:2612.22711
+
+---
+id: surjective-labeling-multiplicity
+title: '[When multiplicity bounds make surjective labeling hard](https://hexagonmath.org/2611.01348)'
+authors: [Chao Xu]
+type: manuscript
+show: []
+year: 2026
+bib: hexagon:2611.01348
 
 ---
 id: turing-agent
@@ -1010,7 +1064,7 @@ bib: arXiv:2605.03431
 
 ---
 id: thesis
-show: [d,q]
+show: [d]
 title: Cuts and Connectivity in Graphs and Hypergraphs
 authors: [Chao Xu]
 type: thesis
