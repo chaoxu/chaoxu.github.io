@@ -929,6 +929,15 @@ abstract: >
 # manuscripts
 
 ---
+id: surjective-minimum-violation
+title: '[Surjective Minimum Violation on Posets](https://arxiv.org/abs/2612.24691)'
+authors: [Yu Cong, Chao Xu, Junran Yu]
+type: manuscript
+show: []
+year: 2026
+bib: arXiv:2612.24691
+
+---
 id: six-unit-square-cover
 title: '[The largest square covered by six unit squares](https://arxiv.org/abs/2612.22711)'
 authors: [Chao Xu, Yajie Zhao]
