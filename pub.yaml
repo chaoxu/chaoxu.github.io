@@ -936,6 +936,19 @@ type: manuscript
 show: []
 year: 2026
 bib: arXiv:2612.24691
+abstract: >
+  We study the surjective minimum violation problem on finite posets. Given a digraph
+  $D$ with nonnegative arc weights and a fixed finite poset $H$ on $h$ elements, the
+  objective is to find a surjective function $\phi$ from its vertex set to $H$ that
+  minimizes the total weight of arcs $uv$ with $\phi(u)\nleq\phi(v)$. For a poset $H$
+  with a greatest element $\top$, we establish a complexity dichotomy: if for every
+  $x<\top$ there is exactly one minimal element $a\le x$, we give a deterministic
+  combinatorial algorithm running in $O(m)+n^{O(h^2)}$ time, where $n$ and $m$ are the
+  numbers of vertices and arcs of $D$ respectively; otherwise the problem is NP-hard. A
+  symmetric dichotomy holds for posets with the least element and it can be extended to
+  preorders. As applications, we obtain polynomial-time algorithms for global linear
+  $k$-cut, global $k$-bicut, and global $k$-reach-cut for fixed $k$, as well as for
+  global directed multicut with any fixed loopless demand digraph.
 
 ---
 id: six-unit-square-cover
@@ -945,6 +958,19 @@ type: manuscript
 show: []
 year: 2026
 bib: arXiv:2612.22711
+abstract: >
+  Covering a square whose side length is slightly greater than an integer with unit
+  squares is a classical problem in discrete geometry. Four unit squares suffice to
+  cover a square of side length $2$, whereas nine are needed to cover a slightly larger
+  square if the covering squares must remain parallel to the target. We prove that six
+  unit squares cannot cover a square of side greater than $2$, even if each unit square
+  may rotate and translate freely. Together with Trevor Green's construction, our
+  result shows that exactly seven unit squares are needed to cover a square of side
+  length $2+\varepsilon$ for all sufficiently small $\varepsilon>0$. This confirms a
+  conjecture of Dósa, Lángi, and Tuza. Our proof combines a geometric case analysis
+  with computer-assisted verification. We reduce the problem to eleven possible
+  configurations, exclude nine using geometric inequalities, and rule out the remaining
+  two through three computer-assisted checks.
 
 ---
 id: surjective-labeling-multiplicity
