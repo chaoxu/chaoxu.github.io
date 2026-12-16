@@ -108,6 +108,25 @@ show: []
 year: 2027
 bib: AAAI 2027
 authors: [Chenghao Zhu, Yi Zhou, Chao Xu, Zhang-Hua Fu]
+abstract: >
+  As a way of measuring the graph cohesiveness, the densest subgraph problem (DSP) has
+  been widely studied over the past four decades. In many network applications, dense
+  subgraphs are used to detect undesirable structures such as a group of colluding
+  reviewers in the peer review system. To evaluate the robustness of the density-based
+  system, the question of how to destroy the densest subgraph with minimum cost is
+  introduced naturally. In particular, we study the $\tau$-Bounded-Density Edge
+  Deletion problem ($\tau$-BDED), which asks for the minimum number of edges to be
+  removed so that the density of the densest subgraph in the remaining graph is no more
+  than $\tau$, a given threshold. $\tau$ value; however, there is still a lack of
+  practical algorithms for general thresholds. In this paper, we fill this gap by
+  developing two algorithms with an exactness guarantee: a combinatorial algorithm
+  based on branch-and-bound and a mixed-integer programming algorithm based on the
+  duality of linear programming. We also study a novel preprocessing algorithm that
+  removes vertices and edges in linear time and without changing optimality. Extensive
+  experiments on real-world networks demonstrate the effectiveness of the proposed
+  approaches, especially the superiority of the MIP approach.The results also show that
+  preprocessing significantly reduces instance sizes, scaling the exact algorithms to
+  graphs with up to one million edges.
 
 ---
 id: unimodal-k-median
@@ -980,6 +999,17 @@ type: manuscript
 show: []
 year: 2026
 bib: hexagon:2611.01348
+abstract: >
+  In valued constraint satisfaction on two labels, Matl and Živný proved that
+  surjective tractability is equivalent to tractability under every fixed system of
+  lower bounds on label counts, and asked whether this holds on larger domains. A
+  single symmetric binary cost on labels 0 through 9 taking values 0 and 1, with zero
+  diagonal and connected zero-cost graph, answers their question negatively unless P =
+  NP. Under nonnegative rational weights, minimum-cost surjective labeling is solvable
+  in polynomial time using label replacements and polynomially many branches, each
+  solved by a minimum s-t cut. For the same cost, lower bounds of six on 0, 1, 2, 3,
+  two on 6, and one elsewhere make it NP-complete to decide whether some feasible
+  labeling costs at most a given rational, by reduction from classical Max Cut.
 
 ---
 id: turing-agent
@@ -989,6 +1019,30 @@ type: manuscript
 show: []
 year: 2026
 bib: arXiv:2611.21299
+abstract: >
+  Large language models (LLMs) are rapidly advancing mathematical discovery, moving
+  beyond benchmark-level problem solving to tackle frontier research problems. This
+  progress is ushering mathematics into an era of proof abundance, raising a
+  fundamental challenge: how can we ensure the correctness of the ever-growing volume
+  of AI-generated proofs and transform them into trustworthy, machine-verified
+  mathematical knowledge? We introduce Turing Agent, an agent harness designed to
+  orchestrate end-to-end formal verification of research-level mathematics. Its
+  wo-scale architecture integrates theorem formalization and proof formalization
+  agents, empowered by structured proof decomposition, parallel verification,
+  accumulated proof experience, and selective semantic review. Leveraging our
+  collaborations with theoretical computer science (TCS) researchers, we focus our
+  evaluation on TCS, a particularly demanding domain characterized by intricate
+  quantification, complex dependencies, and stringent semantic requirements. Against
+  direct generation and general-purpose coding harnesses, including Codex CLI and
+  Claude Code, Turing Agent achieves approximately 57-62% faithful formalization
+  success on Formal TCS Bench and 83% overall pass@1 on a TCS-focused subset of
+  RLMEval, using GLM-5.3 and DeepSeek-V4-Pro. Notably, Turing Agent, built on DeepSeek,
+  successfully completes the formal verification of three previously unresolved TCS
+  tasks from OpenAI's October 2026 collection. One particularly challenging TCS problem
+  required about a hundred formally verified auxiliary claims. Moreover, by actively
+  exploring and refining the formalization process, Turing Agent can uncover simpler
+  alternative proofs, expose unnecessary dependencies in original proofs, and generate
+  reusable mathematical knowledge as a byproduct of verification.
 
 ---
 id: submodular-5-partition
@@ -998,6 +1052,13 @@ type: manuscript
 show: []
 year: 2026
 bib: arXiv:2611.21187
+abstract: >
+  Given a real-valued submodular function on a finite ground set, the minimum
+  $k$-partition problem asks for a partition into $k$ nonempty parts minimizing the sum
+  of their function values. We give a polynomial-time algorithm for $k=5$. The idea
+  follows directly from the previous $k=4$ result, where there is precisely one
+  obstruction for generalizing it to $k=5$. We show the special case can be handled by
+  reasoning about a restricted family of $3$-partitions.
 
 ---
 id: cogirth-strength-rank-reduction
@@ -1007,6 +1068,29 @@ type: manuscript
 show: []
 year: 2026
 bib: arXiv:2611.19447
+abstract: >
+  In the rank-$p$ reduction problem, we are given a matroid with nonnegative element
+  weights and seek a minimum-weight set of elements whose deletion lowers the rank by
+  at least $p$. For graphic matroids, this is the minimum $(p+1)$-cut problem. Chekuri,
+  Quanrud, and Xu developed a tree-packing algorithm for minimum $k$-cut, which relies
+  on the fact that the minimum cut of a graph is at most twice its strength, the value
+  of a maximum fractional packing of spanning trees. We generalize this approach from
+  graphs to matroids. The matroid analogue of the minimum cut is the cogirth, the
+  minimum weight of a cocircuit, and the analogue of graph strength is matroid
+  strength, the value of a maximum fractional packing of bases. We show that if every
+  matroid in a deletion-closed class has cogirth at most $d$ times its strength, then
+  for every $p$, the natural linear programming relaxation of rank-$p$ reduction is
+  within a factor of $d$ of the optimum. As a result, repeatedly deleting a
+  minimum-weight cocircuit gives a $d$-approximation, and an optimal solution can be
+  found deterministically in $n^{(2d-1)p+O(1)}$ time on $n$ elements. For graphs, $d=2$
+  and our framework specializes to the tree-packing approach. As applications, we bound
+  the cogirth-strength ratio for two broad classes, and both bounds are tight. For
+  quasi-graphic matroids, which include graphic, bicircular, frame, and lifted-graphic
+  matroids, the ratio is at most $2$ for all weights, giving a $2$-approximation and an
+  exact $n^{3p+O(1)}$-time algorithm. For $(k,\ell)$-count matroids of hypergraphs with
+  $0\le \ell\le k$ and edge size at most $s$, the ratio is at most $ks$ under unit
+  weights. This gives a $ks$-approximation and an exact $n^{(2ks-1)p+O(1)}$-time
+  algorithm for unweighted rank-$p$ reduction.
 
 ---
 id: all-minimum-submodular-cuts
@@ -1016,6 +1100,13 @@ type: manuscript
 show: []
 year: 2026
 bib: arXiv:2611.08253
+abstract: >
+  We compute Cunningham's canonical decomposition of a symmetric submodular function on
+  $n$ elements in $O(n^3)$ time. The decomposition represents all minimum cuts in
+  linear space. For the pair $s,t$ produced by Queyranne's algorithm, we construct in
+  $O(n^2)$ time a digraph representing exactly the minimum $st$-cuts of the function.
+  Using this construction in Chekuri and Xu's decomposition algorithm gives the cubic
+  bound.
 
 ---
 id: destroying-rigidity
@@ -1025,6 +1116,19 @@ type: manuscript
 show: []
 year: 2026
 bib: arXiv:2610.38396
+abstract: >
+  Rigidity and global rigidity are fundamental graph properties in discrete geometry,
+  with applications to structural engineering and network localization. In two
+  dimensions, both admit combinatorial characterizations in terms of the rigidity
+  matroid and graph connectivity. We study the computational complexity of finding
+  minimum-cost sets of edges or vertices whose deletion destroys either property in a
+  finite simple graph. With unit costs, we give deterministic polynomial-time
+  algorithms for edge deletion destroying global rigidity and vertex deletion
+  destroying either property. We prove that edge deletion destroying rigidity is
+  NP-hard and that, with positive integer costs, all four problems are NP-hard. These
+  results resolve, in dimension two, the open questions on recognizing robustness under
+  edge and vertex deletions posed by Jordán and Whiteley (2017), as well as the minimum
+  edge-deletion problem for rigidity recorded in EGRES Open.
 
 ---
 id: group-labeled-matroid-bases
@@ -1034,6 +1138,18 @@ type: manuscript
 show: []
 year: 2026
 bib: arXiv:2610.32798
+abstract: >
+  Let $M$ be a matroid, let $\ell:E(M)\to G$ be a labeling of its elements by an
+  abelian group, and let $F\subseteq G$ be finite. A base is $F$-avoiding if the label
+  sum of its elements is not in $F$. We prove that, for arbitrary costs, a min-cost
+  $F$-avoiding base can be obtained from any min-cost base using at most $|F|$
+  exchanges. This resolves the weighted proximity conjecture by Hörsch, Imolay,
+  Mizutani, Oki, and Schwarcz. Our main technical tool is to replace the assumption of
+  Schrijver--Seymour Conjecture in Liu and Xu's earlier work with Kemperman--Scherk
+  Theorem. The proximity theorem combined with approaches in earlier work gives an FPT
+  algorithm that finds a min-cost $F$-avoiding base parameterized by $|G|$. We
+  additionally give an FPT algorithm parameterized by $|F|$, answering a question of
+  Hörsch et al.
 
 ---
 id: transformer-context-compression
@@ -1043,6 +1159,27 @@ type: manuscript
 show: []
 year: 2026
 bib: arXiv:2610.20004
+abstract: >
+  Transformers can perform in-context reinforcement learning without parameter updates.
+  However, existing theoretical constructions often require context sizes that grow
+  with the number of sampled transitions, leading to increasing memory costs in
+  large-scale problems. This raises a fundamental scalability question: how much
+  context is intrinsically necessary to carry out such learning? We answer this
+  question for fixed-policy TD evaluation. We show that, with a shared linear decoder,
+  the minimum context dimension required to exactly reproduce the first $L$ TD iterates
+  is the Krylov dimension induced by the sampled transitions. When the available
+  context dimension $m$ falls below this threshold, exact reproduction is no longer
+  possible. In this regime, we characterize the optimal approximation error and show
+  that it decays as $\Theta(\gamma^m\max\{1,1/(m(1-\gamma))\})$ where $\gamma$ is the
+  discounting factor. Moving from representation complexity to actual memory cost, we
+  characterize the optimal retained memory for exact continuous representations as
+  $\Theta(nk_L)$ and show experimentally that on a sampled task whose exact rank is
+  full but whose numerical rank is small, a context accurate to $10^{-2}$ is $88.7\%$
+  smaller than the sparse sufficient statistics of TD. Finally, we establish the
+  learnability of the shared executor through pretraining by proving global convergence
+  of an auxiliary objective over effective attention parameters under suitable task
+  diversity. Experiments across diverse TD evaluation problems validate parameter
+  recovery and the predicted context--accuracy tradeoff.
 
 ---
 id: small-cuts
@@ -1052,6 +1189,17 @@ type: manuscript
 show: []
 year: 2026
 bib: arXiv:2609.10255
+abstract: >
+  A $k$-cut of an undirected graph is a minimal edge set whose removal leaves at least
+  $k$ connected components, and its cost is the sum of its edge costs. Write
+  $\lambda_k$ for the minimum cost of a $k$-cut. For fixed $k\ge2$ and $\alpha\ge1$, we
+  show that in any $n$-vertex graph with $n\ge k$ and nonnegative edge costs, the
+  number of $k$-cuts of cost strictly below $\alpha\lambda_k$ is $O(n^{\lceil\alpha
+  k\rceil-1})$. This implies an $O(n^{\lfloor\alpha k\rfloor})$ bound for $k$-cuts of
+  cost at most $\alpha\lambda_k$, sharpening the $O(n^{\alpha k})$ bound of Gupta,
+  Harris, Lee and Li. For $k=2$, our strict bound resolves a conjecture of Henzinger
+  and Williamson and an open question of Karger. The exponent $\lceil\alpha k\rceil-1$
+  is optimal for $k$-cuts for every $k\ge2$ and $\alpha>1$.
 
 ---
 id: derandomizing-matroid-contraction
@@ -1061,6 +1209,20 @@ type: manuscript
 show: []
 year: 2026
 bib: arXiv:2608.16298
+abstract: >
+  Karger's randomized contraction algorithm finds a minimum-weight cocircuit of a
+  matroid whenever the cogirth-density ratio is bounded. We prove that the same
+  hypothesis yields a deterministic algorithm with the same exponent. If every
+  contraction minor of rank at least $r_0$ of a matroid $M$ has cogirth-density ratio
+  at most $c$, then a minimum-weight cocircuit of $M$ is computable deterministically
+  in $m^{O(r_0)} n^{O(c)}$ time when the contraction minors of bounded rank have at
+  most $m$ parallel classes, by an algorithm that knows neither $r_0$ nor $c$. As a
+  consequence, we give a deterministic algorithm computing the cogirth of rank-$p$
+  perturbed graphic matroids in $2^{O(p^2)} n^{O(1)}$ time, fixed-parameter tractable
+  in $p$, settling the cogirth side of a question of Geelen and Kapadia (2018). The
+  extensions of the contraction method carry over deterministically: enumerating all
+  near-minimum 1-cocycles, computing a minimum-weight $k$-cocycle, and computing the
+  Pareto frontier under several positive criteria.
 
 ---
 id: cardinality-constrained-diameter-partitioning
@@ -1070,6 +1232,15 @@ type: manuscript
 show: []
 year: 2026
 bib: arXiv:2605.03431
+abstract: >
+  Cardinality-constrained diameter partitioning asks for a partition of $n$ items into
+  two classes of prescribed sizes that minimizes the larger of the two class diameters.
+  We give an $O(n^2)$ algorithm and a matching $\Omega(n^2)$ lower bound if we can only
+  query the weight between two elements. The algorithm computes the optimum for every
+  cardinality simultaneously, improving Avis's $O(n^2\log n)$. The reduction is to a
+  bottleneck 2-coloring problem on the maximum spanning tree, solved by a standard tree
+  DP. For a single cardinality with Euclidean weights, we obtain a subquadratic time
+  algorithm in any fixed dimension.
 
 # --- 
 # id: subset-sum-simple
