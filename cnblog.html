@@ -13,16 +13,4 @@ $cnposts$
   </tbody>
 </table>
 
-<script>
-  (function() {
-    var input = document.getElementById("cnpost-filter");
-    var rows = Array.from(document.querySelectorAll("#cnpost-table tbody tr"));
-    if (!input) return;
-    input.addEventListener("input", function() {
-      var q = (input.value || "").trim().toLowerCase();
-      rows.forEach(function(r) {
-        r.style.display = (!q || r.textContent.toLowerCase().indexOf(q) !== -1) ? "" : "none";
-      });
-    });
-  })();
-</script>
+<script src="/files/js/archive-search.js"></script>

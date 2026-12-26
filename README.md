@@ -30,6 +30,8 @@ python3 check-site.py _site
 
 The checker reads the output directory without making network requests. It checks local targets, fragments, CSS assets, HTML structure, MathML, both RSS feeds and sitemap coverage. A clean build removes stale files that could hide broken links.
 
+With Playwright and Chromium available, run `node tests/archive-search.cjs _site` to test archive search against the rendered math.
+
 # Notes
 
 - I made an [syntax highlighting file](https://gist.github.com/chaoxu/195ce33124f384a2f4e4) for sublime 3, so in Markdown it can also highlight latex codes.
