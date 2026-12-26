@@ -12,17 +12,18 @@
     <meta property="article:tag" content="">
     <title>The Math Harness — Chao Xu</title>
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="/files/katex/katex.min.css">
     <script src="/docmath.js"></script>
 
     <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
-    <link rel="stylesheet" href="/css/theme.css?v=20261111e">
-    <link rel="stylesheet" href="/css/essay.css?v=20261111e">
-    <link rel="stylesheet" href="/css/site-blog.css?v=20261111e">
-    <script src="/files/js/essay.js?v=20261111e"></script>
+    <link rel="stylesheet" href="/css/theme.css?v=20261226">
+    <link rel="stylesheet" href="/css/essay.css?v=20261226">
+    <link rel="stylesheet" href="/css/site-blog.css?v=20261226">
+    <script src="/files/js/essay.js?v=20261226"></script>
     <link rel="alternate" type="application/rss+xml" title="RSS" href="https://chaoxu.prof/rss.xml">
   </head>
   <body class="pf-essay">
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="pf-essay-topnav hide-on-print">
       <a class="pf-essay-brand" href="/">chaoxu.prof</a>
       <nav class="pf-essay-navlinks" aria-label="Primary">
@@ -35,7 +36,7 @@
       </nav>
     </header>
 
-    <main class="pf-essay-shell">
+    <main id="main" tabindex="-1" class="pf-essay-shell">
       <article>
         <header class="pf-essay-masthead">
           <h1 class="pf-essay-title" id="article-title">The Math Harness</h1>
@@ -78,16 +79,14 @@ Reported solve counts below come from different problems, budgets,
 release policies, and review standards. They should be read as evidence
 about system designs, not compared as if they came from one controlled
 experiment.</p>
-<h1 data-number="1" id="benchmark"><span
-class="header-section-number">1</span> Benchmark</h1>
+<h2 data-number="1" id="benchmark"><span class="header-section-number">1</span> Benchmark</h2>
 <p>A benchmark for a natural-language math harness has an awkward job.
 The task must be hard enough to require real mathematical work, recent
 or private enough to resist memorization, self-contained enough that
 failure does not merely measure missing context, and judged by something
 stronger than the presence of proof-shaped prose. Cost, abstention, tool
 access, literature access, and human steering must also be visible.</p>
-<h2 data-number="1.1" id="tcs-bench"><span
-class="header-section-number">1.1</span> TCS-Bench</h2>
+<h3 data-number="1.1" id="tcs-bench"><span class="header-section-number">1.1</span> TCS-Bench</h3>
 <p><a href="https://arxiv.org/abs/2608.09538">TCS-Bench</a> is the
 clearest large benchmark currently aimed at research-style
 natural-language proof generation. Its 300 tasks are extracted from 190
@@ -96,8 +95,7 @@ task contains up to 10,000 tokens of curated context, a target
 statement, and a withheld ground-truth proof. The construction recovers
 a paper’s dependency graph and creates harder variants by hiding
 intermediate lemmas, so the model may have to reconstruct part of the
-paper rather than fill one local gap. The <a
-href="https://github.com/TCSBench/TCSBench">task repository</a> is
+paper rather than fill one local gap. The <a href="https://github.com/TCSBench/TCSBench">task repository</a> is
 public.</p>
 <p>The benchmark uses an automated natural-language proof verifier
 calibrated against 100 expert-labelled proof attempts; the paper reports
@@ -117,10 +115,8 @@ difficulty of informal-proof evaluation: its grader is still a language
 model, and 90% agreement is not mathematical certainty. Papers from 2020
 also predate current models, while newer additions offer a cleaner
 contamination test.</p>
-<h2 data-number="1.2" id="firstproof"><span
-class="header-section-number">1.2</span> FirstProof</h2>
-<p><a href="https://arxiv.org/abs/2602.05192">First Proof</a> and its <a
-href="https://arxiv.org/abs/2606.18119">second batch</a> test systems on
+<h3 data-number="1.2" id="firstproof"><span class="header-section-number">1.2</span> FirstProof</h3>
+<p><a href="https://arxiv.org/abs/2602.05192">First Proof</a> and its <a href="https://arxiv.org/abs/2606.18119">second batch</a> test systems on
 questions supplied by active researchers before solutions are publicly
 available. The second batch contains ten problems across several fields,
 allows only public models and tools, gives systems a 24-hour run, and
@@ -135,8 +131,7 @@ batch and review language. “Correct up to minor revisions,” “complete,”
 “partial progress,” and “no returned answer” are different outcomes;
 collapsing them into one solved count hides the information a harness is
 supposed to preserve.</p>
-<h2 data-number="1.3" id="lemmabench-and-proofbench"><span
-class="header-section-number">1.3</span> LemmaBench and ProofBench</h2>
+<h3 data-number="1.3" id="lemmabench-and-proofbench"><span class="header-section-number">1.3</span> LemmaBench and ProofBench</h3>
 <p><a href="https://arxiv.org/abs/2602.24173">LemmaBench</a>
 continuously extracts lemmas from recent arXiv papers and rewrites them
 as self-contained problems. Best-model pass@1 rose from roughly 10–15%
@@ -158,20 +153,17 @@ private targets; a frozen, self-contained context; natural-language
 proof output; matched model, tool, and token budgets; explicit
 abstentions; blind expert review; and a separately calibrated automatic
 verifier used for scale, not as the final source of truth.</p>
-<h1 data-number="2" id="harness"><span
-class="header-section-number">2</span> Harness</h1>
+<h2 data-number="2" id="harness"><span class="header-section-number">2</span> Harness</h2>
 <p>The general-purpose systems below all accept natural-language
 mathematics and return natural-language mathematical work. They disagree
 on the unit of memory, the shape of search, and the authority allowed to
 say that a proof is finished.</p>
-<h2 data-number="2.1" id="aletheia"><span
-class="header-section-number">2.1</span> Aletheia</h2>
+<h3 data-number="2.1" id="aletheia"><span class="header-section-number">2.1</span> Aletheia</h3>
 <p><a href="https://arxiv.org/abs/2602.10177">Aletheia</a>, from Google
 DeepMind, runs a generator, verifier, and reviser around Gemini Deep
 Think until the verifier accepts a solution or the run reaches a limit.
 It is explicitly end-to-end natural language. The system itself is not
-released, but <a
-href="https://github.com/google-deepmind/superhuman/tree/main/aletheia">prompts
+released, but <a href="https://github.com/google-deepmind/superhuman/tree/main/aletheia">prompts
 and research outputs</a> are public.</p>
 <p>Its 700-problem sweep over questions then marked open in the Erdős
 Problems database is instructive. Aletheia returned 212 candidates;
@@ -181,8 +173,7 @@ or literature result. The paper reports four autonomous solutions or
 partial solutions to open questions. The large drop from plausible
 candidate to meaningful answer shows why target interpretation and
 novelty checking belong inside the harness, not after it.</p>
-<h2 data-number="2.2" id="rethlas"><span
-class="header-section-number">2.2</span> Rethlas</h2>
+<h3 data-number="2.2" id="rethlas"><span class="header-section-number">2.2</span> Rethlas</h3>
 <p><a href="https://arxiv.org/abs/2604.03789">Rethlas</a> is an
 open-source natural-language reasoning agent with theorem retrieval
 through Matlas and an iterative worker–verifier loop. It explores
@@ -197,16 +188,14 @@ public</a>.</p>
 coding agent into a research prover. Danus retains that worker–verifier
 core while adding persistent concurrent workers, global orchestration,
 and fact-graph memory.</p>
-<h2 data-number="2.3" id="danus"><span
-class="header-section-number">2.3</span> Danus</h2>
+<h3 data-number="2.3" id="danus"><span class="header-section-number">2.3</span> Danus</h3>
 <p><a href="https://arxiv.org/abs/2607.06447">Danus</a> organizes
 parallel Rethlas workers around a content-addressed fact graph. A main
 agent chooses directions; workers attack claims, counterexamples, or toy
 cases; a stateless verifier is the only component allowed to admit a
 claim into the graph. Each accepted fact carries its proof and
 dependencies. The graph, rather than any agent transcript, becomes the
-shared mathematical state from which a final paper is assembled. <a
-href="https://github.com/frenzymath/Danus">Danus is open source.</a></p>
+shared mathematical state from which a final paper is assembled. <a href="https://github.com/frenzymath/Danus">Danus is open source.</a></p>
 <p>The paper presents six case studies in algebraic geometry,
 singularity theory, and combinatorics. Its strongest architectural claim
 comes from a matched case in which three Rethlas runs failed while
@@ -216,16 +205,14 @@ incomplete but repairable. This is still one case study, not a general
 benchmark result, but it isolates the value of parallel search and
 fact-level memory more cleanly than comparisons that also change the
 base model.</p>
-<h2 data-number="2.4" id="proofcouncil"><span
-class="header-section-number">2.4</span> ProofCouncil</h2>
+<h3 data-number="2.4" id="proofcouncil"><span class="header-section-number">2.4</span> ProofCouncil</h3>
 <p><a href="https://arxiv.org/abs/2607.09474">ProofCouncil</a> uses an
 author–critic loop. The author edits a proof, research notes, and
 references; a stateful critic follows revisions; every few rounds a
 fresh critic resets the review context. The author may call a council of
 other model families or a compute agent equipped with computer algebra
 systems. The proof returns only after the author, stateful critic, and
-fresh critic agree. Both the <a
-href="https://github.com/eth-sri/proof-council">harness and its
+fresh critic agree. Both the <a href="https://github.com/eth-sri/proof-council">harness and its
 DAG-based agent library</a> are public.</p>
 <p>On the second FirstProof batch, expert referees judged six of ten
 submissions correct up to at most minor revisions. On 30
@@ -236,8 +223,7 @@ easier interpretations. The official FirstProof run cost about $350 per
 analyzed problem, while a roughly $12 one-query baseline solved four of
 nine analyzed problems rather than six. That tradeoff is as important as
 the headline result. A harness should earn the extra calls.</p>
-<h2 data-number="2.5" id="qed"><span
-class="header-section-number">2.5</span> QED</h2>
+<h3 data-number="2.5" id="qed"><span class="header-section-number">2.5</span> QED</h3>
 <p><a href="https://arxiv.org/abs/2604.24021">QED</a> separates
 literature survey, proof planning, proof generation, structural
 verification, detailed verification, selection, and the retry decision.
@@ -251,8 +237,7 @@ implementation and proof artifacts are public.</a></p>
 works accepted by the corresponding domain experts. Two of those
 projects have separate public manuscripts that explicitly attribute
 their proofs to QED: <a href="https://arxiv.org/abs/2605.20623">lower
-bounds for advection–diffusion equations</a> and the <a
-href="https://arxiv.org/abs/2605.21744">return probability of a
+bounds for advection–diffusion equations</a> and the <a href="https://arxiv.org/abs/2605.21744">return probability of a
 lamplighter walk on a regular tree</a>. Both papers include a QED
 developer as an author, so they demonstrate output rather than
 independent third-party adoption. In the subset using one reported
@@ -261,8 +246,7 @@ accepted by experts. This is useful positive evidence, but not an
 estimate of false-acceptance probability: rejected candidates were not
 all independently labelled, and the projects were not a frozen random
 test set.</p>
-<h2 data-number="2.6" id="rma"><span
-class="header-section-number">2.6</span> RMA</h2>
+<h3 data-number="2.6" id="rma"><span class="header-section-number">2.6</span> RMA</h3>
 <p><a href="https://arxiv.org/abs/2605.22875">Research Math Agents
 (RMA)</a> combines problem analysis, controlled literature search, a
 compact knowledge bank, proof-generation agents, verifier agents, and
@@ -276,8 +260,7 @@ reusable public harness: the May 2026 paper says that solutions and
 implementation will be released upon acceptance. Its results should
 remain labelled as author-reported until the system and complete run
 artifacts can be inspected.</p>
-<h2 data-number="2.7" id="ai-co-mathematician"><span
-class="header-section-number">2.7</span> AI co-mathematician</h2>
+<h3 data-number="2.7" id="ai-co-mathematician"><span class="header-section-number">2.7</span> AI co-mathematician</h3>
 <p>The <a href="https://arxiv.org/abs/2605.06651">AI
 co-mathematician</a> is broader than a proof-returning loop. A project
 coordinator negotiates goals with a human, launches parallel
@@ -292,8 +275,7 @@ supply the missing idea, and ask the system to rebuild and review the
 argument. This is a genuine harness use case. For active research, the
 valuable output is often not “the agent solved it” but a well-preserved
 state from which the mathematician can act.</p>
-<h2 data-number="2.8" id="qmd-prover"><span
-class="header-section-number">2.8</span> qmd-prover</h2>
+<h3 data-number="2.8" id="qmd-prover"><span class="header-section-number">2.8</span> qmd-prover</h3>
 <p><a href="https://github.com/powergiant/qmd-prover">qmd-prover</a>
 turns a natural-language theorem, rough idea, or existing proof
 development into a dependency-explicit natural-language proof project.
@@ -313,8 +295,7 @@ Gödel-completeness demonstration, but publishes no benchmark or
 auditable verifier transcript. I found no public paper that cites
 qmd-prover or attributes a research result to it as of 14 August
 2026.</p>
-<h2 data-number="2.9" id="coverify"><span
-class="header-section-number">2.9</span> Coverify</h2>
+<h3 data-number="2.9" id="coverify"><span class="header-section-number">2.9</span> Coverify</h3>
 <p><a href="https://github.com/chaoxu/coverify">Coverify</a> is my
 open-source attempt to make the verification and durable-state contract
 explicit. One campaign freezes one exact statement, sends independent
@@ -333,9 +314,8 @@ working research harness with live campaign experience. Its decisive
 token-controlled comparison against the raw proof-search workflow has
 not yet been run, so cost-efficiency remains a design target rather than
 a result.</p>
-<h2 data-number="2.10" id="published-mathematical-output"><span
-class="header-section-number">2.10</span> Published mathematical
-output</h2>
+<h3 data-number="2.10" id="published-mathematical-output"><span class="header-section-number">2.10</span> Published mathematical
+output</h3>
 <p>Rethlas has the largest traceable public-paper footprint I found. For
 this snapshot I counted a distinct public result manuscript only when
 its own text names the harness and credits it with generating,
@@ -387,9 +367,8 @@ disclosed use, not mathematical correctness, autonomy, importance, or
 independent adoption. They are lower bounds dated 14 August 2026: papers
 can appear faster than indexing, and authors vary in how much AI
 assistance they disclose.</p>
-<h3 data-number="2.10.1" id="rethlas-attribution-ledger"><span
-class="header-section-number">2.10.1</span> Rethlas attribution
-ledger</h3>
+<h4 data-number="2.10.1" id="rethlas-attribution-ledger"><span class="header-section-number">2.10.1</span> Rethlas attribution
+ledger</h4>
 <p>The 21 manuscripts behind the leading count are:</p>
 <ol type="1">
 <li><a href="https://arxiv.org/abs/2604.05922">A Counterexample to
@@ -416,10 +395,10 @@ degree inequalities for Sobolev circle maps</a></li>
 <li><a href="https://arxiv.org/abs/2605.25259">On some open problems in
 commutative algebra resolved by Rethlas</a></li>
 <li><a href="https://arxiv.org/abs/2605.29947">Lift-independence problem
-in the <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span>-adic Simpson correspondence
+in the <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span>-adic Simpson correspondence
 for curves</a></li>
 <li><a href="https://arxiv.org/abs/2606.16738">A counterexample to the
-near-quadratic Elekes–Rónyai expander conjecture over <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6889em;"></span><span class="mord mathbb">R</span></span></span></span></a></li>
+near-quadratic Elekes–Rónyai expander conjecture over <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="double-struck">R</mi></mrow><annotation encoding="application/x-tex">\mathbb R</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6889em;"></span><span class="mord mathbb">R</span></span></span></span></a></li>
 <li><a href="https://arxiv.org/abs/2606.17922">On Injectivity of Phase
 Retrieval</a></li>
 <li><a href="https://arxiv.org/abs/2606.29891">Criteria of isolated
@@ -445,9 +424,8 @@ projects. The individual manuscripts remain the attribution authority:
 some describe complete autonomous proofs, others a discovered
 construction, repaired proof, verified computation, or substantial proof
 architecture later checked and rewritten by humans.</p>
-<h2 data-number="2.11" id="what-the-systems-are-converging-on"><span
-class="header-section-number">2.11</span> What the systems are
-converging on</h2>
+<h3 data-number="2.11" id="what-the-systems-are-converging-on"><span class="header-section-number">2.11</span> What the systems are
+converging on</h3>
 <p>Across these projects, the useful common core is smaller than their
 diagrams suggest:</p>
 <ol type="1">
@@ -481,8 +459,7 @@ invalid inference. General harnesses compensate with independence,
 adversarial prompts, cross-model review, provenance, and human referees.
 When a problem admits a small exact checker, a more specialized design
 can do better.</p>
-<h1 data-number="3" id="problem-specific-harness"><span
-class="header-section-number">3</span> Problem Specific Harness</h1>
+<h2 data-number="3" id="problem-specific-harness"><span class="header-section-number">3</span> Problem Specific Harness</h2>
 <p>A problem-specific harness changes the interface between creative
 search and correctness. Instead of asking a language model to judge an
 entire unfamiliar proof, the designer identifies a restricted object—a
@@ -494,12 +471,10 @@ the domain-specific verifier supplies dense, local feedback.</p>
 evidence that the harness, rather than only the base model, contributes
 something: the verifier exposes why a candidate failed and turns the
 next model call toward a smaller defect.</p>
-<h2 data-number="3.1" id="grothendieck-constant"><span
-class="header-section-number">3.1</span> Grothendieck constant</h2>
+<h3 data-number="3.1" id="grothendieck-constant"><span class="header-section-number">3.1</span> Grothendieck constant</h3>
 <p><a href="https://arxiv.org/abs/2608.11195">Long-Horizon AI Research
 for Grothendieck Constant</a> describes a system built around one
-analytic optimization problem; the complete mathematics appears in a <a
-href="https://arxiv.org/abs/2608.11158">companion paper</a>. A
+analytic optimization problem; the complete mathematics appears in a <a href="https://arxiv.org/abs/2608.11158">companion paper</a>. A
 natural-language reasoning model chooses directions and develops
 arguments. A coding agent runs experiments and certifies one-dimensional
 inequalities with Arb interval arithmetic. A human-editable bulletin
@@ -508,7 +483,7 @@ failures, and explanations for later sessions.</p>
 <p>The run lasted from 16 June to 24 July 2026: roughly 240 research
 sessions, 2,091 reasoning-model calls, 152 million tokens, an estimated
 $5,400 in API cost, and about 40 dated human directives. The system
-discovered and first proved the lower bound <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">G</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">6</span><span class="mord mathnormal" style="margin-right:0.03588em;">π</span><span class="mord">/11</span></span></span></span>; the authors then
+discovered and first proved the lower bound <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mi>G</mi></msub><mo>≥</mo><mn>6</mn><mi>π</mi><mi mathvariant="normal">/</mi><mn>11</mn></mrow><annotation encoding="application/x-tex">K_G \ge 6\pi/11</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.0715em;">K</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="katex-sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">G</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="katex-base"><span class="katex-strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">6</span><span class="mord mathnormal" style="margin-right:0.0359em;">π</span><span class="mord">/11</span></span></span></span>; the authors then
 independently checked and rewrote the proof. The upper-bound
 construction in the companion result came from an earlier conversation
 with a reasoning model and predates the reported long-horizon harness.
@@ -521,9 +496,8 @@ archive still contained the warning; the compact research state used for
 decisions did not. Long-term memory is therefore not solved by saving
 everything. The harness must preserve the few facts that govern whether
 later conclusions are valid.</p>
-<h2 data-number="3.2" id="gilbertpollak-and-the-steiner-ratio"><span
-class="header-section-number">3.2</span> Gilbert–Pollak and the Steiner
-ratio</h2>
+<h3 data-number="3.2" id="gilbertpollak-and-the-steiner-ratio"><span class="header-section-number">3.2</span> Gilbert–Pollak and the Steiner
+ratio</h3>
 <p><a href="https://arxiv.org/abs/2601.22365">Towards Solving the
 Gilbert–Pollak Conjecture via Large Language Models</a> narrows proof
 search much further. The model does not attempt the conjecture end to
@@ -531,12 +505,11 @@ end. It generates rule-constrained geometric lemmas as executable
 structured code. Those lemmas instantiate <strong>verification
 functions</strong> whose shape reduces a continuous inequality over a
 region to checks at finitely many vertices, with symbolic algebra and
-recursive subdivision supplying the certificate. The <a
-href="https://github.com/keyisi2006/Steiner-Ratio">prompts, code, and
+recursive subdivision supplying the certificate. The <a href="https://github.com/keyisi2006/Steiner-Ratio">prompts, code, and
 certificate</a> are public.</p>
 <p>The search–verify–reflect loop reports a certified Steiner-ratio
 lower bound of 0.8559, improving the prior 0.824 bound while remaining
-below the conjectured <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1572em;vertical-align:-0.25em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">3</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width='400em' height='1.08em' viewBox='0 0 400000 1080' preserveAspectRatio='xMinYMin slice'><path d='M95,702
+below the conjectured <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>3</mn></msqrt><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\sqrt{3}/2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:1.1572em;vertical-align:-0.25em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;"><span class="mord">3</span></span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width="400em" height="1.08em" viewBox="0 0 400000 1080" preserveAspectRatio="xMinYMin slice"><path d="M95,702
 c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
 c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
 c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
@@ -547,7 +520,7 @@ c5.3,-9.3,12,-14,20,-14
 H400000v40H845.2724
 s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
 c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
-M834 80h400000v40h-400000z'/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span><span class="mord">/2</span></span></span></span>. When
+M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span><span class="mord">/2</span></span></span></span>. When
 a candidate set of lemmas fails, the verifier returns a localized region
 in which coverage is missing; that structured failure becomes the next
 prompt. This is much stronger feedback than “the proof may contain a
@@ -559,8 +532,7 @@ verifier becomes expensive as dimension and degree grow. Those
 limitations define the bargain: human and symbolic effort build a narrow
 certified search space, and the language model explores it at a scale
 that manual lemma design could not.</p>
-<h2 data-number="3.3" id="the-design-opportunity"><span
-class="header-section-number">3.3</span> The design opportunity</h2>
+<h3 data-number="3.3" id="the-design-opportunity"><span class="header-section-number">3.3</span> The design opportunity</h3>
 <p>The boundary between general and problem-specific harnesses should
 stay movable. Begin with natural-language search and durable adversarial
 review. When repeated attempts hit the same checkable bottleneck,

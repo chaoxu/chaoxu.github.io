@@ -12,17 +12,18 @@
     <meta property="article:tag" content="">
     <title>IHG point value — Chao Xu</title>
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+    <link rel="stylesheet" href="/files/katex/katex.min.css">
     <script src="/docmath.js"></script>
 
     <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
-    <link rel="stylesheet" href="/css/theme.css?v=20261111e">
-    <link rel="stylesheet" href="/css/essay.css?v=20261111e">
-    <link rel="stylesheet" href="/css/site-blog.css?v=20261111e">
-    <script src="/files/js/essay.js?v=20261111e"></script>
+    <link rel="stylesheet" href="/css/theme.css?v=20261226">
+    <link rel="stylesheet" href="/css/essay.css?v=20261226">
+    <link rel="stylesheet" href="/css/site-blog.css?v=20261226">
+    <script src="/files/js/essay.js?v=20261226"></script>
     <link rel="alternate" type="application/rss+xml" title="RSS" href="https://chaoxu.prof/rss.xml">
   </head>
   <body class="pf-essay">
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="pf-essay-topnav hide-on-print">
       <a class="pf-essay-brand" href="/">chaoxu.prof</a>
       <nav class="pf-essay-navlinks" aria-label="Primary">
@@ -35,7 +36,7 @@
       </nav>
     </header>
 
-    <main class="pf-essay-shell">
+    <main id="main" tabindex="-1" class="pf-essay-shell">
       <article>
         <header class="pf-essay-masthead">
           <h1 class="pf-essay-title" id="article-title">IHG point value</h1>
@@ -52,60 +53,26 @@
             <p>Suppose you find a cash rate at an IHG hotel and you also have the
 option to buy IHG points. How can you tell whether redeeming points is
 actually cheaper than paying cash?</p>
-<p>Assume IHG points can be purchased at <span class="dm-var"
-data-name="buy" data-value="0.5" contenteditable="true"></span> cpp.
-After factoring in a <span class="dm-var" data-name="cc_buy"
-data-value="2.625" contenteditable="true"></span>% credit-card cashback
-and a <span class="dm-var" data-name="portal_buy" data-value="2.52"
-contenteditable="true"></span>% portal cashback, your effective cost
-becomes <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span></span></span></span><strong><span class="dm-expr"
-data-name="v" data-expr="buy*(1-0.01*(portal_buy+cc_buy))"
-data-format="4"></span>cpp</strong>.</p>
-<p>Now suppose the room’s base rate is <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span></span></span></span> $<span class="dm-var" data-name="r"
-data-value="100.00" contenteditable="true" data-format="2"></span>, and
-taxes and fees add <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span></span></span></span><span
-class="dm-var" data-name="t" data-value="15"
-contenteditable="true"></span>% bringing the total cost to <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span></span></span></span><span class="dm-expr" data-name="s"
-data-expr="r*(1+t*0.01)" data-format="currency"> </span>.</p>
-<p>Paying cash earns you <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span></span></span></span><span
-class="dm-var" data-name="m" data-value="20"
-contenteditable="true"></span> points per dollar spent on the base rate,
-or <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span></span></span></span><span class="dm-expr"
-data-name="mr" data-expr="m*r"></span> points in total, worth <span
-class="dm-expr" data-name="mrv" data-expr="mr*v*0.01"
-data-format="currency"></span> at your valuation. Your shopping portal
-returns <span class="dm-var" data-name="Cr" data-value="6"
-contenteditable="true"></span>% of the base rate (<span class="dm-expr"
-data-name="Crr" data-expr="Cr*r*0.01" data-format="currency"></span>),
-and your credit card returns <span class="dm-var" data-name="Cs"
-data-value="7" contenteditable="true"></span>% of total price (<span
-class="dm-expr" data-name="Css" data-expr="Cs*s*0.01"
-data-format="currency"></span>). After subtracting all of these
-benefits, the net cost of paying cash is <span class="dm-expr"
-data-name="sv" data-expr="s-Css-Crr-mrv"
-data-format="currency"></span>.</p>
-<p>If a redemption costs <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span> points, then
-to come out ahead you need <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8304em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span></span></span></span><span
-class="dm-expr" data-name="sv" data-expr="s-Css-Crr-mrv"
-data-format="2"></span>, which gives a maximum sensible redemption cost
-of <span class="dm-expr" data-name="svv"
-data-expr="Math.floor(sv/v*100)" data-format="int"></span> points.
+<p>Assume IHG points can be purchased at <span class="dm-var" data-name="buy" data-value="0.5" contenteditable="true"></span> cpp.
+After factoring in a <span class="dm-var" data-name="cc_buy" data-value="2.625" contenteditable="true"></span>% credit-card cashback
+and a <span class="dm-var" data-name="portal_buy" data-value="2.52" contenteditable="true"></span>% portal cashback, your effective cost
+becomes <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">v=</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span></span></span></span><strong><span class="dm-expr" data-name="v" data-expr="buy*(1-0.01*(portal_buy+cc_buy))" data-format="4"></span>cpp</strong>.</p>
+<p>Now suppose the room’s base rate is <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">r=</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span></span></span></span> $<span class="dm-var" data-name="r" data-value="100.00" contenteditable="true" data-format="2"></span>, and
+taxes and fees add <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">t=</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span></span></span></span><span class="dm-var" data-name="t" data-value="15" contenteditable="true"></span>% bringing the total cost to <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">s=</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span></span></span></span><span class="dm-expr" data-name="s" data-expr="r*(1+t*0.01)" data-format="currency"> </span>.</p>
+<p>Paying cash earns you <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">m=</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span></span></span></span><span class="dm-var" data-name="m" data-value="20" contenteditable="true"></span> points per dollar spent on the base rate,
+or <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mi>r</mi><mo>=</mo></mrow><annotation encoding="application/x-tex">mr=</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span><span class="mord mathnormal" style="margin-right:0.0278em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span></span></span></span><span class="dm-expr" data-name="mr" data-expr="m*r"></span> points in total, worth <span class="dm-expr" data-name="mrv" data-expr="mr*v*0.01" data-format="currency"></span> at your valuation. Your shopping portal
+returns <span class="dm-var" data-name="Cr" data-value="6" contenteditable="true"></span>% of the base rate (<span class="dm-expr" data-name="Crr" data-expr="Cr*r*0.01" data-format="currency"></span>),
+and your credit card returns <span class="dm-var" data-name="Cs" data-value="7" contenteditable="true"></span>% of total price (<span class="dm-expr" data-name="Css" data-expr="Cs*s*0.01" data-format="currency"></span>). After subtracting all of these
+benefits, the net cost of paying cash is <span class="dm-expr" data-name="sv" data-expr="s-Css-Crr-mrv" data-format="currency"></span>.</p>
+<p>If a redemption costs <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span> points, then
+to come out ahead you need <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mi>v</mi><mo>≤</mo></mrow><annotation encoding="application/x-tex">pv\leq</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.8304em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mord mathnormal" style="margin-right:0.0359em;">v</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span></span></span></span><span class="dm-expr" data-name="sv" data-expr="s-Css-Crr-mrv" data-format="2"></span>, which gives a maximum sensible redemption cost
+of <span class="dm-expr" data-name="svv" data-expr="Math.floor(sv/v*100)" data-format="int"></span> points.
 Equivalently, you should only redeem points when their effective value
-is at least <strong><span class="dm-expr" data-name="sv"
-data-expr="(v*s)/sv" data-format="2"></span>cpp</strong>. If you have
+is at least <strong><span class="dm-expr" data-name="sv" data-expr="(v*s)/sv" data-format="2"></span>cpp</strong>. If you have
 the old IHG card which gives you 10% redemption rebate, then effective
-value of <span class="dm-expr" data-name="svb" data-expr="sv*0.9"
-data-format="2"></span>cpp is sufficient.</p>
-<p>Finally, suppose IHG also lets you buy a bonus bundle: <span
-class="dm-var" data-name="ep" data-value="5000" contenteditable="true"
-data-format="int"></span> points for $<span class="dm-var"
-data-name="ec" data-value="31" contenteditable="true"></span>. Applying
-the same rebate logic, you effectively spend <span class="dm-expr"
-data-name="mecv" data-expr="ec - Cs*0.01*(ec*(1+t*0.01)) - Cr*0.01*ec"
-data-format="currency"></span> for <span class="dm-expr" data-name="epp"
-data-expr="ep+m*ec" data-format="int"></span> points, or <strong><span
-class="dm-expr" data-name="eccpp" data-expr="mecv/(ep+m*ec)*100"
-data-format="4"></span>cpp</strong>.</p>
+value of <span class="dm-expr" data-name="svb" data-expr="sv*0.9" data-format="2"></span>cpp is sufficient.</p>
+<p>Finally, suppose IHG also lets you buy a bonus bundle: <span class="dm-var" data-name="ep" data-value="5000" contenteditable="true" data-format="int"></span> points for $<span class="dm-var" data-name="ec" data-value="31" contenteditable="true"></span>. Applying
+the same rebate logic, you effectively spend <span class="dm-expr" data-name="mecv" data-expr="ec - Cs*0.01*(ec*(1+t*0.01)) - Cr*0.01*ec" data-format="currency"></span> for <span class="dm-expr" data-name="epp" data-expr="ep+m*ec" data-format="int"></span> points, or <strong><span class="dm-expr" data-name="eccpp" data-expr="mecv/(ep+m*ec)*100" data-format="4"></span>cpp</strong>.</p>
 
             <footer class="pf-essay-footer hide-on-print">
               <span>© 2010–2026 <a href="/" rel="author">Chao Xu</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
