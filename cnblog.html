@@ -6,14 +6,17 @@ title: 文章
   <input type="search" class="archive-filter-input" id="cnpost-filter" placeholder="搜索文章标题或年份…" aria-label="搜索文章">
 </div>
 
-<table class="postindex" id="cnpost-table">
+<table class="postindex" id="cnpost-table" aria-label="文章">
+  <thead><tr><th scope="col">日期</th><th scope="col">标题</th></tr></thead>
+  <tbody>
 $cnposts$
+  </tbody>
 </table>
 
 <script>
   (function() {
     var input = document.getElementById("cnpost-filter");
-    var rows = Array.from(document.querySelectorAll("#cnpost-table tr"));
+    var rows = Array.from(document.querySelectorAll("#cnpost-table tbody tr"));
     if (!input) return;
     input.addEventListener("input", function() {
       var q = (input.value || "").trim().toLowerCase();

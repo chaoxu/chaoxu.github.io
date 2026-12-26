@@ -40,9 +40,11 @@ main = hakyll $ do
     -- pages
     match "pages/*.md" $ do
         route   $ setExtension ".html"
-        compile $ do 
+        compile $ do
+            chinese <- matches "pages/*-cn*.md" <$> getUnderlying
+            let layout = if chinese then "templates/cndefault.html" else "templates/default.html"
             chaoDocCompiler
-              >>= loadAndApplyTemplate "templates/default.html" postCtx
+              >>= loadAndApplyTemplate layout postCtx
               >>= katexFilter
     -- some pages not in pages for some reason (looking at you, README.md, 404.md)
     match "*.md" $ do
@@ -93,14 +95,9 @@ main = hakyll $ do
     create ["sitemap.xml"] $ do
         route idRoute
         compile $ do
-            -- load and sort the posts
-            posts <- recentFirst =<< loadAll "posts/*"
-                           -- mappend the posts and singlePages together
-            let pages = posts 
-                           -- create the `pages` field with the postCtx
-                           -- and return the `pages` value for it
-                sitemapCtx = listField "pages" postCtx (return pages)
-            -- make the item and apply our sitemap template
+            pages <- loadAll ("posts/*.md" .||. "cnposts/*.md" .||. "pages/*.md"
+                              .||. fromList ["blog.html", "cnblog.html"])
+            let sitemapCtx = listField "pages" postCtx (return pages)
             makeItem ""
                 >>= loadAndApplyTemplate "templates/sitemap.xml" sitemapCtx
 
@@ -111,7 +108,7 @@ main = hakyll $ do
             let feedCtx = postCtx <> bodyField "description"
             posts <- fmap (take 10) . recentFirst =<<
                 loadAllSnapshots "posts/*" "content"
-            renderRss feedConfiguration feedCtx posts
+            mapM feedItem posts >>= renderRss feedConfiguration feedCtx
 
     -- cnrss 
     create ["cnrss.xml"] $ do
@@ -120,7 +117,7 @@ main = hakyll $ do
             let feedCtx = postCtx <> bodyField "description"
             posts <- fmap (take 10) . recentFirst =<<
                 loadAllSnapshots "cnposts/*" "content"
-            renderRss feedConfiguration feedCtx posts
+            mapM feedItem posts >>= renderRss feedConfiguration feedCtx
 
     -- Index
     match "blog.html" $ do
@@ -154,7 +151,20 @@ main = hakyll $ do
 
     match "templates/*" $ compile templateCompiler
 
-katexFilter = withItemBody (unixFilter "./katex_cli" [])
+katexFilter = withItemBody (unixFilter "node" ["render-math.cjs"])
+
+-- RSS readers may resolve fragment links against their own document.
+-- Native MathML also keeps feed formulas independent of the site stylesheet.
+feedItem :: Item String -> Compiler (Item String)
+feedItem item = do
+    routePath <- getRoute (itemIdentifier item)
+    path <- maybe (fail "Missing feed item route") return routePath
+    let root = feedRoot feedConfiguration
+        absolute ('#':anchor) = root ++ toUrl path ++ "#" ++ anchor
+        absolute ('/':'/':rest) = "https://" ++ rest
+        absolute ('/':rest) = root ++ "/" ++ rest
+        absolute url = url
+    withItemBody (unixFilter "node" ["render-math.cjs", "--feed"] . withUrls absolute) item
 
 idPages = ["favicon.ico",
            "googled46bf4e1cd540289.html",
@@ -168,7 +178,7 @@ htmlTitleField = Context $ \k _ i ->
     if (k /= "htmltitle")
     then do empty
     else do value <- getMetadataField (itemIdentifier i) "title"
-            return $ StringField (if isNothing value then "" else fromJust value)
+            return $ StringField (maybe "" escapeHtml value)
                                                                     
 betterTitleField :: Context String
 betterTitleField = Context $ \k _ i -> 
@@ -223,7 +233,7 @@ chaoDocCompiler :: Compiler (Item String)
 chaoDocCompiler = do
     getResourceBody >>=
         myReadPandocBiblio chaoDocRead (pack cslFile) (pack bibFile) theoremFilter >>=
-        return . writePandocWith chaoDocWrite
+        return . fmap demoteHeaders . writePandocWith chaoDocWrite
 
 -- chaoDocCompiler = pandocCompilerWithTransform chaoDocRead chaoDocWrite theoremFilter
 

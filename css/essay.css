@@ -3,8 +3,6 @@
    Import after theme.css. Scope a page or wrapper with .pf-essay.
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
-
 :root {
   --pf-essay-font-prose-latin: "IBM Plex Serif", "STIX Two Text", Palatino, Georgia, serif;
   --pf-essay-font-prose-sc: "IBM Plex Serif", "STIX Two Text", "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", serif;
@@ -16,12 +14,12 @@
 
   --pf-essay-bg: #ffffff;
   --pf-essay-fg: #2c2724;
-  --pf-essay-muted: #7a736c;
-  --pf-essay-faint: #9e978f;
+  --pf-essay-muted: #665f58;
+  --pf-essay-faint: var(--pf-essay-muted);
   --pf-essay-rule: #eae6e0;
   --pf-essay-rule-strong: #d5cfc7;
   --pf-essay-surface: #faf8f5;
-  --pf-essay-link-rule: #b5afa7;
+  --pf-essay-link-rule: var(--pf-essay-muted);
   --pf-essay-sidenote-active: #f4f0e8;
 
   /* 3-column geometry calibrated to nathan.rs at 1440px */
@@ -57,11 +55,11 @@ html[data-theme="dark"] {
   --pf-essay-bg: #121110;
   --pf-essay-fg: #e8e4de;
   --pf-essay-muted: #9c958d;
-  --pf-essay-faint: #736d66;
+  --pf-essay-faint: var(--pf-essay-muted);
   --pf-essay-rule: #262422;
   --pf-essay-rule-strong: #3a3733;
   --pf-essay-surface: #191816;
-  --pf-essay-link-rule: #5c5750;
+  --pf-essay-link-rule: var(--pf-essay-muted);
   --pf-essay-sidenote-active: #211f1c;
 }
 
@@ -830,5 +828,38 @@ body.pf-essay,
   .pf-essay-navlinks {
     gap: 0.4rem 1rem;
     font-size: 0.88rem;
+  }
+}
+
+.pf-essay .skip-link {
+  position: absolute;
+  inset: 0 auto auto 0;
+  transform: translateY(-120%);
+  padding: 0.75rem;
+  background: var(--pf-essay-bg);
+  color: var(--pf-essay-fg);
+  z-index: 10;
+}
+
+.pf-essay .skip-link:focus {
+  transform: none;
+}
+
+.pf-essay :focus-visible {
+  outline: 2px solid var(--pf-essay-fg);
+  outline-offset: 2px;
+}
+
+.pf-essay main {
+  overflow-wrap: anywhere;
+}
+
+.pf-footnotes-enhanced:has(:target) {
+  display: block;
+}
+
+@media print {
+  .pf-footnotes-enhanced {
+    display: block;
   }
 }

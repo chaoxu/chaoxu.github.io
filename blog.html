@@ -6,14 +6,17 @@ title: Posts
   <input type="search" class="archive-filter-input" id="post-filter" placeholder="Filter posts by title or year…" aria-label="Filter posts">
 </div>
 
-<table class="postindex" id="post-table">
+<table class="postindex" id="post-table" aria-label="Posts">
+  <thead><tr><th scope="col">Date</th><th scope="col">Title</th></tr></thead>
+  <tbody>
 $posts$
+  </tbody>
 </table>
 
 <script>
   (function() {
     var input = document.getElementById("post-filter");
-    var rows = Array.from(document.querySelectorAll("#post-table tr"));
+    var rows = Array.from(document.querySelectorAll("#post-table tbody tr"));
     if (!input) return;
     input.addEventListener("input", function() {
       var q = (input.value || "").trim().toLowerCase();

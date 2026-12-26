@@ -7,46 +7,15 @@
   <meta name="description" content="The personal webpage of Chao Xu.">
 
   <!-- KaTeX for inline math in paper titles and abstracts -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
-  <script>
-    document.addEventListener("DOMContentLoaded", function() {
-      var macros = {
-        "\\C": "\\mathbb{C}",
-        "\\F": "\\mathbb{F}",
-        "\\e": "\\varepsilon",
-        "\\eps": "\\varepsilon",
-        "\\mex": "\\mathop{\\operatorname{mex}}",
-        "\\lcm": "\\mathop{\\operatorname{lcm}}",
-        "\\dist": "\\mathop{\\operatorname{dist}}",
-        "\\bigtriangleright": "{\\mathop{\\Large \\triangleright}}",
-        "\\bigtriangleleft": "{\\mathop{\\Large \\triangleleft}}",
-        "\\set": "\\left\\{ #1 \\right\\}",
-        "\\floor": "\\left\\lfloor #1 \\right\\rfloor",
-        "\\ceil": "\\left\\lceil #1 \\right\\rceil",
-        "\\abs": "\\left\\| #1 \\right\\|"
-      };
-      var mathElements = document.getElementsByClassName("math");
-      for (var i = 0; i < mathElements.length; i++) {
-        var texText = mathElements[i].firstChild;
-        if (texText && mathElements[i].tagName === "SPAN" && window.katex) {
-          katex.render(texText.data, mathElements[i], {
-            displayMode: mathElements[i].classList.contains("display"),
-            throwOnError: false,
-            macros: macros
-          });
-        }
-      }
-    });
-  </script>
-
+  <link rel="stylesheet" href="/files/katex/katex.min.css">
   <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/css/theme.css?v=20261111e">
-  <link rel="stylesheet" href="/css/essay.css?v=20261111e">
-  <link rel="stylesheet" href="/css/site-home.css?v=20261111e">
-  <script src="/files/js/essay.js?v=20261111e"></script>
+  <link rel="stylesheet" href="/css/theme.css?v=20261226">
+  <link rel="stylesheet" href="/css/essay.css?v=20261226">
+  <link rel="stylesheet" href="/css/site-home.css?v=20261226">
+  <script src="/files/js/essay.js?v=20261226"></script>
 </head>
 <body class="pf-essay">
+  <a class="skip-link" href="#main">Skip to content</a>
   <header class="pf-essay-topnav">
     <a class="pf-essay-brand" href="/">chaoxu.prof</a>
     <nav class="pf-essay-navlinks" aria-label="Primary">
@@ -59,7 +28,7 @@
     </nav>
   </header>
 
-  <main class="home-shell">
+  <main id="main" tabindex="-1" class="home-shell">
     <section class="home-masthead person" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="gender" content="Male">
       <meta itemprop="birthDate" content="September 12, 1989">
@@ -78,7 +47,7 @@
         <span itemprop="givenName">Chao</span> <span itemprop="familyName">Xu</span>
         <span class="home-name-sep">·</span>
         <span class="home-name-zh" lang="zh-CN">
-          <ruby><rb>许</rb><rp>(</rp><rt>xǔ</rt><rp>)</rp></ruby><ruby><rb>超</rb><rp>(</rp><rt>chāo</rt><rp>)</rp></ruby>
+          <ruby>许<rp>(</rp><rt>xǔ</rt><rp>)</rp></ruby><ruby>超<rp>(</rp><rt>chāo</rt><rp>)</rp></ruby>
         </span>
       </h1>
 
@@ -104,7 +73,7 @@
       <div class="pub-toolbar">
         <div class="pub-heading-group">
           <h2 id="pub-heading">Selected Publications</h2>
-          <span class="pub-count" id="pub-count"></span>
+          <span class="pub-count" id="pub-count" role="status"></span>
         </div>
         <div class="pub-mode-switch" role="group" aria-label="Publication filter">
           <button type="button" class="pub-mode-btn is-active" data-pub-mode="selected">Selected</button>
@@ -116,7 +85,7 @@
       <div class="pub-list" id="pub-list" data-mode="selected">
         {% for pub_type in pub_types %}
         <div class="pub-category">
-          <div class="pub-category-title">{{pub_type.title}}</div>
+          <h3 class="pub-category-title">{{pub_type.title}}</h3>
           {% for paper in pub_type.papers %}
           <article class="pub-entry {{paper.selected}}" id="{{paper.id}}">
             <div class="pub-year"><time>{{paper.year}}</time></div>
@@ -145,7 +114,7 @@
                 {% if 'a' in paper.show or 'd' in paper.show or 'p' in paper.show %}
                 <span class="pub-actions">
                   {% if 'a' in paper.show %}
-                  <button type="button" class="pub-action-link" aria-expanded="false" data-abs-toggle="{{paper.id}}-abs">abstract</button>
+                  <button type="button" class="pub-action-link" aria-expanded="false" aria-controls="{{paper.id}}-abs" data-abs-toggle="{{paper.id}}-abs">abstract</button>
                   {% endif %}
                   {% if 'd' in paper.show %}
                   <a class="pub-action-link" href="/files/papers/{{paper.id}}.pdf">pdf</a>
@@ -196,7 +165,9 @@
         var effectiveMode = q ? "all" : manualMode;
         list.setAttribute("data-mode", effectiveMode);
         modeBtns.forEach(function(b) {
-          b.classList.toggle("is-active", b.getAttribute("data-pub-mode") === effectiveMode);
+          var active = b.getAttribute("data-pub-mode") === effectiveMode;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", String(active));
         });
 
         var shown = 0;
