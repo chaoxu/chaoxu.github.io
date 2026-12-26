@@ -2,8 +2,7 @@ import yaml
 import re
 import mistune
 import html
-from jinja2 import Template
-import io
+from jinja2 import Environment, FileSystemLoader
 import subprocess
 
 def render_inline_math(renderer, text):
@@ -110,8 +109,7 @@ for z in types.keys():
 
 # print parsed
 
-file = io.open("index_template.html", "r", encoding="utf-8") 
-template = Template(file.read())
+template = Environment(loader=FileSystemLoader(".")).get_template("index_template.html")
 root = template.render(pub_types=parsed).splitlines()
 filtered = list(filter(lambda x: not re.match(r'^\s*$', x), root))
 subprocess.run(["node", "render-math.cjs"], input="\n".join(filtered), encoding="utf-8", check=True)

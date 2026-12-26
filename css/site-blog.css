@@ -3,6 +3,20 @@
    Calibrated to nathan.rs airy borderless archive aesthetics
    ========================================================================== */
 
+/* The shared English navigation keeps its Latin typography on Chinese pages. */
+.pf-essay-topnav:lang(zh) {
+  --pf-essay-font-prose: var(--pf-essay-font-prose-latin);
+  line-height: 1.25;
+}
+
+.pf-essay-topnav :lang(zh) {
+  line-height: inherit;
+}
+
+.pf-essay-topnav .pf-essay-theme-btn {
+  line-height: 1;
+}
+
 table.postindex {
   width: 100%;
   margin: 0.25rem 0 2rem;

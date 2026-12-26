@@ -169,6 +169,7 @@ feedItem item = do
 idPages = ["favicon.ico",
            "googled46bf4e1cd540289.html",
            "CNAME",
+           "pages/tools.html",
            "index.html",
            ".nojekyll",
            "docmath.js"]

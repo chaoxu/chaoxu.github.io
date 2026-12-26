@@ -142,7 +142,7 @@ def check_xml(root, pages):
         errors.append("invalid sitemap root")
     urls = [e.findtext("{*}loc") or "" for e in root.findall("{*}url")]
     expected = {ROOT + ("" if p == "index.html" else p)
-                for p in pages if p not in {"404.html", "README.html"}}
+                for p in pages - redirects.keys() if p not in {"404.html", "README.html"}}
     if set(urls) != expected or len(urls) != len(expected):
         errors.append(f"sitemap coverage or duplicates: {sorted(expected ^ set(urls))}")
     for url in urls:
@@ -201,6 +201,8 @@ def main(site):
         for source in (Path(__file__).parent / folder).glob("*.md"):
             if folder + "/" + source.with_suffix(".html").name not in pages:
                 errors.append(f"missing output for {source.name}")
+    if redirects.get("pages/tools.html") != "/blog.html":
+        errors.append("missing Tools redirect to the writing archive")
     check_xml(ET.parse(site / "sitemap.xml").getroot(), pages)
     for prefix in ("", "cn"):
         path = prefix + "rss.xml"
