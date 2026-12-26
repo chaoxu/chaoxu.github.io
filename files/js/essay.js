@@ -36,8 +36,11 @@
     document.querySelectorAll("[data-pf-theme-toggle]").forEach((btn) => {
       const isDark = mode === "dark";
       btn.setAttribute("aria-pressed", String(isDark));
-      btn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
-      btn.setAttribute("title", isDark ? "Switch to light mode" : "Switch to dark mode");
+      const label = document.documentElement.lang.startsWith("zh")
+        ? (isDark ? "切换到浅色模式" : "切换到深色模式")
+        : (isDark ? "Switch to light mode" : "Switch to dark mode");
+      btn.setAttribute("aria-label", label);
+      btn.setAttribute("title", label);
       const short = btn.hasAttribute("data-pf-theme-short");
       btn.textContent = short ? (isDark ? "☀" : "☾") : isDark ? "☀ Light Mode" : "☾ Dark Mode";
     });
@@ -81,7 +84,7 @@
 
       const topLevel = Math.min(...headings.map((h) => Number(h.tagName.slice(1))));
       const nav = document.createElement("nav");
-      nav.setAttribute("aria-label", "Table of contents");
+      nav.setAttribute("aria-label", document.documentElement.lang.startsWith("zh") ? "目录" : "Table of contents");
 
       const rootUl = document.createElement("ul");
       let currentSubUl = null;
@@ -199,9 +202,19 @@
     if (refs.length === 0) return;
 
     const wideQuery = window.matchMedia("(min-width: 1181px)");
+    // References keep their listeners while layouts replace the rendered notes.
+    const notesByRef = new Map();
+    refs.forEach((ref) => {
+      const hi = (on) => notesByRef.get(ref)?.classList.toggle("is-highlighted", on);
+      ref.addEventListener("mouseenter", () => hi(true));
+      ref.addEventListener("mouseleave", () => hi(false));
+      ref.addEventListener("focus", () => hi(true));
+      ref.addEventListener("blur", () => hi(false));
+    });
 
     function layout() {
       rail.innerHTML = "";
+      notesByRef.clear();
       if (!wideQuery.matches) {
         if (footnoteContainer) footnoteContainer.classList.remove("pf-footnotes-enhanced");
         return;
@@ -218,6 +231,7 @@
         const note = document.createElement("div");
         note.className = "pf-sidenote";
         note.innerHTML = fnItem.innerHTML;
+        note.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
         note.querySelectorAll(".footnote-backref, a[role='doc-backlink']").forEach((el) => el.remove());
 
         const num = document.createElement("span");
@@ -226,18 +240,14 @@
         note.prepend(num);
 
         rail.appendChild(note);
+        notesByRef.set(ref, note);
+        note.classList.toggle("is-highlighted", ref.matches(":hover") || document.activeElement === ref);
 
         const anchorY = ref.getBoundingClientRect().top + window.scrollY - gridTop - 2;
         const prev = placed[placed.length - 1];
         const top = prev ? Math.max(anchorY, prev.top + prev.height + 14) : Math.max(0, anchorY);
         note.style.top = `${Math.round(top)}px`;
         placed.push({ top, height: note.offsetHeight });
-
-        const hi = (on) => note.classList.toggle("is-highlighted", on);
-        ref.addEventListener("mouseenter", () => hi(true));
-        ref.addEventListener("mouseleave", () => hi(false));
-        ref.addEventListener("focus", () => hi(true));
-        ref.addEventListener("blur", () => hi(false));
       });
 
       const tail = placed.length ? placed[placed.length - 1].top + placed[placed.length - 1].height : 0;

@@ -15,7 +15,7 @@ We consider a minimalistic soft heap, as there are soft heap with more operation
 
 The operation `insert` takes $O(1)$ time, `extract-min()` takes $O(1/\e)$ time. In this article, we can assume $\e=1/4$.
 
-During each insertion, the key of some elements might be increased. An element is corrupted if its key in the heap is strictly greater than the original key. If there are $I$ insertions into the soft heap, then at most $\eI$ elements can be corrupted. 
+During each insertion, the key of some elements might be increased. An element is corrupted if its key in the heap is strictly greater than the original key. If there are $I$ insertions into the soft heap, then at most $\e I$ elements can be corrupted.
 
 Although `extract-min()` might return an element that is not necessarily the minimum, but there is a bound on the amount of possible errors. Before [@KaplanKZZ18], I don't know of any application of soft heap other than vaguely knowing about it was used for minimum spanning tree.
 

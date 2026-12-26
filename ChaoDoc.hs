@@ -80,13 +80,13 @@ preprocessTheorems (Div attr xs)
  | isIncremental = do
           curId <- get
           put (curId + 1)
-          return $ Div (addAttr attr' "index" (pack $ show curId)) xs
+          return $ Div (addAttr attr' "data-index" (pack $ show curId)) xs
  | isOtherBlock = return $ Div attr' xs
  | otherwise = return (Div attr xs)
  where isIncremental= getClass attr `intersect` incrementalBlock /= []
        isOtherBlock= getClass attr `intersect` otherBlock /= []
        theoremType = head (getClass attr `intersect` theoremClasses)
-       attr' = addAttr attr "type" theoremType
+       attr' = addAttr attr "data-type" theoremType
 preprocessTheorems x = return x
 
 theoremFilter :: Pandoc -> Pandoc
@@ -99,8 +99,8 @@ theoremIndex (Div attr xs)
  | isIncremental = [(id,(fromJust t,fromJust index))]
  | otherwise = []
  where (id,_,parm) = attr
-       t = lookup "type" parm
-       index = lookup "index" parm
+       t = lookup "data-type" parm
+       index = lookup "data-index" parm
        isIncremental = fromJust t `elem` incrementalBlock
 theoremIndex _ = []
 
@@ -124,9 +124,9 @@ makeTheorem (Div attr xs)
  | isNothing t = Div attr xs
  | otherwise = Div (addClass attr "theorem-environment") (Plain [header]:xs)
  where (_,_,parm) = attr 
-       t = lookup "type" parm
+       t = lookup "data-type" parm
        name = lookup "title" parm
-       index = lookup "index" parm
+       index = lookup "data-index" parm
        header = Span (addClass nullAttr "theorem-header") [typetext,indextext,nametext]
        typetext = Span (addClass nullAttr "type") [Str $ fromJust t]
        indextext = if isNothing index 

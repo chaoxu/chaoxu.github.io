@@ -3,7 +3,7 @@
    Authoritative CSS Variables & Layout Resets
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Inconsolata:wght@400;500;600;700&display=swap');
+@import url('/files/chao-ui/fonts.css');
 
 :root {
   /* Fonts */

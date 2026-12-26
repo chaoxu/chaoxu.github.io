@@ -370,7 +370,7 @@ Tsuyoshi Hirayama, Yuhao Liu, Kazuhisa Makino, Ke Shi, <strong>Chao Xu</strong>
 <h2>Example: Min <span class="math inline">\(k\)</span>-cut in graphs</h2>
 <div class="columns">
 <div class="column" style="width:40%;">
-<p><img data-src="figures/graph.png" alt="Elephant"> <span class="math inline">\(G=(V,E)\)</span> is a graph.</p>
+<p><img alt="Three groups of vertices with the edges between groups highlighted in red." data-src="figures/graph.png"> <span class="math inline">\(G=(V,E)\)</span> is a graph.</p>
 </div><div class="column" style="width:60%;">
 <ul>
 <li class="fragment"><span class="math inline">\(F\)</span> is a <span class="math inline">\(k\)</span>-cut if <span class="math inline">\(G-F\)</span> has at least <span class="math inline">\(k\)</span> components.</li>
@@ -387,7 +387,7 @@ Tsuyoshi Hirayama, Yuhao Liu, Kazuhisa Makino, Ke Shi, <strong>Chao Xu</strong>
 <div class="column" style="width:40%;">
 <div class="quarto-figure quarto-figure-left">
 <figure>
-<p><img data-src="figures/hypergraphcut.png"></p>
+<p><img alt="A circle marks S amid overlapping hyperedges." data-src="figures/hypergraphcut.png"></p>
 <figcaption>Hypergraph</figcaption>
 </figure>
 </div>
@@ -406,7 +406,7 @@ Tsuyoshi Hirayama, Yuhao Liu, Kazuhisa Makino, Ke Shi, <strong>Chao Xu</strong>
 <div class="column" style="width:40%;">
 <div class="quarto-figure quarto-figure-left">
 <figure>
-<p><img data-src="figures/hypergraphcut.png"></p>
+<p><img alt="A circle marks S amid overlapping hyperedges." data-src="figures/hypergraphcut.png"></p>
 <figcaption>Hypergraph</figcaption>
 </figure>
 </div>
@@ -452,12 +452,12 @@ Tsuyoshi Hirayama, Yuhao Liu, Kazuhisa Makino, Ke Shi, <strong>Chao Xu</strong>
 <h2>Technique:Deletion</h2>
 <p>Deletion: Solve <span class="math inline">\(j\)</span>-partition on <span class="math inline">\(f_{\setminus X}\)</span> and <span class="math inline">\(k-j\)</span>-partition on <span class="math inline">\(f_{\setminus (V\setminus X)}\)</span> where <span class="math inline">\(0&lt;j&lt;k\)</span>.</p>
 
-<img data-src="figures/deletion.png" class="r-stretch quarto-figure-center"></section>
+<img alt="A vertical line separates parts in X from parts in its complement." data-src="figures/deletion.png" class="r-stretch quarto-figure-center"></section>
 <section id="techniquecontraction" class="slide level2">
 <h2>Technique:Contraction</h2>
 <p>Contraction: Solve <span class="math inline">\(k\)</span>-partition on <span class="math inline">\(f_{/X}\)</span>, such that <span class="math inline">\(X\)</span> does not cross some minimum <span class="math inline">\(k\)</span>-partition.</p>
 
-<img data-src="figures/contraction.png" class="r-stretch quarto-figure-center"></section>
+<img alt="X lies inside the second of three parts." data-src="figures/contraction.png" class="r-stretch quarto-figure-center"></section>
 <section id="previous-results-by-technique" class="slide level2">
 <h2>Previous Results by Technique</h2>
 <table>
@@ -561,9 +561,9 @@ Tsuyoshi Hirayama, Yuhao Liu, Kazuhisa Makino, Ke Shi, <strong>Chao Xu</strong>
 </ul>
 <div class="columns">
 <div class="column" style="width:40%;">
-<p><img data-src="figures/2size.png"></p>
+<p><img alt="Three parts with three, two and three elements." data-src="figures/2size.png"></p>
 </div><div class="column" style="width:45%;">
-<p><img data-src="figures/trivial.png"></p>
+<p><img alt="One part contains six elements and four parts contain one element each." data-src="figures/trivial.png"></p>
 </div>
 </div>
 </section>
@@ -571,7 +571,7 @@ Tsuyoshi Hirayama, Yuhao Liu, Kazuhisa Makino, Ke Shi, <strong>Chao Xu</strong>
 <h2>Warmup: Submodular <span class="math inline">\(3\)</span>-partition</h2>
 <p>A partition <span class="math inline">\({\cal X}\)</span> is noncrossing with a partition <span class="math inline">\({\cal Y}\)</span> if there is a component of <span class="math inline">\(\mathcal{X}\)</span> that is contained in some component of <span class="math inline">\(\mathcal{Y}\)</span>.</p>
 
-<img data-src="figures/noncrossing.png" class="r-stretch quarto-figure-center"></section>
+<img alt="The dashed subset lies entirely inside one of three parts." data-src="figures/noncrossing.png" class="r-stretch quarto-figure-center"></section>
 <section id="main-observation" class="slide level2">
 <h2>Main observation</h2>
 <div class="callout callout-note no-icon callout-titled callout-style-default">
@@ -585,7 +585,7 @@ Tsuyoshi Hirayama, Yuhao Liu, Kazuhisa Makino, Ke Shi, <strong>Chao Xu</strong>
 </div>
 </div>
 
-<img data-src="figures/alg1.png" class="r-stretch quarto-figure-center"></section>
+<img alt="Min3Partition uses brute force for up to six elements, tries singleton parts and a minimum nontrivial partition, then returns the cheapest candidate." data-src="figures/alg1.png" class="r-stretch quarto-figure-center"></section>
 <section id="running-time-analysis" class="slide level2">
 <h2>Running Time Analysis</h2>
 <p><span class="math display">\[\begin{align*}
@@ -611,7 +611,7 @@ T(n) &amp;= \max_{\substack{a+b=n\\ 1\leq a\leq b \leq n-2}} T(a+1)+T(b+1)+O(n \
 <h2>Case 1: A row with two <span class="math inline">\(0\)</span>s</h2>
 <p><span class="math inline">\(\mathcal{X}\)</span> a minimum non-trivial <span class="math inline">\(2\)</span>-partition. <span class="math inline">\(\mathcal{Y}\)</span> a minimum <span class="math inline">\(3\)</span>-partition that is <span class="math inline">\(2\)</span>-size.</p>
 
-<img data-src="figures/config1.png" class="r-stretch quarto-figure-center"><p><span class="math inline">\(n^+\)</span> means at least <span class="math inline">\(n\)</span>, <span class="math inline">\(n\)</span> means exactly <span class="math inline">\(n\)</span>. <span class="math inline">\(X_1\subset Y_1\)</span>. DONE.</p>
+<img alt="Intersection counts by row are (2+, 0, 0) and (0+, 2+, 2+)." data-src="figures/config1.png" class="r-stretch quarto-figure-center"><p><span class="math inline">\(n^+\)</span> means at least <span class="math inline">\(n\)</span>, <span class="math inline">\(n\)</span> means exactly <span class="math inline">\(n\)</span>. <span class="math inline">\(X_1\subset Y_1\)</span>. DONE.</p>
 </section>
 <section id="case-2-a-row-with-one-0" class="slide level2">
 <h2>Case 2: A row with one <span class="math inline">\(0\)</span></h2>
@@ -619,13 +619,13 @@ T(n) &amp;= \max_{\substack{a+b=n\\ 1\leq a\leq b \leq n-2}} T(a+1)+T(b+1)+O(n \
 <div class="column" style="width:30%;">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="figures/config2.png"></p>
+<p><img alt="Intersection counts by row are (1+, 1+, 0) and (?, 1+, 2+)." data-src="figures/config2.png"></p>
 </figure>
 </div>
 </div><div class="column" style="width:70%;">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="figures/xy2.png"></p>
+<p><img alt="The top-right cell is empty. Y′ puts the top-left and top-middle cells in separate groups and groups the remaining nonempty cells together. X′ isolates the bottom-right cell and groups the other nonempty cells together." data-src="figures/xy2.png"></p>
 </figure>
 </div>
 </div>
@@ -643,12 +643,12 @@ T(n) &amp;= \max_{\substack{a+b=n\\ 1\leq a\leq b \leq n-2}} T(a+1)+T(b+1)+O(n \
 <h2>Case 3: No <span class="math inline">\(0\)</span>s in any row</h2>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="figures/config3.png"></p>
+<p><img alt="Intersection counts by row are (1+, 1+, 1+) and (1+, 1+, 2+)." data-src="figures/config3.png"></p>
 </figure>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="figures/xy3.png"></p>
+<p><img alt="All six cells are nonempty. Y′ puts the top-left and top-middle cells in separate groups and groups the remaining nonempty cells together. X′ isolates the bottom-right cell and groups the other nonempty cells together." data-src="figures/xy3.png"></p>
 </figure>
 </div>
 <p><span class="math inline">\(\mathcal{X}\)</span> is noncrossing with <span class="math inline">\(\mathcal{Y}'\)</span>.</p>
@@ -693,7 +693,7 @@ T(n) &amp;= \max_{\substack{a+b=n\\ 1\leq a\leq b \leq n-2}} T(a+1)+T(b+1)+O(n \
 </div>
 </div>
 </div><div class="column" style="width:50%;">
-<p><img data-src="figures/compatible.png"> Noncrossing = Compatible if <span class="math inline">\(|\mathcal{X}|=2\)</span>.</p>
+<p><img alt="Dashed subsets lie inside parts of a partition." data-src="figures/compatible.png"> Noncrossing = Compatible if <span class="math inline">\(|\mathcal{X}|=2\)</span>.</p>
 </div>
 </div>
 </section>
@@ -724,7 +724,7 @@ T(n) &amp;= \max_{\substack{a+b=n\\ 1\leq a\leq b \leq n-2}} T(a+1)+T(b+1)+O(n \
 <section id="algorithm-for-4-partition" class="slide level2">
 <h2>Algorithm for 4-partition</h2>
 
-<img data-src="figures/alg2.png" class="r-stretch quarto-figure-center"></section>
+<img alt="Min4Partition uses brute force for up to twelve elements and compares candidate partitions obtained by deletion and contraction." data-src="figures/alg2.png" class="r-stretch quarto-figure-center"></section>
 <section id="analysis-of-running-time" class="slide level2">
 <h2>Analysis of running time</h2>
 <div>
@@ -792,7 +792,7 @@ T(n) &amp;= \max_{\substack{a+b=n\\ 1\leq a\leq b \leq n-2}} T(a+1)+T(b+1)+O(n \
 <li class="fragment">Similarly for min-<span class="math inline">\(4\)</span>-partition, and set its value to be <span class="math inline">\(1\)</span> (<span class="math inline">\({12 \brace 4}=611501\)</span> constraints).</li>
 <li class="fragment">Almost 800k constraints with 4k variables!</li>
 <li class="fragment">We can be smart: most constraints are redundant,</li>
-<li class="fragment">but in this day and age, that is nothing for Gurobi <img data-src="figures/gurobi.png" style="width:1em"> 🤷</li>
+<li class="fragment">but in this day and age, that is nothing for Gurobi <img alt="" data-src="figures/gurobi.png" style="width:1em"> 🤷</li>
 </ul>
 </section>
 <section id="remaining-lp" class="slide level2">
@@ -823,7 +823,7 @@ T(n) &amp;= \max_{\substack{a+b=n\\ 1\leq a\leq b \leq n-2}} T(a+1)+T(b+1)+O(n \
 <div class="column" style="width:40%;">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="figures/counterexample.png"></p>
+<p><img alt="Bold arcs join marked cells along the left and lower edges of a grid." data-src="figures/counterexample.png"></p>
 </figure>
 </div>
 </div><div class="column" style="width:50%;">

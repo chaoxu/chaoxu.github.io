@@ -13,6 +13,11 @@ table.postindex {
   font-size: 0.96875rem;
 }
 
+table.postindex th {
+  padding-inline: 0;
+  text-align: start;
+}
+
 table.postindex tr td {
   padding: 0.42rem 0;
   border-bottom: 0;
@@ -65,8 +70,7 @@ table.postindex cite {
   font-size: 0.9rem;
   background-color: var(--pf-essay-bg);
   color: var(--pf-essay-fg);
-  border: 1px solid var(--pf-essay-rule-strong);
-  outline: none;
+  border: 1px solid var(--pf-essay-muted);
 }
 
 .archive-filter-input::placeholder {

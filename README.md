@@ -13,10 +13,24 @@ title: README
 10. The math are shown with [KaTex](https://katex.org/), rendered offline.
 11. Typography and reusable visual components follow the [chao-ui essay guidance](https://github.com/chaoxu/chao-ui/blob/main/docs/essay.md). Mathematical notation uses KaTeX's coordinated fonts.
 12. To compile just `ChaoDoc.hs`, you need `pandoc` and `citeproc`. To compile the `site.hs`, additionally you need `hakyll`.
-13. For the homepage, I generate with python. Needs to run `pip install pyyaml mistune jinja2 bs4` on a new machine. 
-14. KaTeX offline compilation. Requires [katex_cli](https://github.com/chaoxu/katex_cli). Build it and copy the executable into the base directory, and name it `katex_cli`.
-15. Make sure install llvm 13 for things to work correctly. This will be an issue until Hakyll start to work for higher pandoc version.
+13. The homepage uses Python, Jinja2, Mistune and PyYAML. Install the versions in `requirements.txt` in a virtual environment.
+14. Node runs `render-math.cjs` for posts, pages, feeds and the homepage. The KaTeX 0.19.1 distribution and font licenses in `files/katex/` come from chao-ui.
 
+## Local verification
+
+With the Stack dependencies for LTS 20.26 and the Python environment ready, run the following from the repository root.
+
+```sh
+stack build
+stack exec chaosite clean
+stack exec chaosite build
+python3 pub.py > _site/index.html
+python3 check-site.py _site
+```
+
+The checker reads the output directory without making network requests. It checks local targets, fragments, CSS assets, HTML structure, MathML, both RSS feeds and sitemap coverage. A clean build removes stale files that could hide broken links.
+
+With Playwright and Chromium available, run `node tests/archive-search.cjs _site` to test archive search against the rendered math.
 
 # Notes
 

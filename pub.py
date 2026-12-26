@@ -2,14 +2,12 @@ import yaml
 import re
 import mistune
 import html
-import functools
-import sys
 from jinja2 import Template
 import io
-from bs4 import BeautifulSoup as bs
+import subprocess
 
 def render_inline_math(renderer, text):
-    return r'<span class="math">' + text + r'</span>'
+    return r'<span class="math">' + html.escape(text) + r'</span>'
 
 def parse_inline_math(inline, m, state):
     text = m.group('math')
@@ -116,8 +114,4 @@ file = io.open("index_template.html", "r", encoding="utf-8")
 template = Template(file.read())
 root = template.render(pub_types=parsed).splitlines()
 filtered = list(filter(lambda x: not re.match(r'^\s*$', x), root))
-#print("\n".join(filtered).encode('utf8'))
-sys.stdout.buffer.write("\n".join(filtered).encode('utf8'))
-#soup = bs(root)                #make BeautifulSoup
-#prettyHTML = soup.prettify()
-#print(prettyHTML.encode("utf-8"))
+subprocess.run(["node", "render-math.cjs"], input="\n".join(filtered), encoding="utf-8", check=True)
