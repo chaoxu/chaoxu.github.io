@@ -93,7 +93,7 @@ what these new AI things are.</p>
 <h2 data-number="1" id="use-agents"><span class="header-section-number">1</span> Use Agents</h2>
 <p>An <em>agent</em> is an AI that uses tools. Here the tools are
 exactly what you would use on a computer: operating system, Python, a
-LaTeX compiler, SAGE math, a browser. Agents can interact with the
+LaTeX compiler, SageMath, a browser. Agents can interact with the
 environment and actually “do” things. The model has no durable memory of
 its own; the harness manages the context it receives and the state it
 leaves behind.</p>
@@ -113,10 +113,10 @@ in git if you like. Progress is not lost, you can keep advancing.</li>
 you point it at. You have much more control over what agents can do. A
 clean <code>STATEMENT.md</code> with your exact conventions beats
 re-explaining notation every conversation.</li>
-<li><strong>Tool use.</strong> Gurobi to construct counterexamples, SAGE
-to compute some polynomial, LEAN to formally verify some statement it
-proved, access to your compute cluster, and tools that help with your
-computation that you never knew existed.</li>
+<li><strong>Tool use.</strong> Gurobi to construct counterexamples,
+SageMath to compute some polynomial, Lean to formally verify some
+statement it proved, access to your compute cluster, and tools that help
+with your computation that you never knew existed.</li>
 <li><strong>Long autonomous runs.</strong> You can hand it a hard
 target, leave, and come back to either progress or a precise record of
 what failed.</li>
@@ -148,8 +148,7 @@ remain explicit.</em></p>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>Choose your own approaches and have a separate agent check the answer.</span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">STATEMENT</span><span class="co">]</span></span></code></pre></div>
-<h2 data-number="2" id="explanations-and-improvements"><span class="header-section-number">2</span> Explanations and
-Improvements</h2>
+<h2 data-number="2" id="explanations"><span class="header-section-number">2</span> Explanations</h2>
 <p>The prompt combines ideas from the <a href="https://cdn.openai.com/pdf/04d1d1e4-bc75-476a-97cf-49055cd98d31/cdc_prompt.pdf">CDC
 prompt</a>, <a href="https://github.com/frenzymath/Danus">Danus</a>, and
 things learned from my own runs. It is a starting point, not a finished
@@ -213,7 +212,7 @@ help, but they also duplicate work and increase cost.</li>
 <li>Make the prompt into a skill so copy paste is not needed.</li>
 <li>Ask that long or heavy jobs go to a remote host, not this machine,
 with their small durable certificates copied back.</li>
-<li>Use tools like Gurobi, Sage. Ask the user what they have.</li>
+<li>Use tools like Gurobi, SageMath. Ask the user what they have.</li>
 <li>Create standard prompts for subagent types.</li>
 <li>Use scripts to enforce all the gates.</li>
 <li>Anything else you thought of and think “maybe the agent should do
@@ -282,15 +281,18 @@ accepted proofs and independent reviews, and include total cost and
 failed or paused runs. A workflow needs evidence from the problems you
 care about.</p>
 <p><strong>What about formal proofs?</strong> The most popular formal
-proof system right now is LEAN. If you are fluent in LEAN, definitely
-incorporate it. There are a few issues to consider: 1. If you are not
-fluent enough in LEAN, then it is a false sense of safety. You need to
-check if the LEAN formulation actually matches the natural math
-statement, and there are no strange escape hatches hidden in there. 2.
-Autoformalization of proofs might not be good enough to handle the
-provided natural proof. 3. The math you care about is not well
-represented in mathlib, making formalization (both by AI and by human)
-much harder.</p>
+proof system right now is Lean. If you are fluent in Lean, definitely
+incorporate it. There are a few issues to consider:</p>
+<ol type="1">
+<li>If you are not fluent enough in Lean, then it is a false sense of
+safety. You need to check if the Lean formulation actually matches the
+natural math statement, and there are no strange escape hatches hidden
+in there.</li>
+<li>Autoformalization of proofs might not be good enough to handle the
+provided natural proof.</li>
+<li>The math you care about is not well represented in mathlib, making
+formalization (both by AI and by human) much harder.</li>
+</ol>
 <p><strong>What is Pro reasoning mode?</strong> <a href="https://developers.openai.com/api/docs/guides/reasoning#reasoning-mode">Reasoning
 mode and reasoning effort</a> are separate controls. Pro mode makes the
 model do more work before answering, which increases latency, token use,

@@ -49,7 +49,7 @@ what these new AI things are.</p>
 <h2 data-number="1" id="use-agents"><span class="header-section-number">1</span> Use Agents</h2>
 <p>An <em>agent</em> is an AI that uses tools. Here the tools are
 exactly what you would use on a computer: operating system, Python, a
-LaTeX compiler, SAGE math, a browser. Agents can interact with the
+LaTeX compiler, SageMath, a browser. Agents can interact with the
 environment and actually “do” things. The model has no durable memory of
 its own; the harness manages the context it receives and the state it
 leaves behind.</p>
@@ -69,10 +69,10 @@ in git if you like. Progress is not lost, you can keep advancing.</li>
 you point it at. You have much more control over what agents can do. A
 clean <code>STATEMENT.md</code> with your exact conventions beats
 re-explaining notation every conversation.</li>
-<li><strong>Tool use.</strong> Gurobi to construct counterexamples, SAGE
-to compute some polynomial, LEAN to formally verify some statement it
-proved, access to your compute cluster, and tools that help with your
-computation that you never knew existed.</li>
+<li><strong>Tool use.</strong> Gurobi to construct counterexamples,
+SageMath to compute some polynomial, Lean to formally verify some
+statement it proved, access to your compute cluster, and tools that help
+with your computation that you never knew existed.</li>
 <li><strong>Long autonomous runs.</strong> You can hand it a hard
 target, leave, and come back to either progress or a precise record of
 what failed.</li>
@@ -104,8 +104,7 @@ remain explicit.</em></p>
 <span id="cb1-4"><a href="https://chaoxu.prof/posts/2026-07-18-ai-agents-for-the-working-mathematician.html#cb1-4" aria-hidden="true" tabindex="-1"></a>Choose your own approaches and have a separate agent check the answer.</span>
 <span id="cb1-5"><a href="https://chaoxu.prof/posts/2026-07-18-ai-agents-for-the-working-mathematician.html#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-6"><a href="https://chaoxu.prof/posts/2026-07-18-ai-agents-for-the-working-mathematician.html#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">STATEMENT</span><span class="co">]</span></span></code></pre></div>
-<h2 data-number="2" id="explanations-and-improvements"><span class="header-section-number">2</span> Explanations and
-Improvements</h2>
+<h2 data-number="2" id="explanations"><span class="header-section-number">2</span> Explanations</h2>
 <p>The prompt combines ideas from the <a href="https://cdn.openai.com/pdf/04d1d1e4-bc75-476a-97cf-49055cd98d31/cdc_prompt.pdf">CDC
 prompt</a>, <a href="https://github.com/frenzymath/Danus">Danus</a>, and
 things learned from my own runs. It is a starting point, not a finished
@@ -169,7 +168,7 @@ help, but they also duplicate work and increase cost.</li>
 <li>Make the prompt into a skill so copy paste is not needed.</li>
 <li>Ask that long or heavy jobs go to a remote host, not this machine,
 with their small durable certificates copied back.</li>
-<li>Use tools like Gurobi, Sage. Ask the user what they have.</li>
+<li>Use tools like Gurobi, SageMath. Ask the user what they have.</li>
 <li>Create standard prompts for subagent types.</li>
 <li>Use scripts to enforce all the gates.</li>
 <li>Anything else you thought of and think “maybe the agent should do
@@ -238,15 +237,18 @@ accepted proofs and independent reviews, and include total cost and
 failed or paused runs. A workflow needs evidence from the problems you
 care about.</p>
 <p><strong>What about formal proofs?</strong> The most popular formal
-proof system right now is LEAN. If you are fluent in LEAN, definitely
-incorporate it. There are a few issues to consider: 1. If you are not
-fluent enough in LEAN, then it is a false sense of safety. You need to
-check if the LEAN formulation actually matches the natural math
-statement, and there are no strange escape hatches hidden in there. 2.
-Autoformalization of proofs might not be good enough to handle the
-provided natural proof. 3. The math you care about is not well
-represented in mathlib, making formalization (both by AI and by human)
-much harder.</p>
+proof system right now is Lean. If you are fluent in Lean, definitely
+incorporate it. There are a few issues to consider:</p>
+<ol type="1">
+<li>If you are not fluent enough in Lean, then it is a false sense of
+safety. You need to check if the Lean formulation actually matches the
+natural math statement, and there are no strange escape hatches hidden
+in there.</li>
+<li>Autoformalization of proofs might not be good enough to handle the
+provided natural proof.</li>
+<li>The math you care about is not well represented in mathlib, making
+formalization (both by AI and by human) much harder.</li>
+</ol>
 <p><strong>What is Pro reasoning mode?</strong> <a href="https://developers.openai.com/api/docs/guides/reasoning#reasoning-mode">Reasoning
 mode and reasoning effort</a> are separate controls. Pro mode makes the
 model do more work before answering, which increases latency, token use,
@@ -385,7 +387,7 @@ to their 401(k). This is because such limit is based on the plan, and
 not based on the person.</p>
 <p>See <a href="https://www.kitces.com/blog/coordinating-contributions-multiple-employer-sponsored-defined-contribution-plans-401k-defined-benefit/">Michael
 Kitces’s excellent article about the problem</a>.</p>
-<p>Kitce’s article outlined there are two ways to determine if some
+<p>Kitces’s article outlined there are two ways to determine if some
 entities are related. Here we focus on the easier one, the controlled
 group. Another good source for controlled groups is <a href="https://www.betterment.com/401k/resources/controlled-groups">betterment’s
 article</a>.</p>
@@ -397,7 +399,7 @@ is actually happening.</p>
 called controlled groups. The idea is these companies are controlled by
 the same entity. So they could as well be made into a single company. So
 if they are a single company, they should not be contributing more than
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math></span> to a employers 401(k).</p>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math></span> to an employee’s 401(k).</p>
 <p>However, there are overlap of the groups. So a partition must be
 created. This partition, which I call it the controlled partition, need
 to have the property that each partition class is a subset of some
@@ -426,8 +428,7 @@ estates.</p>
 <p>We define a few terms.</p>
 <ol type="1">
 <li>A set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span> of entities is a P-set, if
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span> have the following property.</li>
-</ol>
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span> have the following property.
 <ul>
 <li>there exists a special vertex <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>∈</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">p\in
 S</annotation></semantics></math></span>, called the parent.</li>
@@ -436,36 +437,32 @@ all <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semant
 <li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo stretchy="false">(</mo><mi>p</mi><mi>v</mi><mo stretchy="false">)</mo><mo>≥</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">w(pv)\geq 0.8</annotation></semantics></math></span> for at least two
 distinct vertices in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>∖</mo><mrow><mo fence="true">{</mo><mi>p</mi><mo fence="true">}</mo></mrow></mrow><annotation encoding="application/x-tex">S\setminus
 \set{p}</annotation></semantics></math></span>.</li>
-</ul>
-<ol start="2" type="1">
-<li>A set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span> is a B-set, if <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>S</mi><mi mathvariant="normal">∣</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">|S|\geq 2</annotation></semantics></math></span>, and there exists a set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>⊆</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">T\subseteq U</annotation></semantics></math></span> such that <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>T</mi><mi mathvariant="normal">∣</mi><mo>≤</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">|T|\leq 5</annotation></semantics></math></span>, and</li>
-</ol>
+</ul></li>
+<li>A set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span> is a B-set, if <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>S</mi><mi mathvariant="normal">∣</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">|S|\geq 2</annotation></semantics></math></span>, and there exists a set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>⊆</mo><mi>U</mi></mrow><annotation encoding="application/x-tex">T\subseteq U</annotation></semantics></math></span> such that <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>T</mi><mi mathvariant="normal">∣</mi><mo>≤</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">|T|\leq 5</annotation></semantics></math></span>, and
 <ul>
 <li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mi>t</mi><mo>∈</mo><mi>T</mi></mrow></msub><mi>w</mi><mo stretchy="false">(</mo><mi>t</mi><mi>v</mi><mo stretchy="false">)</mo><mo>≥</mo><mn>0.8</mn></mrow><annotation encoding="application/x-tex">\sum_{t\in T} w(tv)\geq 0.8</annotation></semantics></math></span> for
 each <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">v\in S</annotation></semantics></math></span>,</li>
 <li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mi>t</mi><mo>∈</mo><mi>T</mi></mrow></msub><msub><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mi>v</mi><mo>∈</mo><mi>S</mi></mrow></msub><mrow><mo fence="true">{</mo><mi>w</mi><mo stretchy="false">(</mo><mi>t</mi><mi>v</mi><mo stretchy="false">)</mo><mo fence="true">}</mo></mrow><mo>≥</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">\sum_{t\in T} \min_{v\in S} \set{w(tv)}
 \geq 0.5</annotation></semantics></math></span>.</li>
-</ul>
-<ol start="3" type="1">
-<li>A set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span> is a C-set, if <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>S</mi><mi mathvariant="normal">∣</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">|S|\geq 3</annotation></semantics></math></span> and</li>
-</ol>
+</ul></li>
+<li>A set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span> is a C-set, if <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>S</mi><mi mathvariant="normal">∣</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">|S|\geq 3</annotation></semantics></math></span> and
 <ul>
 <li>for each <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">v\in S</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span> is in a P-set contained in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span>, or a B-set contained in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span>.</li>
 <li>at least one vertex <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>∈</mo><mi>S</mi></mrow><annotation encoding="application/x-tex">v\in S</annotation></semantics></math></span> is a
 parent vertex of some P-set contained in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span>, and is also a vertex of a B-set contained
 in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span>.</li>
-</ul>
+</ul></li>
+</ol>
 <p>The P-set, B-set and C-set reflects Parent-Subsidiary Controlled
 Group, Brother-Sister Controlled Group and Combined Controlled Group,
-respecitvely. Note I’m still simplfying here. There are some attribution
-problems. For example, someone could own a trust which owns a company,
-and this has to be taken into consideration for the controlled
-groups.</p>
+respectively. Note I’m still simplifying here. There are some
+attribution problems. For example, someone could own a trust which owns
+a company, and this has to be taken into consideration for the
+controlled groups.</p>
 <p>Here I found a few useful facts.</p>
 <ol type="1">
-<li>It’s possible that two B-set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> and
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span> intersects, but <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>∪</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A\cup B</annotation></semantics></math></span> is not a B-set:</li>
-</ol>
+<li><p>It’s possible that two B-set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span>
+and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span> intersects, but <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>∪</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A\cup B</annotation></semantics></math></span> is not a B-set:</p>
 <p>Consider there are two sets of size <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn></mrow><annotation encoding="application/x-tex">5</annotation></semantics></math></span> in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi></mrow><annotation encoding="application/x-tex">U</annotation></semantics></math></span>,
 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">T_1</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">T_2</annotation></semantics></math></span>. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><msub><mi>T</mi><mn>1</mn></msub><mo>∩</mo><msub><mi>T</mi><mn>2</mn></msub><mi mathvariant="normal">∣</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|T_1\cap T_2|
 = 1</annotation></semantics></math></span>.</p>
@@ -478,31 +475,37 @@ weight <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><sem
 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mn>1</mn></msub><mo>∪</mo><msub><mi>T</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">T_1\cup T_2</annotation></semantics></math></span> with size no larger than
 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn></mrow><annotation encoding="application/x-tex">5</annotation></semantics></math></span> can make sure incoming weights for
 each vertex in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>∪</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A\cup B</annotation></semantics></math></span> is at least
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.8</mn></mrow><annotation encoding="application/x-tex">0.8</annotation></semantics></math></span>.</p>
-<ol start="2" type="1">
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.8</mn></mrow><annotation encoding="application/x-tex">0.8</annotation></semantics></math></span>.</p></li>
 <li><p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>⊆</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A\subseteq B</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span> is a B-set, then <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> is a B-set if <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>A</mi><mi mathvariant="normal">∣</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">|A|\geq 2</annotation></semantics></math></span>.</p></li>
 <li><p>Two P-sets <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span> such that <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>∩</mo><mi>B</mi><mo mathvariant="normal">≠</mo><mi mathvariant="normal">∅</mi></mrow><annotation encoding="application/x-tex">A\cap
 B\neq \emptyset</annotation></semantics></math></span>, then <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>∪</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A\cup B</annotation></semantics></math></span> is
-a P-set.</p></li>
-</ol>
+a P-set.</p>
 <p>This mean there is a unique maximal P-set containing a particular
-vertex.</p>
-<ol start="4" type="1">
-<li>If any set is a C-set, then the union of all P-sets and B-sets is a
-C-set.</li>
-</ol>
+vertex.</p></li>
+<li><p>If any set is a C-set, then the union of all P-sets and B-sets is
+a C-set.</p>
 <p>Looking at the letter of the law, any C-set together with some other
 P-set and B-set is still a C-set. This means two companies that is not
-related in any way can be classified to be related.</p>
+related in any way can be classified to be related.</p></li>
+</ol>
 ]]></description>
     <pubDate>Sun, 06 Feb 2022 00:00:00 UT</pubDate>
     <guid>https://chaoxu.prof/posts/2022-02-06-related-companies-and-controlled-groups.html</guid>
     <dc:creator>Chao Xu</dc:creator>
 </item>
 <item>
-    <title>Test conjectures on $k$-partitions over submodular functions</title>
+    <title>Test conjectures on k-partitions over submodular functions</title>
     <link>https://chaoxu.prof/posts/2022-01-30-test-conjectures-on-k-partitions.html</link>
-    <description><![CDATA[<p>This article considers tools one can use to quickly test conjectures.
+    <description><![CDATA[<blockquote>
+<p><strong>Update (2026-12-26).</strong> Submodular <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn></mrow><annotation encoding="application/x-tex">4</annotation></semantics></math></span>-partition has since been solved in
+polynomial time by Tsuyoshi Hirayama, Yuhao Liu, Kazuhisa Makino, Ke
+Shi, and Chao Xu (SODA 2023; <em>Mathematical Programming</em>, 2024),
+and submodular <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn></mrow><annotation encoding="application/x-tex">5</annotation></semantics></math></span>-partition has been
+solved in polynomial time by Yuhao Liu, Ke Shi, and Chao Xu (<a href="https://arxiv.org/abs/2611.21187"><em>A Polynomial Time Algorithm
+for Finding a Minimum 5-Partition of a Submodular Function</em></a>,
+<code>arXiv:2611.21187</code>).</p>
+</blockquote>
+<p>This article considers tools one can use to quickly test conjectures.
 I work in combinatorial optimization, and often there are cases where
 one can phrase a problem as a conjecture over a finite domain. Testing
 conjectures using brute force quickly becomes infeasible due to
@@ -740,15 +743,15 @@ solving the conjecture for <span class="katex"><math xmlns="http://www.w3.org/19
 <item>
     <title>Yotta Savings and covering designs</title>
     <link>https://chaoxu.prof/posts/2020-07-11-yotta-savings-and-covering-designs.html</link>
-    <description><![CDATA[<p><a href="https://www.withyotta.com/">Yotta Savings</a> is a FDIC
-insured savings account that gives you “interest” in another way. It has
-a 0.2% APR. It is much better than the APR of many banks, but much worse
-than actual high APR savings accounts, e.g. Marcus, Ally. However, for
-each $25, Yotta gives you a ticket weekly to their drawing, which you
-would have some chance of winning a big amount of money. This is very
-close to <a href="https://en.wikipedia.org/wiki/Premium_Bond">Premium
-Bond</a> in the UK. What if one wants to actually figure out the actual
-APR one can hope for. People at <a href="https://news.ycombinator.com/item?id=23780062">Hacker News</a>
+    <description><![CDATA[<p><a href="https://www.withyotta.com/">Yotta Savings</a> is an
+FDIC-insured savings account that gives you “interest” in another way.
+It has a 0.2% APR. It is much better than the APR of many banks, but
+much worse than actual high APR savings accounts, e.g. Marcus, Ally.
+However, for each $25, Yotta gives you a ticket weekly to their drawing,
+which you would have some chance of winning a big amount of money. This
+is very close to <a href="https://en.wikipedia.org/wiki/Premium_Bond">Premium Bond</a> in
+the UK. What if one wants to actually figure out the actual APR one can
+hope for. People at <a href="https://news.ycombinator.com/item?id=23780062">Hacker News</a>
 already did a lot of analysis, and in expectation you are looking at
 more than 3% APR. If you are going to sign up, please use my referral
 code <code>CHAO1</code> and we both get 100 tickets.</p>
@@ -760,12 +763,10 @@ money in there. Note each person can have at most 10000 tickets, so a
 maximum investment of $250,000.</p>
 <p>Recall <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mi>n</mi><mo stretchy="false">]</mo><mo>=</mo><mrow><mo fence="true">{</mo><mn>1</mn><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><mi>n</mi><mo fence="true">}</mo></mrow></mrow><annotation encoding="application/x-tex">[n]=\set{1,\ldots,n}</annotation></semantics></math></span>. Each
 ticket allows you to pick a size <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn></mrow><annotation encoding="application/x-tex">6</annotation></semantics></math></span>
-subset <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span> of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>70</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[70]</annotation></semantics></math></span>, and a single element <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span> from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>25</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[25]</annotation></semantics></math></span>. At the end of the week, Yotta also
-would have drawn a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn></mrow><annotation encoding="application/x-tex">6</annotation></semantics></math></span> element subset
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>70</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[70]</annotation></semantics></math></span>, and a single element <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span> from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>25</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[25]</annotation></semantics></math></span>.
-Let a combination <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>X</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(X,y)</annotation></semantics></math></span> be called a
-ticket, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span> is the space of all
-tickets. A draw is also a ticket.</p>
+subset <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi></mrow><annotation encoding="application/x-tex">X</annotation></semantics></math></span> of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>70</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[70]</annotation></semantics></math></span>, and a single element <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span> from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>25</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[25]</annotation></semantics></math></span>.
+At the end of the week, Yotta also would have drawn a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn></mrow><annotation encoding="application/x-tex">6</annotation></semantics></math></span> element subset <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>70</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[70]</annotation></semantics></math></span>,
+and a single element <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span> from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>25</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[25]</annotation></semantics></math></span>. Let a combination <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>X</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(X,y)</annotation></semantics></math></span> be called a ticket, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span> is the space of all tickets. A draw is also
+a ticket.</p>
 <p>To actually find the optimum, you can write a huge optimization
 problem. Assume we have a valuation function <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><mi>T</mi><mo>×</mo><mi>T</mi><mo>→</mo><mi mathvariant="double-struck">R</mi></mrow><annotation encoding="application/x-tex">f:T\times T\to \R</annotation></semantics></math></span>, where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>u</mi><mo separator="true">,</mo><mi>v</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(u,v)</annotation></semantics></math></span> is the winning for given ticket <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi></mrow><annotation encoding="application/x-tex">u</annotation></semantics></math></span> and draw <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span>. For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span>
 ticket, the optimum guaranteed return is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>F</mi><mo>∈</mo><msup><mi>T</mi><mi>n</mi></msup></mrow></msub><msub><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mi>v</mi><mo>∈</mo><mi>T</mi></mrow></msub><msub><mo>∑</mo><mrow><mi>u</mi><mo>∈</mo><mi>F</mi></mrow></msub><mi>f</mi><mo stretchy="false">(</mo><mi>u</mi><mo separator="true">,</mo><mi>v</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\max_{F\in T^n} \min_{v\in T} \sum_{u\in F}
@@ -795,11 +796,10 @@ is family of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML
 <em>blocks</em>.</p>
 </div>
 <p>So we are looking for a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>70</mn><mo separator="true">,</mo><mn>6</mn><mo separator="true">,</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(70,6,k)</annotation></semantics></math></span>
-design of small size. <a href="https://www.dmgordon.org">Dan Gordon</a>
-has curated a good <a href="https://www.dmgordon.org/cover/">collection
-of covering designs</a>. The smallest known covering designs for each
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mo separator="true">,</mo><mn>172</mn><mo separator="true">,</mo><mn>3258</mn></mrow><annotation encoding="application/x-tex">12,
-172, 3258</annotation></semantics></math></span>. The last one is too large to be useful, but gives an
+design of small size. <a href="https://dmgordon.org/">Dan Gordon</a> has
+curated a good <a href="https://dmgordon.org/covering-designs/">collection of covering
+designs</a>. The smallest known covering designs for each <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mo separator="true">,</mo><mn>172</mn><mo separator="true">,</mo><mn>3258</mn></mrow><annotation encoding="application/x-tex">12, 172,
+3258</annotation></semantics></math></span>. The last one is too large to be useful, but gives an
 indication on the size we are looking at. In fact, we can ask for
 stronger property.</p>
 <div class="theorem-environment Definition" data-index="2" data-type="Definition">
@@ -809,18 +809,18 @@ for each <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><s
 covered by at least <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo fence="true">⌊</mo><mi>n</mi><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mi>v</mi><mi>k</mi></mfrac><mo fence="true">)</mo></mrow><mi mathvariant="normal">/</mi><mrow><mo fence="true">(</mo><mfrac linethickness="0px"><mi>v</mi><msup><mi>t</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mfrac><mo fence="true">)</mo></mrow><mo fence="true">⌋</mo></mrow><annotation encoding="application/x-tex">\left\lfloor n{v\choose
 k}/{v\choose t&#x27;} \right\rfloor</annotation></semantics></math></span> blocks.</p>
 </div>
-<p><a href="https://ljcr.dmgordon.org/show_cover.php?v=70&amp;k=6&amp;t=2">The
+<p><a href="https://web.archive.org/web/20260129205329/https://ljcr.dmgordon.org/show_cover.php?v=70&amp;k=6&amp;t=2">The
 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>70</mn><mo separator="true">,</mo><mn>6</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(70,6,2)</annotation></semantics></math></span>-covering design by Jan de Heer
 and Steve Muir</a> is a nice design.</p>
 <p>At <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>12</mn><mo>×</mo><mn>25</mn><mo>=</mo><mn>300</mn></mrow><annotation encoding="application/x-tex">12\times 25=300</annotation></semantics></math></span> tickets, we can
 guarantee a win of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>.2</mn><mo>+</mo><mn>11</mn><mo>×</mo><mn>.1</mn><mo>=</mo><mn>1.3</mn></mrow><annotation encoding="application/x-tex">.2+11\times .1=1.3</annotation></semantics></math></span>
-by creating 25 copies of the <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>70</mn><mo separator="true">,</mo><mn>6</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(70,6,1)</annotation></semantics></math></span>-covering design. This is 0.9% APR if
+by creating 25 copies of the <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>70</mn><mo separator="true">,</mo><mn>6</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(70,6,1)</annotation></semantics></math></span>-covering design. This is 0.9% APR if
 you put in $7500.</p>
 <p>Similarly, at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>172</mn><mo>×</mo><mn>25</mn><mo>=</mo><mn>4300</mn></mrow><annotation encoding="application/x-tex">172\times 25=4300</annotation></semantics></math></span>
 tickets, one can guarantee at least a win of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>.8</mn></mrow><annotation encoding="application/x-tex">.8</annotation></semantics></math></span> by creating 25 copies of the <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>70</mn><mo separator="true">,</mo><mn>6</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(70,6,2)</annotation></semantics></math></span>-covering design. Due to it is also a
 nice design, each element appears at least 14 times. So we are looking
 at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>.8</mn><mo>+</mo><mn>13</mn><mo>×</mo><mn>.2</mn><mo>+</mo><mn>158</mn><mo>×</mo><mn>.1</mn><mo>=</mo><mn>19.2</mn></mrow><annotation encoding="application/x-tex">.8+13\times .2 + 158\times .1=19.2</annotation></semantics></math></span>,
-which is a 0.93% APR for a investment of $107,500. </p>
+which is a 0.93% APR for an investment of $107,500.</p>
 <p>This is only a lower bound to the optimization problem, so maybe even
 more APR can be obtained through better design. Together with the 0.2%
 interest you earn a guaranteed 1.13% APR for having a lot of money.</p>
@@ -867,7 +867,7 @@ $50 Amazon gift card for $47.5. So I would write
 <code>50 AMAZON {} @ 0.95 USD</code>.</p>
 <p>During the event where the gift card is used, we can record the
 profit by subtract cost from price. So just like stocks, we can obtain
-realized profit and loses. This is great and all, except a simple
+realized profits and losses. This is great and all, except a simple
 operations is impossible in beancount. It is impossible to move these
 amazon gift card to another account without losing all the cost
 information. This actually happens in real life. I might buy amazon gift
@@ -879,8 +879,8 @@ Whenever you buy amazon gift card for $y per unit, you record a
 profit/loss of $x - $y. Whenever you use your amazon gift card at value
 $z per unit, you record a profit/loss of $z-$x.</p>
 <p>Here you can set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> to be anything.
-But for simplifying calculation, 1 is sufficient. Setting it to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span> is the best option since it simplifies the
-computation.</p>
+Setting it to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span> is the best option
+since it simplifies the computation.</p>
 ]]></description>
     <pubDate>Fri, 05 Jun 2020 00:00:00 UT</pubDate>
     <guid>https://chaoxu.prof/posts/2020-06-05-the-value-of-a-gift-card.html</guid>
@@ -922,7 +922,7 @@ back <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><seman
 default to have infinite capacity and 0 cost. Node default to have 0
 demand.</p>
 <p>For credit card <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span>, we create <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn></mrow><annotation encoding="application/x-tex">3</annotation></semantics></math></span> nodes, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>i</mi></msub><mo separator="true">,</mo><msubsup><mi>b</mi><mi>i</mi><mo>+</mo></msubsup><mo separator="true">,</mo><msubsup><mi>b</mi><mi>i</mi><mo>−</mo></msubsup></mrow><annotation encoding="application/x-tex">a_i,
-b_i^+, b_i^-</annotation></semantics></math></span>. There is is edge <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>a</mi><mi>i</mi></msub><mo separator="true">,</mo><msubsup><mi>b</mi><mi>i</mi><mo>+</mo></msubsup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a_i,b_i^+)</annotation></semantics></math></span> with capacity <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">u_i</annotation></semantics></math></span>, there is an edge <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>a</mi><mi>i</mi></msub><mo separator="true">,</mo><msubsup><mi>b</mi><mi>i</mi><mo>−</mo></msubsup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a_i,b_i^-)</annotation></semantics></math></span> with infinite capacity. For each
+b_i^+, b_i^-</annotation></semantics></math></span>. There is an edge <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>a</mi><mi>i</mi></msub><mo separator="true">,</mo><msubsup><mi>b</mi><mi>i</mi><mo>+</mo></msubsup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a_i,b_i^+)</annotation></semantics></math></span> with capacity <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">u_i</annotation></semantics></math></span>, there is an edge <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>a</mi><mi>i</mi></msub><mo separator="true">,</mo><msubsup><mi>b</mi><mi>i</mi><mo>−</mo></msubsup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a_i,b_i^-)</annotation></semantics></math></span> with infinite capacity. For each
 store, we create a node <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">s_i</annotation></semantics></math></span>, and there
 are edges <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>s</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>s</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(s_i,s_j)</annotation></semantics></math></span> with cost <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><msub><mi>g</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">-g_{i,j}</annotation></semantics></math></span>. The demand on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">s_i</annotation></semantics></math></span> is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">d_i</annotation></semantics></math></span>.
 For each credit card <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> and store <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span>, there is an edge <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msubsup><mi>b</mi><mi>i</mi><mo>+</mo></msubsup><mo separator="true">,</mo><msub><mi>s</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(b_i^+,s_i)</annotation></semantics></math></span> with cost <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><msub><mi>c</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">-c_{i,j}</annotation></semantics></math></span>, and an edge <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msubsup><mi>b</mi><mi>i</mi><mo>−</mo></msubsup><mo separator="true">,</mo><msub><mi>s</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(b_i^-,s_i)</annotation></semantics></math></span> with cost <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><msubsup><mi>c</mi><mrow><mi>i</mi><mo separator="true">,</mo><mi>j</mi></mrow><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msubsup></mrow><annotation encoding="application/x-tex">-c&#x27;_{i,j}</annotation></semantics></math></span>. Finally add a source node
@@ -965,7 +965,12 @@ graph.</p>
 <item>
     <title>Bounds on number of cuts</title>
     <link>https://chaoxu.prof/posts/2019-11-27-bounds-on-cuts.html</link>
-    <description><![CDATA[<p>Consider we have an undirected graph <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mo stretchy="false">(</mo><mi>V</mi><mo separator="true">,</mo><mi>E</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">G=(V,E)</annotation></semantics></math></span> of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span>
+    <description><![CDATA[<blockquote>
+<p><strong>Update (2026-12-26).</strong> Conjectures 4 and 8 below have
+since been solved by Yu Cong and Chao Xu in <a href="https://arxiv.org/abs/2609.10255"><em>Sharp Bounds on the Number
+of Small Cuts</em></a> (<code>arXiv:2609.10255</code>).</p>
+</blockquote>
+<p>Consider we have an undirected graph <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mo stretchy="false">(</mo><mi>V</mi><mo separator="true">,</mo><mi>E</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">G=(V,E)</annotation></semantics></math></span> of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span>
 vertices, and there are <em>positive</em> cost <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>:</mo><mi>E</mi><mo>→</mo><msup><mi mathvariant="double-struck">R</mi><mo>+</mo></msup></mrow><annotation encoding="application/x-tex">c:E\to \R^+</annotation></semantics></math></span> on the edges. We define <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false">(</mo><mi>F</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mo>∑</mo><mrow><mi>e</mi><mo>∈</mo><mi>F</mi></mrow></msub><mi>c</mi><mo stretchy="false">(</mo><mi>e</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">c(F)=\sum_{e\in F}c(e)</annotation></semantics></math></span>, to be the cost
 (value) of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo>⊂</mo><mi>E</mi></mrow><annotation encoding="application/x-tex">F\subset E</annotation></semantics></math></span>.</p>
 <p>Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="script">P</mi></mrow><annotation encoding="application/x-tex">\mathcal{P}</annotation></semantics></math></span> be a partition of
@@ -1031,7 +1036,7 @@ fixed) <span class="citation" data-cites="GuptaHLL21">[<a href="https://chaoxu.p
 <span class="theorem-header"><span class="type">Theorem</span><span class="index">6</span></span>
 <p>The number of cuts <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi></mrow><annotation encoding="application/x-tex">F</annotation></semantics></math></span> such that <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false">(</mo><mi>F</mi><mo stretchy="false">)</mo><mo>≤</mo><msub><mi>λ</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">c(F)\leq \lambda_k</annotation></semantics></math></span> is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mi>k</mi></msup><msup><mi>k</mi><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>k</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">n^k k^{O(k^2)}</annotation></semantics></math></span>. Namely <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mi>k</mi></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n^k)</annotation></semantics></math></span> for fixed <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span>.</p>
 </div>
-<p>In fact, they proved it by prorving the stronger theorem on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span>-approximate min-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span>-cuts.</p>
+<p>In fact, they proved it by proving the stronger theorem on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span>-approximate min-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span>-cuts.</p>
 <div class="theorem-environment Theorem" data-index="7" data-type="Theorem">
 <span class="theorem-header"><span class="type">Theorem</span><span class="index">7</span></span>
 <p>The number of cuts <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi></mrow><annotation encoding="application/x-tex">F</annotation></semantics></math></span> such that <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false">(</mo><mi>F</mi><mo stretchy="false">)</mo><mo>≤</mo><mi>α</mi><msub><mi>λ</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">c(F)\leq \alpha \lambda_k</annotation></semantics></math></span> is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>n</mi><mrow><mi>α</mi><mi>k</mi></mrow></msup><msup><mi>k</mi><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>α</mi><msup><mi>k</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">n^{\alpha k} k^{O(\alpha k^2)}</annotation></semantics></math></span>. Namely <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mrow><mi>α</mi><mi>k</mi></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n^{\alpha k})</annotation></semantics></math></span> for fixed <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span>.</p>
@@ -1070,7 +1075,7 @@ parametric cuts.</p>
 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>∈</mo><msubsup><mi mathvariant="double-struck">R</mi><mrow><mo>≥</mo><mn>0</mn></mrow><mi>d</mi></msubsup></mrow><annotation encoding="application/x-tex">\mu\in \R_{\geq 0}^d</annotation></semantics></math></span> is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>n</mi><mrow><mi>α</mi><mi>k</mi><mo>+</mo><mi>d</mi><mo>−</mo><mn>1</mn></mrow></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n^{\alpha k+d-1})</annotation></semantics></math></span>.</p>
 </div>
 <p>Note, we might relax the requirement that all <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">c_i</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi></mrow><annotation encoding="application/x-tex">\mu</annotation></semantics></math></span>
-are non-negative. Aissi et. al. showed the following <span class="citation" data-cites="AissiMMQ15">[<a href="https://chaoxu.prof/posts/2019-11-27-bounds-on-cuts.html#ref-AissiMMQ15" role="doc-biblioref">6</a>]</span>, only assuming <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>c</mi><mi>μ</mi></msup><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c^\mu \geq 0</annotation></semantics></math></span>.</p>
+are non-negative. Aissi et al. showed the following <span class="citation" data-cites="AissiMMQ15">[<a href="https://chaoxu.prof/posts/2019-11-27-bounds-on-cuts.html#ref-AissiMMQ15" role="doc-biblioref">6</a>]</span>, only assuming <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>c</mi><mi>μ</mi></msup><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c^\mu \geq 0</annotation></semantics></math></span>.</p>
 <div class="theorem-environment Theorem" data-index="12" data-type="Theorem">
 <span class="theorem-header"><span class="type">Theorem</span><span class="index">12</span></span>
 <p>The number of cuts <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi></mrow><annotation encoding="application/x-tex">F</annotation></semantics></math></span> such that <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>c</mi><mi>μ</mi></msup><mo stretchy="false">(</mo><mi>F</mi><mo stretchy="false">)</mo><mo>≤</mo><msub><mi>λ</mi><mi>μ</mi></msub></mrow><annotation encoding="application/x-tex">c^\mu(F)\leq \lambda_{\mu}</annotation></semantics></math></span> for some <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>c</mi><mi>μ</mi></msup><mo>≥</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c^\mu\geq 0</annotation></semantics></math></span> is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msup><mi>m</mi><mi>d</mi></msup><msup><mi>n</mi><mn>2</mn></msup><msup><mrow><mi>log</mi><mo>⁡</mo></mrow><mrow><mi>d</mi><mo>−</mo><mn>1</mn></mrow></msup><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(m^d n^2\log^{d-1} n)</annotation></semantics></math></span>.</p>
@@ -1082,7 +1087,7 @@ have a lot of open problems <span class="citation" data-cites="BeidemanCX23">[<a
 <h2 data-number="4" id="projected-cut-bounds"><span class="header-section-number">4</span> Projected cut bounds?</h2>
 <p>Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>τ</mi><mi>e</mi></msub><mo>=</mo><msub><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mi>U</mi><mo>:</mo><mi>e</mi><mo>∈</mo><mi>δ</mi><mo stretchy="false">(</mo><mi>U</mi><mo stretchy="false">)</mo></mrow></msub><mi>c</mi><mo stretchy="false">(</mo><mi>δ</mi><mo stretchy="false">(</mo><mi>U</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\tau_e = \min_{U:e\in
 \delta(U)}c(\delta(U))</annotation></semantics></math></span>, i.e. the minimum value of a cut
-containing <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi></mrow><annotation encoding="application/x-tex">e</annotation></semantics></math></span>. Fung et. al. showed a
+containing <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi></mrow><annotation encoding="application/x-tex">e</annotation></semantics></math></span>. Fung et al. showed a
 projected generalization of the cut counting bound <span class="citation" data-cites="FungHHP19">[<a href="https://chaoxu.prof/posts/2019-11-27-bounds-on-cuts.html#ref-FungHHP19" role="doc-biblioref">8</a>]</span> by ignore edges appeared in small
 cuts. Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>λ</mi></msub><mo>=</mo><mrow><mo fence="true">{</mo><mi>e</mi><mi mathvariant="normal">∣</mi><msub><mi>τ</mi><mi>e</mi></msub><mo>≥</mo><mi>λ</mi><mo fence="true">}</mo></mrow></mrow><annotation encoding="application/x-tex">E_\lambda = \set{ e | \tau_e \geq
 \lambda }</annotation></semantics></math></span>.</p>
@@ -1109,7 +1114,7 @@ unbounded rank.</p>
 </div>
 <p>One can construct a hypergraph where every set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∅</mi><mo>⊊</mo><mi>S</mi><mo>⊊</mo><mi>V</mi></mrow><annotation encoding="application/x-tex">\emptyset \subsetneq S\subsetneq V</annotation></semantics></math></span> induces a
 distinct <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span>-approximate min-cut for
-all <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\alpha&gt;1</annotation></semantics></math></span>, so counting <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span>-approximate min-cut is unintresting
+all <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\alpha&gt;1</annotation></semantics></math></span>, so counting <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi></mrow><annotation encoding="application/x-tex">\alpha</annotation></semantics></math></span>-approximate min-cut is uninteresting
 for hypergraphs of unbounded rank.</p>
 <h2 class="unnumbered" id="bibliography">References</h2>
 <div id="refs" class="references csl-bib-body" role="doc-bibliography">
@@ -1181,7 +1186,7 @@ that considers the strings in <span class="katex"><math xmlns="http://www.w3.org
 arbitrary length.</p>
 <p>Assume the input <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span> has length <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span>. Consider the following graph <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mo stretchy="false">(</mo><mi>V</mi><mo separator="true">,</mo><mi>E</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">G=(V,E)</annotation></semantics></math></span>, where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>=</mo><mrow><mo fence="true">{</mo><mn>0</mn><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><mi>n</mi><mo fence="true">}</mo></mrow></mrow><annotation encoding="application/x-tex">V=\set{0,\ldots,n}</annotation></semantics></math></span>, and there is an edge from
 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span>, if <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo stretchy="false">[</mo><mi>i</mi><mo>+</mo><mn>1..</mn><mi>j</mi><mo stretchy="false">]</mo><mo>=</mo><mi>w</mi><mo>∈</mo><mi>W</mi></mrow><annotation encoding="application/x-tex">s[i+1..j]=w\in W</annotation></semantics></math></span>, the label of the edge <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>i</mi><mo separator="true">,</mo><mi>j</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(i,j)</annotation></semantics></math></span> is the string <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span>, and the cost is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">c(w)</annotation></semantics></math></span>. Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span>
-be total length of the input, namely $_{wW} |w| + |s|. Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span> be number of substrings in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span> matches some element in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math></span>. The graph has <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span> edges. Note <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><msqrt><mi>L</mi></msqrt><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">z=O(n\sqrt{L})</annotation></semantics></math></span>. Indeed, the sum of the length
+be total length of the input, namely <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mi>w</mi><mo>∈</mo><mi>W</mi></mrow></msub><mi mathvariant="normal">∣</mi><mi>w</mi><mi mathvariant="normal">∣</mi><mo>+</mo><mi mathvariant="normal">∣</mi><mi>s</mi><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">\sum_{w\in W} |w| + |s|</annotation></semantics></math></span>. Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span> be number of substrings in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span> matches some element in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math></span>. The graph has <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span> edges. Note <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><msqrt><mi>L</mi></msqrt><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">z=O(n\sqrt{L})</annotation></semantics></math></span>. Indeed, the sum of the length
 of the labels of all outgoing edges cannot be more than <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span>, and the length of each label is different.
 Hence each vertex can have at most <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msqrt><mi>L</mi></msqrt><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\sqrt{L})</annotation></semantics></math></span> outgoing edges. The graph is a
 DAG, so we can find the shortest path from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn></mrow><annotation encoding="application/x-tex">0</annotation></semantics></math></span> to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span> in
@@ -1191,9 +1196,7 @@ we solve the problem in <span class="katex"><math xmlns="http://www.w3.org/1998/
 time.</p>
 <p>We can build an Aho–Corasick automaton for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math></span> in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>L</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(L)</annotation></semantics></math></span>
 time. It can be used to find all substrings of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span> that matches something in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math></span> by traversing the automaton once. The
-running time is the total number of substrings matched, which is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(z)</annotation></semantics></math></span>. Hence building the graph takes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>z</mi><mo>+</mo><mi>L</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(z+L)</annotation></semantics></math></span> time. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span> is clearly no more than <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">nm</annotation></semantics></math></span>, where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi mathvariant="normal">∣</mi><mi>W</mi><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">m=|W|</annotation></semantics></math></span>. Also, it is also clear <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><msqrt><mi>L</mi></msqrt><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">z=O(n\sqrt{L})</annotation></semantics></math></span>. Indeed, there can be at most
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><msqrt><mi>L</mi></msqrt><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\sqrt{L})</annotation></semantics></math></span> edges start from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span>, since each edge has a label of different
-length, and sum of those length labels is no larger than <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span>.</p>
+running time is the total number of substrings matched, which is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(z)</annotation></semantics></math></span>. Hence building the graph takes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>z</mi><mo>+</mo><mi>L</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(z+L)</annotation></semantics></math></span> time. <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span> is clearly no more than <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">nm</annotation></semantics></math></span>, where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mi mathvariant="normal">∣</mi><mi>W</mi><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">m=|W|</annotation></semantics></math></span>.</p>
 <p>If we only want to know if there exists a solution, then there is a
 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>O</mi><mo>~</mo></mover><mo stretchy="false">(</mo><mi>n</mi><msup><mi>L</mi><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow></msup><mo>+</mo><mi>L</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\tilde{O}(nL^{1/3}+L)</annotation></semantics></math></span> time algorithm
 <span class="citation" data-cites="BringmannGL17">[<a href="https://chaoxu.prof/posts/2019-09-19-word-break-with-cost.html#ref-BringmannGL17" role="doc-biblioref">1</a>]</span>. The
@@ -1235,7 +1238,7 @@ contribution (Traditional IRA). However, we can show this is not always
 the case. You need effective tax rate to be somewhat lower unless you
 are in the lowest of tax bracket. Assume for simplicity, you don’t have
 to pay state income tax.</p>
-<p>Assumption you way more than enough money to maximize the
+<p>Assume you have way more than enough money to maximize the
 contribution.</p>
 <p>Here are the 3 options.</p>
 <ul>
@@ -1247,8 +1250,9 @@ taxes with withdrawal.</li>
 ordinary income or capital gain taxes depending on type.</li>
 </ul>
 <p>Consider the simplest model. You have a stock that you buy and hold.
-It generates no dividends. At the time when you sell it, it worths <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> times more. All your money will be going
-into that stock.</p>
+It generates no dividends. At the time when you sell it, it is worth
+<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> times more. All your money will be
+going into that stock.</p>
 <p>Assume you allocate <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span> income into
 <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>x</mi><mn>2</mn></msub><mo separator="true">,</mo><msub><mi>x</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">x_1,x_2,x_3</annotation></semantics></math></span>, which is the amount of
 income allocated into Type <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo separator="true">,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">1,2,3</annotation></semantics></math></span>
@@ -1273,8 +1277,8 @@ x-x_1-\frac{B-x_1}{1-\alpha}</annotation></semantics></math></span></p>
 <p>Define <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo>=</mo><mi>k</mi><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>α</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo><mo>+</mo><mi>k</mi><mo stretchy="false">(</mo><mi>B</mi><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub><mo stretchy="false">)</mo><mo>+</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub><mo>−</mo><mfrac><mrow><mi>B</mi><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub></mrow><mrow><mn>1</mn><mo>−</mo><mi>α</mi></mrow></mfrac><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>β</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(x_1)=kx_1(1-\alpha&#x27;) +
 k(B-x_1) +
 (x-x_1-\frac{B-x_1}{1-\alpha})(1-\alpha)((k-1)(1-\beta&#x27;)+1)</annotation></semantics></math></span>,
-which is a linear function. We take the derivative of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math></span> and obtain the slope if <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo stretchy="false">(</mo><mi>α</mi><mo>−</mo><msup><mi>α</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo><mo>−</mo><mo stretchy="false">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mi>α</mi><msup><mi>β</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">k(\alpha-\alpha&#x27;)- (k-1)\alpha\beta&#x27;</annotation></semantics></math></span>.
-If the slope is positive, it means when should maximize type <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span> account, and if the slope is negative, we
+which is a linear function. We take the derivative of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">f</annotation></semantics></math></span> and obtain the slope is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo stretchy="false">(</mo><mi>α</mi><mo>−</mo><msup><mi>α</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo><mo>−</mo><mo stretchy="false">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mi>α</mi><msup><mi>β</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">k(\alpha-\alpha&#x27;)- (k-1)\alpha\beta&#x27;</annotation></semantics></math></span>.
+If the slope is positive, it means we should maximize type <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span> account, and if the slope is negative, we
 should maximize type <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn></mrow><annotation encoding="application/x-tex">2</annotation></semantics></math></span> account.</p>
 <p>In order for the inequality to work for all <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k&gt;1</annotation></semantics></math></span>, we need <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>−</mo><msup><mi>α</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>≥</mo><mi>α</mi><msup><mi>β</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">\alpha-\alpha&#x27;\geq \alpha\beta&#x27;</annotation></semantics></math></span>. In
 other words, we need <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>α</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>≤</mo><mi>α</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>β</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\alpha&#x27;\leq

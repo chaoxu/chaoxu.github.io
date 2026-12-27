@@ -6,11 +6,11 @@
     <meta name="description" content="The Art Gallery Guardian">
     <meta name="author" content="Chao Xu">
     <meta name="google-site-verification" content="YE2oeW4OwVOPdVVfdpYIakOuD0A2Qo80W_sUbMJDGok">
-    <meta property="og:title" content="Test conjectures on $k$-partitions over submodular functions">
+    <meta property="og:title" content="Test conjectures on k-partitions over submodular functions">
     <meta property="og:type" content="article">
     <meta property="og:site_name" content="The Art Gallery Guardian">
     <meta property="article:tag" content="Conjectures, computational experiments, submodular, partition">
-    <title>Test conjectures on $k$-partitions over submodular functions — Chao Xu</title>
+    <title>Test conjectures on k-partitions over submodular functions — Chao Xu</title>
 
     <link rel="stylesheet" href="/files/katex/katex.min.css">
     <script src="/docmath.js"></script>
@@ -56,7 +56,16 @@ over submodular functions</h1>
           <aside class="pf-essay-toc hide-on-print" aria-label="Table of contents"></aside>
 
           <div class="pf-essay-prose">
-            <p>This article considers tools one can use to quickly test conjectures.
+            <blockquote>
+<p><strong>Update (2026-12-26).</strong> Submodular <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn></mrow><annotation encoding="application/x-tex">4</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">4</span></span></span></span>-partition has since been solved in
+polynomial time by Tsuyoshi Hirayama, Yuhao Liu, Kazuhisa Makino, Ke
+Shi, and Chao Xu (SODA 2023; <em>Mathematical Programming</em>, 2024),
+and submodular <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn></mrow><annotation encoding="application/x-tex">5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">5</span></span></span></span>-partition has been
+solved in polynomial time by Yuhao Liu, Ke Shi, and Chao Xu (<a href="https://arxiv.org/abs/2611.21187"><em>A Polynomial Time Algorithm
+for Finding a Minimum 5-Partition of a Submodular Function</em></a>,
+<code>arXiv:2611.21187</code>).</p>
+</blockquote>
+<p>This article considers tools one can use to quickly test conjectures.
 I work in combinatorial optimization, and often there are cases where
 one can phrase a problem as a conjecture over a finite domain. Testing
 conjectures using brute force quickly becomes infeasible due to

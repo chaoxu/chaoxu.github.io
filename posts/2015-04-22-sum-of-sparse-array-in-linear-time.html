@@ -205,8 +205,8 @@ c-16-25.333-24-45-24-59z"/></svg></span></span></span></span></span></span></spa
 dimension slices, and the lower dimension slices can be handled
 inductively. All we need to do is to implement sparse list. The list
 should store the position and value pairs ordered by position. Sum can
-be done with a merge operation. circshift go though all elements one by
-one and update the position, and then rotate the list so the smallest
+be done with a merge operation. circshift goes through all elements one
+by one and update the position, and then rotate the list so the smallest
 position is in the beginning.</p>
 <p>This data structure can be useful output sensitive dynamic
 programming problems. For example, multidimensional subset sum have a
