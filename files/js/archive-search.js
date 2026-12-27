@@ -72,13 +72,23 @@
     return { row, searchText, tags: canonSet };
   });
 
+  const CURATED_PILLS = [
+    "algorithm",
+    "math",
+    "combinatorial optimization",
+    "graph theory",
+    "computational geometry",
+    "haskell",
+    "puzzle",
+    "tax",
+    "finance",
+  ];
+
   let activeTag = "";
   let tagButtons = [];
 
   if (tagBar && tagCounts.size > 0) {
-    const featuredTags = Array.from(tagCounts.entries())
-      .filter(([tag, count]) => count >= 3 || tag === "finance")
-      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    const featuredTags = CURATED_PILLS.filter(tag => tagCounts.has(tag));
 
     if (featuredTags.length > 0) {
       const makeBtn = (tagKey, label, pressed) => {
@@ -98,7 +108,7 @@
       };
 
       makeBtn("", "All", true);
-      featuredTags.forEach(([tagKey]) => makeBtn(tagKey, labelForTag(tagKey), false));
+      featuredTags.forEach(tagKey => makeBtn(tagKey, labelForTag(tagKey), false));
     }
   }
 

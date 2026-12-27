@@ -29,9 +29,15 @@ stack exec chaosite clean || { echo "ERROR: 'stack exec chaosite clean' failed. 
 stack exec chaosite build || { echo "ERROR: 'stack exec chaosite build' failed. Run 'stack build' under lts-20.26 first? Aborting."; restore_stash; exit 1; }
 
 # make python environment
-python3 -m venv venv || { restore_stash; exit 1; }
-source venv/bin/activate || { restore_stash; exit 1; }
-python3 -m pip install -r requirements.txt || { restore_stash; exit 1; }
+if command -v uv >/dev/null 2>&1; then
+    uv venv --allow-existing --python 3.12 venv || { restore_stash; exit 1; }
+    uv pip install --python venv/bin/python -r requirements.txt || { restore_stash; exit 1; }
+    source venv/bin/activate || { restore_stash; exit 1; }
+else
+    python3 -m venv venv || { restore_stash; exit 1; }
+    source venv/bin/activate || { restore_stash; exit 1; }
+    python3 -m pip install -r requirements.txt || { restore_stash; exit 1; }
+fi
 # Build homepage, publications page, and lazy abstracts JSON atomically.
 python3 pub.py --out-dir _site || { echo "ERROR: pub.py failed. Aborting."; restore_stash; exit 1; }
 python3 check-site.py _site || { restore_stash; exit 1; }

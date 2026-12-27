@@ -44,6 +44,7 @@ async function check() {
     assert.ok(await ihgLink.isVisible(), "Tag text search should match IHG point value");
 
     // Combine tag pill + text search
+    assert.equal(await page.locator("#post-tags .archive-tag-pill").count(), 10, "Should display 10 compact tag pills");
     await input.clear();
     const financePill = page.locator('#post-tags button[data-tag="finance"]');
     await financePill.click();
