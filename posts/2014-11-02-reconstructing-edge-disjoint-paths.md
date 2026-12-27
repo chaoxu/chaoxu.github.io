@@ -13,7 +13,7 @@ We let $MF(n,m)$ to be the time to compute $st$-maximum flow on a undirected uni
 
 The current state of art in the article is:
 
-1. Proprocessing time $O(nMF(n,m))$.
+1. Preprocessing time $O(nMF(n,m))$.
 2. $O(n^3)$ space.
 3. $O(\alpha(n)\lambda(u,v)n)$ query time.
 
@@ -27,12 +27,12 @@ Third, we can use $O(n^{2.5}\log n)$ space and get a query time of $O(\sqrt{\lam
 
 Thus finally, we get
 
-1. Proprocessing time $O(nMF(n,m))$.
+1. Preprocessing time $O(nMF(n,m))$.
 2. $O(n^{2.5}\log n)$ space.
 3. $O(\sqrt{\lambda(u,v)}n)$ query time.
 
 With even better analysis, we can obtain the following [@Xu16].
 
-1. Proprocessing time $O(nMF(n,m))$.
+1. Preprocessing time $O(nMF(n,m))$.
 2. $O(\sqrt{m}n^{3/2}\log n)$ space.
 3. $O(\sqrt{k}n)$ query time for a $k$ edge disjoint path from $u$ to $v$.

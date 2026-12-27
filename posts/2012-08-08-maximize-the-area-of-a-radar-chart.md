@@ -11,9 +11,9 @@ Like all self presentations, it need to make the person "look good". A chart wit
 
 In the image above, the left side has less area than the right. 
 
-Given the sequence of data $(a_1,c_1),\ldots,(a_n,c_n)$, where $a_i$ is the value, a positive number, $c_i$ is a coordinate(in the image, the coordinates would be "combinatorics", "algorithms", etc.). How can we permute them, such that the data plotted on the radio chart is maximized? 
+Given the sequence of data $(a_1,c_1),\ldots,(a_n,c_n)$, where $a_i$ is the value, a positive number, $c_i$ is a coordinate(in the image, the coordinates would be "combinatorics", "algorithms", etc.). How can we permute them, such that the data plotted on the radar chart is maximized? 
 
-The area of of any single section of the radio chart is $ab \frac{\cos \theta}{2}$, where $\theta = \frac{2\pi}{n}$, and $a,b$ are the value for two adjacent coordinates. The area of the entire shape is the sum.
+The area of any single section of the radar chart is $ab \frac{\cos \theta}{2}$, where $\theta = \frac{2\pi}{n}$, and $a,b$ are the value for two adjacent coordinates. The area of the entire shape is the sum.
 
 Once we can maximize $\sum_{i=1}^n a_{\pi(i)} a_{\pi(i+1)}$, we are done.
 

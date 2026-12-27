@@ -17,7 +17,7 @@ The shortest path that visit every vertex? That would be TSP and NP-Hard.
 
 However I would believe the better idea is:
 
-Find a path that go though every vertex and minimize the maximal weight in the path.
+Find a path that goes through every vertex and minimize the maximal weight in the path.
 
 I'm pretty sure this is also NP-complete too. Thus I will just use a greedy algorithm and assume real life data are easy.
 

@@ -13,7 +13,7 @@ Let $C$ be the unit circle. The angle made by the lines and the $x$-axis uniquel
 We can solve this problem in $O(n)$ time by reducing it to a somewhat more general problem.
 
 ::: Problem
-  Given two arcs $L(a,b)$ and $U(a,b)$ and a set of points $S$ on lying on the two arcs. $|S\cap L(a,b)|\geq k$ and $|S\cap U(a,b)|\leq k$. $|l_\theta\cap S|\leq 1$ for all $\theta\in(a,b)$. Find a $l_\theta$, such that $\theta\in(a,b)$ and $|S\cap (L(a,\theta)\cup U(\theta,b))|=k$ in $O(|S|)$ time.
+  Given two arcs $L(a,b)$ and $U(a,b)$ and a set of points $S$ lying on the two arcs. $|S\cap L(a,b)|\geq k$ and $|S\cap U(a,b)|\leq k$. $|l_\theta\cap S|\leq 1$ for all $\theta\in(a,b)$. Find a $l_\theta$, such that $\theta\in(a,b)$ and $|S\cap (L(a,\theta)\cup U(\theta,b))|=k$ in $O(|S|)$ time.
 :::
 
 Let's consider an algorithm that returns line $l_\theta$ be $partition(S,a,b,k)$.
@@ -28,9 +28,9 @@ We can find the $i$th point on an arc from the left by using a linear time selec
 
 If the lower arc contains more than $2k$ points, find the $k$th point from the left in the lower arc. Assume it intersects $l_\theta$. We return $partition(S\cap C(a,\theta),a,\theta,k-|S\cap U(a,\theta)|)$.
 
-So we are only dealing with the case where the lower arc contains less than $2k$ points. We find the $k/2$th point from the left in the lower arc. Assume it intersects $l_\theta'$, and let $\theta=\theta'+\epsilon$ for a small enough epsilon(which would be apparent how small it has to be, and it can be found in linear time also.). Let $(u,v,y,x) = (|S\cap L(a,\theta)|,|S\cap L(\theta,b)|,|S\cap U(a,\theta)|,|S\cap U(\theta,b)|)$. Note $u=k/2$ and $u+x = |S\cap (L(a,\theta)\cup U(\theta,b))|$, $x+y\leq k$, $u+v\geq k$.
+So we are only dealing with the case where the lower arc contains less than $2k$ points. We find the $k/2$th point from the left in the lower arc. Assume it intersects $l_{\theta'}$, and let $\theta=\theta'+\epsilon$ for a small enough epsilon(which would be apparent how small it has to be, and it can be found in linear time also.). Let $(u,v,y,x) = (|S\cap L(a,\theta)|,|S\cap L(\theta,b)|,|S\cap U(a,\theta)|,|S\cap U(\theta,b)|)$. Note $u=k/2$ and $u+x = |S\cap (L(a,\theta)\cup U(\theta,b))|$, $x+y\leq k$, $u+v\geq k$.
 
-- If $u+x = k$, then we are done, return $l_\theta'$.
+- If $u+x = k$, then we are done, return $l_\theta$.
 - If $u+x > k$, then return $partition(S\cap C(a,\theta),a,\theta,k-x)$.
 - If $u+x < k$, then return $partition(S\cap C(\theta,b),\theta,b,k/2)$.
 

@@ -5,7 +5,7 @@ tags: flow, circulation, algorithms
 
 # Bounded Regression on Data Streams
 
-[Hsien-Chih](http://web.engr.illinois.edu/~hchang17/) sent me [this problem](http://www.careercup.com/question?id=5207197178920960). [Similar problem has been asked on Quora](http://www.quora.com/Given-an-integer-array-what-is-the-algorithmic-approach-to-find-minimum-adjustments-such-that-the-absolute-difference-between-the-adjacent-elements-is-within-target-value). He noticed it might be solved in near linear time using min-cost circulation. Here we show a generalization.
+[Hsien-Chih](https://hcsoso.github.io/) sent me [this problem](https://web.archive.org/web/20210515182437/https://www.careercup.com/question?id=5207197178920960). [Similar problem has been asked on Quora](http://www.quora.com/Given-an-integer-array-what-is-the-algorithmic-approach-to-find-minimum-adjustments-such-that-the-absolute-difference-between-the-adjacent-elements-is-within-target-value). He noticed it might be solved in near linear time using min-cost circulation. Here we show a generalization.
 
 ::: {.Problem title="Bounded Regression on Data Stream"}
   Given 
@@ -30,7 +30,7 @@ Edges:
 Edge Capacity:
 
 1. $sv_i$ has lower bound $l_i$, upper bound $u_i$ for all $1\leq i\leq n-1$.
-2. All other edges are uncapacited. Namely lower bound and upper bound are $-\infty$ and $\infty$ respectively.
+2. All other edges are uncapacitated. Namely lower bound and upper bound are $-\infty$ and $\infty$ respectively.
 
 Edge Costs: $v_{i-1}v_i$ has cost function $c_i(x)=w_i |a_i-x|$. Cost function on other edges are $0$.
 
@@ -48,7 +48,7 @@ Because all edge has a cost function with at most $1$ breakpoint. The bounded re
 
 # Isotonic regression
 
-We can try to minimize $\sqrt{\sum_{i=1}^n w_i (a_i-x_i)^2}$ instead ($L_2$ error). It is a generalization of the lipschitz isotonic regression problem [@ISI:000279661700033] when $l_i=0$ and $u_i=u$ for some constant $u$. We can also ask to minimize the $L_\infty$ error.
+We can try to minimize $\sqrt{\sum_{i=1}^n w_i (a_i-x_i)^2}$ instead ($L_2$ error). It is a generalization of the Lipschitz isotonic regression problem [@ISI:000279661700033] when $l_i=0$ and $u_i=u$ for some constant $u$. We can also ask to minimize the $L_\infty$ error.
 
 If the upper bounds are $\infty$ and all lower bounds are $0$, then the problem is called the isotonic regression problem. I have solved [a interesting problem using isotonic regression](http://cs.stackexchange.com/questions/41519/efficient-algorithm-for-this-optimization-problem-dynamic-programming/).
 

@@ -23,7 +23,7 @@ I will use some words like token, model, and harness. If you don't know what the
 
 # Use Agents
 
-An *agent* is an AI that uses tools. Here the tools are exactly what you would use on a computer: operating system, Python, a LaTeX compiler, SAGE math, a browser. Agents can interact with the environment and actually "do" things. The model has no durable memory of its own; the harness manages the context it receives and the state it leaves behind.
+An *agent* is an AI that uses tools. Here the tools are exactly what you would use on a computer: operating system, Python, a LaTeX compiler, SageMath, a browser. Agents can interact with the environment and actually "do" things. The model has no durable memory of its own; the harness manages the context it receives and the state it leaves behind.
 
 **Codex** is the coding harness from OpenAI. It runs agents on your own computer. A "chat" session in Codex would be an agent. **ChatGPT Work**, which is different from ChatGPT, is also an agent, and can run on OpenAI's server. I prefer Codex as one can maintain even tighter control, but if you just want to explore, ChatGPT Work is easier as you don't even need to download anything. However, this article I will assume people will be using Codex.
 
@@ -31,7 +31,7 @@ What Codex buys you over the chat window:
 
 - **Files are durable state.** Your problem statement, definitions, proved lemmas, failed attempts — they live in a directory, in git if you like. Progress is not lost, you can keep advancing.
 - **You control the context.** The agent reads the files you point it at. You have much more control over what agents can do. A clean `STATEMENT.md` with your exact conventions beats re-explaining notation every conversation.
-- **Tool use.** Gurobi to construct counterexamples, SAGE to compute some polynomial, LEAN to formally verify some statement it proved, access to your compute cluster, and tools that help with your computation that you never knew existed.
+- **Tool use.** Gurobi to construct counterexamples, SageMath to compute some polynomial, Lean to formally verify some statement it proved, access to your compute cluster, and tools that help with your computation that you never knew existed.
 - **Long autonomous runs.** You can hand it a hard target, leave, and come back to either progress or a precise record of what failed.
 
 Step by step on how to do it.
@@ -53,7 +53,7 @@ Choose your own approaches and have a separate agent check the answer.
 [STATEMENT]
 ```
 
-# Explanations and Improvements
+# Explanations
 
 The prompt combines ideas from the [CDC prompt](https://cdn.openai.com/pdf/04d1d1e4-bc75-476a-97cf-49055cd98d31/cdc_prompt.pdf), [Danus](https://github.com/frenzymath/Danus), and things learned from my own runs. It is a starting point, not a finished method.
 
@@ -87,11 +87,11 @@ You can pick and choose, and ask Codex to incorporate them, Codex will figure ou
 2. Some things should be written into `AGENTS.md`
 3. Make the prompt into a skill so copy paste is not needed.
 4. Ask that long or heavy jobs go to a remote host, not this machine, with their small durable certificates copied back.
-5. Use tools like Gurobi, Sage. Ask the user what they have.
-7. Create standard prompts for subagent types.
-8. Use scripts to enforce all the gates.
-9. Anything else you thought of and think "maybe the agent should do this", just ask Codex to do it.
-10. Create your own harness (for example, using [Pi](https://pi.dev/)), so you have even more control.
+5. Use tools like Gurobi, SageMath. Ask the user what they have.
+6. Create standard prompts for subagent types.
+7. Use scripts to enforce all the gates.
+8. Anything else you thought of and think "maybe the agent should do this", just ask Codex to do it.
+9. Create your own harness (for example, using [Pi](https://pi.dev/)), so you have even more control.
 
 # FAQs
 
@@ -131,8 +131,9 @@ I wrote one: [Xean](https://github.com/chaoxu/xean). An explorer proposes, a coo
 Run matched problems with the same model, record accepted proofs and independent reviews, and include total cost and failed or paused runs. A workflow needs evidence from the problems you care about.
 
 **What about formal proofs?**
-The most popular formal proof system right now is LEAN. If you are fluent in LEAN, definitely incorporate it. There are a few issues to consider:
-1. If you are not fluent enough in LEAN, then it is a false sense of safety. You need to check if the LEAN formulation actually matches the natural math statement, and there are no strange escape hatches hidden in there.
+The most popular formal proof system right now is Lean. If you are fluent in Lean, definitely incorporate it. There are a few issues to consider:
+
+1. If you are not fluent enough in Lean, then it is a false sense of safety. You need to check if the Lean formulation actually matches the natural math statement, and there are no strange escape hatches hidden in there.
 2. Autoformalization of proofs might not be good enough to handle the provided natural proof.
 3. The math you care about is not well represented in mathlib, making formalization (both by AI and by human) much harder.
 

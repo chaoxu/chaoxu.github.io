@@ -105,7 +105,7 @@ main = hakyll $ do
     create ["rss.xml"] $ do
         route idRoute
         compile $ do
-            let feedCtx = postCtx <> bodyField "description"
+            let feedCtx = plainTitleField "title" <> postCtx <> bodyField "description"
             posts <- fmap (take 10) . recentFirst =<<
                 loadAllSnapshots "posts/*" "content"
             mapM feedItem posts >>= renderRss feedConfiguration feedCtx
@@ -114,7 +114,7 @@ main = hakyll $ do
     create ["cnrss.xml"] $ do
         route idRoute
         compile $ do
-            let feedCtx = postCtx <> bodyField "description"
+            let feedCtx = plainTitleField "title" <> postCtx <> bodyField "description"
             posts <- fmap (take 10) . recentFirst =<<
                 loadAllSnapshots "cnposts/*" "content"
             mapM feedItem posts >>= renderRss feedConfiguration feedCtx
@@ -174,12 +174,19 @@ idPages = ["favicon.ico",
            ".nojekyll",
            "docmath.js"]
 
+plainTitleField :: String -> Context String
+plainTitleField key = field key $ \i -> do
+    value <- getMetadataField (itemIdentifier i) "title"
+    case value of
+        Just v  -> return (chaoDocPlainText (pack v))
+        Nothing -> empty
+
 htmlTitleField :: Context String 
 htmlTitleField = Context $ \k _ i -> 
     if (k /= "htmltitle")
     then do empty
     else do value <- getMetadataField (itemIdentifier i) "title"
-            return $ StringField (maybe "" escapeHtml value)
+            return $ StringField (maybe "" (escapeHtml . chaoDocPlainText . pack) value)
                                                                     
 betterTitleField :: Context String
 betterTitleField = Context $ \k _ i -> 

@@ -62,7 +62,7 @@ Split $T$ into $n$ pieces one by one by split along the $i$th element of $S$ to 
 
 This section shows how the map operation is quite crucial because we can make *range updates*.
 
-The motivation came from the following question. Can finger tree substitute for the [popular competitive programming data structure segment tree](http://letuskode.blogspot.com/2013/01/segtrees.html), a special case of the real [segment tree](http://en.wikipedia.org/wiki/Segment_tree)? This is not possible, and it's not because the large hidden constants. The abstract definition in this article goes cannot do the following common operation on an sequence of integers: increment the $i$th number by $i$. This operation make little sense if we allow insert and deletions, but many use of segment tree do not consider insert and deletes.
+The motivation came from the following question. Can finger tree substitute for the [popular competitive programming data structure segment tree](http://letuskode.blogspot.com/2013/01/segtrees.html), a special case of the real [segment tree](http://en.wikipedia.org/wiki/Segment_tree)? This is not possible, and it's not because the large hidden constants. The abstract definition in this article cannot do the following common operation on an sequence of integers: increment the $i$th number by $i$. This operation make little sense if we allow insert and deletions, but many use of segment tree do not consider insert and deletes.
 
 Fortunately, [Klee's measure problem](
 http://en.wikipedia.org/wiki/Klee%27s_measure_problem), the problem that caused the invention of segment tree can be solved with a finger tree. We show how to solve it in 1D. It's well known how to [use it for solving the $n$D version](http://cstheory.stackexchange.com/questions/17252/number-of-maximum-overlap-in-n-dimensions/17374).
@@ -88,4 +88,4 @@ The monoid product is simply $\prod_{i=1}^n ( (l_i, r_i),c) = \sum_{i=1}^n \min(
 The ranking sequence of a sequence of distinct numbers $a_1,\ldots,a_n$ is defined as $b_1,\ldots,b_n$, where $a_i$ is the $b_i$th smallest element.
 Given a sequence of unique integers $a_1,\ldots,a_n$, we want to design a data structure to query $Q(i,j)$, which returns the ranking sequence of $a_i,\ldots,a_j$. 
 
-This can be solved by storing sorted subsequences. We just have to return sorted sequence of $a_i,\ldots,a_j$ during the query, and then it become simple to figure out the ranking sequence. This will make sure the running time for $Q(i,j)$ to be $O(j-i)$. There are a few other variants, but seems quite hard to adopt a finger tree for [@Chang2012517]. 
+This can be solved by storing sorted subsequences. We just have to return sorted sequence of $a_i,\ldots,a_j$ during the query, and then it become simple to figure out the ranking sequence. This will make sure the running time for $Q(i,j)$ to be $O(j-i)$. There are a few other variants, but seems quite hard to adapt a finger tree for [@Chang2012517]. 

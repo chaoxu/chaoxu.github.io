@@ -26,4 +26,5 @@ The word problem is solved if one can put $w$ in Garside normal form. The proces
 \end{aligned}\]
 
 I wrote a [Haskell implementation of the algorithm](https://gist.github.com/1066286).
- <script src="https://gist.github.com/1066286.js?file=word_problem_b3.hs"></script>
+
+<script src="https://gist.github.com/1066286.js?file=word_problem_b3.hs"></script>

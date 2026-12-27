@@ -8,7 +8,7 @@ A famous dynamic programming problem ask one to find how many ways to make chang
  \left|\{ (c_1,\ldots,c_m) | c_i\in \N , \sum_{i=1}^m c_i d_i = n\} \right|.
 \]
 
-The dynamic programming solution can solve this problem in $O(nm)$ time and $O(\min(n,\max(d_1,\ldots,d_m))$ space. 
+The dynamic programming solution can solve this problem in $O(nm)$ time and $O(\min(n,\max(d_1,\ldots,d_m)))$ space. 
 
 Is it efficient? It's a very efficient pseudo-polynomial time algorithm. 
 

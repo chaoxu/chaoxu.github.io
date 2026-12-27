@@ -27,4 +27,4 @@ For interval graphs, if it is hard to come up with a combinatorial algorithm, on
 
 For proper circular arc graphs, the adjacency matrix is not totally unimodular, however, it is nearly totally unimodular, which has nice properties like totally unimodular matrices. One particularly interesting problem is the following.
 An arc is an $\alpha$-arc, if the arc length of the arc is at most $\alpha$.
-Given a set of points on the circle, one is interested in finding a covering using disjoint set of $\alpha$-arcs. The problem was conjectured to be NP-hard, but one can devise a combinatorial algorithm using nearly totally unimodular formulation [Gijswijt05].
+Given a set of points on the circle, one is interested in finding a covering using disjoint set of $\alpha$-arcs. The problem was conjectured to be NP-hard, but one can devise a combinatorial algorithm using nearly totally unimodular formulation [@Gijswijt05].

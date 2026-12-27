@@ -3,7 +3,7 @@ title: More algorithms on perfectly balanced photo gallery
 tags: Algorithm
 ---
 
-Recently there was [an article](http://www.crispymtn.com/stories/the-algorithm-for-a-perfectly-balanced-photo-gallery) by [Johannes Treitz](https://twitter.com/jtreitz) [submitted to Hacker News](https://news.ycombinator.com/item?id=6198400) about how to display a set of pictures as nicely as possible. The article doesn't have a formal description of the problem, so here is my take on what it mean by perfectly balanced.
+Recently there was [an article](https://web.archive.org/web/20160331190437/https://www.crispymtn.com/stories/the-algorithm-for-a-perfectly-balanced-photo-gallery) by [Johannes Treitz](https://twitter.com/jtreitz) [submitted to Hacker News](https://news.ycombinator.com/item?id=6198400) about how to display a set of pictures as nicely as possible. The article doesn't have a formal description of the problem, so here is my take on what it mean by perfectly balanced.
 
 ::: Problem
   Given a sequence of $n$ rectangles where the $i$th rectangle has width $W_i$ and height $H_i$. Also given are width $W$ and target height $H$.
@@ -85,7 +85,7 @@ There is a standard technique on totally monotone matrices that can reduce the c
   A matrix is totally monotone if for every $i<i'$ and $j<j'$, $a_{i,j} > a_{i',j} \implies a_{i,j'} > a_{i',j'}$. 
 :::
 ![totally monotone](/files/totallymonotone.jpg)
-<br /><sup>Image Credit: [Vanessa Li](http://vanessa.li).</sup>
+<br /><sup>Image Credit: [Vanessa Li](https://www.imvanessa.li/).</sup>
 
 ::: Remark
   There are isomorphic definition of Monge and totally monotone, depend on if the person want to find row or column minima. 
@@ -199,5 +199,5 @@ This is the exact same problem described on section 5 of [@Bein2005455]. It can 
 
 # Update
 
-We did some [more investigation into this problem](2019-01-31-bottleneck-k-link-path.html). 
+We did some [more investigation into this problem](/posts/2019-01-31-bottleneck-k-link-path.html). 
 

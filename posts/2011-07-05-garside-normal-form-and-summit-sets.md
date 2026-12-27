@@ -3,7 +3,7 @@ title: Garside Normal Form and Summit Sets
 tags: braid group, BSU REU
 ---
 
-Note: This is just some notes I organized after reading the survey on [computational problems in the braid group by Jonathan Boiser](http://campillos.ucmerced.edu/~jboiser/boiserMSThesis.pdf). 
+Note: This is just some notes I organized after reading the survey on [computational problems in the braid group by Jonathan Boiser](https://web.archive.org/web/20111120012758/http://campillos.ucmerced.edu:80/~jboiser/boiserMSThesis.pdf). 
  
 # The Garside Normal Form
 
@@ -19,8 +19,8 @@ The positive braid monoid of $n$ strands is denoted as $B_n^+$. Such that $B_n^+
 ::: {.Definition title="The Fundamental Braid"}    
 The fundamental braid, or half-twist, on $n$ strands 
 \[
-\Delta_n = (\sigma_1\ldots \sigma_{n-1})(\sigma_1\ldots\sigma_{n-2})\ldots(\sigma_1\sigma_2)\sigma_1
-\].
+\Delta_n = (\sigma_1\ldots \sigma_{n-1})(\sigma_1\ldots\sigma_{n-2})\ldots(\sigma_1\sigma_2)\sigma_1.
+\]
 
 $\Delta$ is used for $\Delta_n$ if $n$ is obvious from the context.
 :::
@@ -54,7 +54,7 @@ The index of $w$ is also $h-g$, where $h,g$ are the number of positive and negat
 # The Summit Set
 Let $[w]$ be the conjugacy class of $w$, in other words, $w'\in[w]$ if and only if $w = c^{-1}w'c$ for some $c\in B_n$. One write $w\sim w'$ if $w'\in[w]$
 
-How can one check if $w\sim w'$? This is the conjugacy problem. Note $[w]$ is not finite unless $w=1$. Search through the entire set is impossible. The solution is similar to the word problem, it's also about finding a ``normal form'' for $[w]$. There are special subsets of $[w]$, such that there exist an algorithm with input $w'$. The algorithm output the subset if and only if $w'\in [w]$.
+How can one check if $w\sim w'$? This is the conjugacy problem. Note $[w]$ is not finite unless $w=1$. Search through the entire set is impossible. The solution is similar to the word problem, it's also about finding a "normal form" for $[w]$. There are special subsets of $[w]$, such that there exist an algorithm with input $w'$. The algorithm output the subset if and only if $w'\in [w]$.
 
 One of the first set with this property is the summit set.
 
@@ -104,7 +104,7 @@ The algorithm to find $SS(w)$
 
 1. conjugate the input $w$ with every simple element.
 2. Pick the set of produced elements, such that the $\Delta$ exponent is the largest.
-3. For each one of those elements, go though 1 again.
+3. For each one of those elements, go through 1 again.
 4. If the process doesn't produce more elements with larger $\Delta$ exponent, the summit set has been found.
 
 The main complexity depend on the size of $SS(w)$. It is known $SS(w)$ could be exponential in $l$ and $n$.

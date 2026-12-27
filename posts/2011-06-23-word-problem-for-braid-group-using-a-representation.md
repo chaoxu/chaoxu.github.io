@@ -17,7 +17,7 @@ Another way was to create a faithful homomorphism $^*: B_n \to \mathop{\mathrm{A
 
 If $B_n \to \mathop{\mathrm{Aut}}(F_n)$ is faithful and it sends $w$ to $w^*$, then $w$ is $I$ iff $w^*(a) = a$ for every generator $a$ of $F_n$.
 
-In the [a survey by Jonathan Boiser](http://campillos.ucmerced.edu/~jboiser/boiserMSThesis.pdf), there is one explicate map. Defined as
+In [a survey by Jonathan Boiser](https://web.archive.org/web/20111120012758/http://campillos.ucmerced.edu:80/~jboiser/boiserMSThesis.pdf), there is one explicit map. Defined as
 \[
 \sigma_i^*(t_j) =
 \begin{cases}
@@ -32,6 +32,7 @@ Where $t_i$ are generators of $F_n$, and $\sigma_i$ are the generators of the br
 Using a recursive definition. Let any word of the form $(\sigma_i w)^*$ be $\sigma_i^* \circ w^*$. The algorithm is obvious. Test if $w^*(t_i) = t_i$ for every generator in $F_n$ is applying a list of $\sigma_i$ to elements in $F_n$.
  
 I wrote the program in Haskell, and [posted it on github](https://gist.github.com/1041985).
+
 <script src="https://gist.github.com/1041985.js?file=word_problem_braid_group.hs"></script>
 
 The analysis: Given a word with length $l$ in $B_n$, how long does it take to solve the problem with this algorithm?

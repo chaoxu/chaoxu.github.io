@@ -24,15 +24,15 @@ By this definition, all the entries in a totally unimodular matrix must be $-1,0
          A_3\\
          \vdots\\
          A_{m}
-         \end{bmatrix} \in TU
-     \].
+         \end{bmatrix} \in TU.
+     \]
   4. If $A$ is a square matrix, then $A^{-1} \in TU$,
   5. If $A'$ is formed by row swapping of $A$, then $A'\in TU$.
-  6. Multiply by ${-1,0,1}$ to a row.
+  6. Multiply by $\{-1,0,1\}$ to a row.
 :::   
     
 ::: Proof
-  1. $det(M) = det(M^T)$.
+  1. $\det(M) = \det(M^T)$.
   2. square submatrix of $A'$ is also square submatrix of $A$.
   3. The submatrices that doesn't contain the first row has corresponding submatrix in $A$, ones that does contain the first row has determinant 0.   
   4. see [inverse of a totally unimodular matrix](http://mathoverflow.net/questions/128113/inverse-of-a-totally-unimodular-matrix).

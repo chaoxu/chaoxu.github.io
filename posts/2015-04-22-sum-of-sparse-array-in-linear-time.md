@@ -11,7 +11,7 @@ Let $\vec{n}=(n_1,\ldots,n_d)$. Define $\vec{x}\mod \vec{n} = (x_1 \mod n_1,\ldo
 4. $elements(A)$ output all elements with associated coordinates in $A$ in $O(m)$ time.
 5. $initialize(x,\vec{n})$ create a new sparse array with size $\vec{n}$ and one element $x$ initialized at $\vec{0}$ position. 
 
-We create a sparse list with $d-1$ dimension slices, and the lower dimension slices can be handled inductively. All we need to do is to implement sparse list. The list should store the position and value pairs ordered by position. Sum can be done with a merge operation. circshift go though all elements one by one and update the position, and then rotate the list so the smallest position is in the beginning.
+We create a sparse list with $d-1$ dimension slices, and the lower dimension slices can be handled inductively. All we need to do is to implement sparse list. The list should store the position and value pairs ordered by position. Sum can be done with a merge operation. circshift goes through all elements one by one and update the position, and then rotate the list so the smallest position is in the beginning.
 
 This data structure can be useful output sensitive dynamic programming problems. For example, multidimensional subset sum have a simple recursive solution.
 

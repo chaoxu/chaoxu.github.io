@@ -32,10 +32,10 @@ The lower bound can be proved with a Chvátal's comb with very thin teeth. A Chv
 
 ![Chvátal's comb](/files/chvatals_comb.png)
 
-Since for each teeth, the result is symmetric. We only have to consider one teeth. Suppose we pick $p$ to be the teeth vertex. A ray can behave in 2 cases:
-Case 1: The ray escape the teeth after the first reflection, and bounce between the parallel lines for $k-1$ times. It's easy to see the furthest distance this ray can travel from the teeth is bounded by the angle of the teeth and the distance between the lines. One can always find a polygon, such that the distance between teeth is large enough, such that no visible region from case 1 can overlap.
+Since for each tooth, the result is symmetric. We only have to consider one tooth. Suppose we pick $p$ to be the tooth vertex. A ray can behave in 2 cases:
+Case 1: The ray escape the tooth after the first reflection, and bounce between the parallel lines for $k-1$ times. It's easy to see the furthest distance this ray can travel from the tooth is bounded by the angle of the tooth and the distance between the lines. One can always find a polygon, such that the distance between teeth is large enough, such that no visible region from case 1 can overlap.
 
-Case 2: The ray went into the teeth after the first reflection. One can construct a teeth such that rays will bounce inside the teeth for at least $k-1$ times. If $\alpha$ is the angle of the teeth, the amount of times the ray hit the teeth is at least $\frac{\pi}{2\alpha}$ times. Convince yourself this is true by reflect entire teeth along it's edge repeatedly. The ray has to hit at least all the reflections lies between a $\frac{\pi}{2}$ sector. One can make $\alpha$ small enough, so $\frac{\pi}{2\alpha}\geq k-1$. Thus all the rays in this case has to stay in the teeth, therefore it can't overlap with visible regions of other teeth.
+Case 2: The ray went into the tooth after the first reflection. One can construct a tooth such that rays will bounce inside the tooth for at least $k-1$ times. If $\alpha$ is the angle of the tooth, the amount of times the ray hit the tooth is at least $\frac{\pi}{2\alpha}$ times. Convince yourself this is true by reflect entire tooth along it's edge repeatedly. The ray has to hit at least all the reflections lies between a $\frac{\pi}{2}$ sector. One can make $\alpha$ small enough, so $\frac{\pi}{2\alpha}\geq k-1$. Thus all the rays in this case has to stay in the tooth, therefore it can't overlap with visible regions of other teeth.
 
 ![proof](/files/artgallery_proof.png)
 

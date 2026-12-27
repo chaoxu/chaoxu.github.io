@@ -28,8 +28,9 @@ It's easy to show
 \end{aligned}\]
 where $\max$ and $\min$ are defined coordinate-wise. In fact we only need to concern with one single coordinate. So the problem become proving
 \[
-\max(a,b,c) = a+b+c+\min(a,b,c)-(\min(a,b)+\min(b,c)+\min(a,c))
-\], then the formula for $\lcm$ of 3 numbers holds.
+\max(a,b,c) = a+b+c+\min(a,b,c)-(\min(a,b)+\min(b,c)+\min(a,c)),
+\]
+then the formula for $\lcm$ of 3 numbers holds.
 
 This look familiar to the inclusion-exclusion principle, and certainly we can use it to prove it and generalize! Let $\mu$ be the Lebesgue measure, then for a finite sequence of non-negative reals $\set{a_i}$,
 \[\max(a_1,\ldots,a_n) = \mu(\bigcup_{i=1}^n [0,a_i]).\]

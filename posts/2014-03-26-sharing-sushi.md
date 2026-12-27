@@ -3,9 +3,9 @@ title: Sushi sharing problem
 tags: puzzle
 ---
 
-The problem was first brought up by [Sam McCauley](http://www.cs.sunysb.edu/~smccauley/) when I was still in Stony Brook.
+The problem was first brought up by [Sam McCauley](https://scholar.google.com/citations?user=b8NUZ-MAAAAJ&hl=en) when I was still in Stony Brook.
 
-Two germophobic friends are sharing sushi. There are two kind of sushi, $0$ and $1$. The sushi are lied out on a $n\times m$ matrix. There are $a$ sushi of type $0$ and $b$ sushi of type $1$, both are even numbers and $a+b = nm$. One can pick up a sushi with a chopstick by picking it up horizontally, or vertically. It will touch the adjacent sushis horizontally or vertically, respectively.
+Two germophobic friends are sharing sushi. There are two kind of sushi, $0$ and $1$. The sushi are laid out on a $n\times m$ matrix. There are $a$ sushi of type $0$ and $b$ sushi of type $1$, both are even numbers and $a+b = nm$. One can pick up a sushi with a chopstick by picking it up horizontally, or vertically. It will touch the adjacent sushis horizontally or vertically, respectively.
 
 Each person want to eat exactly $a/2$ sushi of type $0$ and $b/2$ sushi of type $1$, and no one want to eat a sushi touched by someone else. Is this always possible? Yes it is!
 

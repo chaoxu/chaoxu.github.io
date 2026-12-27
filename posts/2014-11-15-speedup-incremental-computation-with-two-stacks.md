@@ -62,7 +62,7 @@ Actually, there is a entire range of space/time trade-offs possible. $O(1/\epsil
 
 First, let's consider we are allowed to add on both side of the sequence, but deletion is only at the beginning of the sequence. 
 
-The idea is to build this through two stacks. This is a very common problem, and we can see the [solutions here](http://www.cs.cmu.edu/afs/cs/academic/class/15750-s01/www/notes/lect0123). One thing to remember is that the left stack uses $\triangleright$, the right stack uses $\triangleleft$.
+The idea is to build this through two stacks. This is a very common problem, and we can see the [solutions here](https://www.cs.cmu.edu/afs/cs/academic/class/15750-s01/www/notes/lect0123). One thing to remember is that the left stack uses $\triangleright$, the right stack uses $\triangleleft$.
 
 We can try to simulate the deque with 3 stacks(where $n$ deque operation maps to $9n$ stack operations) [@Petersen2001], but that is just an interesting exercise. We just need to use our two stack set up as in the queue and occasionally rebuild everything. When our front stack become empty and we remove an element in front of our sequence, we just rebuild the structure with two stacks of the same size. There are ways to do the rebuilding without use extra space. The case on the other side is handled symmetrically. Therefore we still maintain $O(1)$ amortized monoid time per operation and $O(\sqrt{n})$ extra space. Finally, we combine the result through $\bowtie$.
 

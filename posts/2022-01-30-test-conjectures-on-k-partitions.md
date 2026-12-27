@@ -3,6 +3,8 @@ title: Test conjectures on $k$-partitions over submodular functions
 tags: Conjectures, computational experiments, submodular, partition
 ---
 
+> **Update (2026-12-26).** Submodular $4$-partition has since been solved in polynomial time by Tsuyoshi Hirayama, Yuhao Liu, Kazuhisa Makino, Ke Shi, and Chao Xu (SODA 2023; *Mathematical Programming*, 2024), and submodular $5$-partition has been solved in polynomial time by Yuhao Liu, Ke Shi, and Chao Xu ([*A Polynomial Time Algorithm for Finding a Minimum 5-Partition of a Submodular Function*](https://arxiv.org/abs/2611.21187), `arXiv:2611.21187`).
+
 This article considers tools one can use to quickly test conjectures. I work in combinatorial optimization, and often there are cases where one can phrase a problem as a conjecture over a finite domain. Testing conjectures using brute force quickly becomes infeasible due to combinatorial explosion. Here, we walk through an actual example and learn a few techniques. We will use [Sage](https://www.sagemath.org/) and any fast linear program solver, such as [Gurobi](https://www.gurobi.com/).
 
 # A conjecture on $k$-partitions of a submodular function

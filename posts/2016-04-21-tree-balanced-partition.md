@@ -16,7 +16,7 @@ This problem can be reduced to the following problem by arbitrarily root the tre
 ::: Problem
   Let $T$ be a rooted binary tree with non-negative weights on the edges, and $0-1$ weights on the vertices. Partition the vertices so each side have the same weight and minimize the sum of the weights of the edges crossing the partition.
 :::
-Let $W(v)$ to be the sum of the vertex weights of the subtree rooted at $v$. Let $D(v,k)$ to be the subproblem of minimum cost partition of the the vertices of the tree rooted at $v$ into vertices $(A,B)$ such that $v\in A$ and $\sum_{a\in A} {w(a)}=k$. Assume $v$ have two children $u$ and $w$. There are 4 cases to consider, depending on which of $\{u,w\}$ is on the same side of the partition as $v$.
+Let $W(v)$ to be the sum of the vertex weights of the subtree rooted at $v$. Let $D(v,k)$ to be the subproblem of minimum cost partition of the vertices of the tree rooted at $v$ into vertices $(A,B)$ such that $v\in A$ and $\sum_{a\in A} {w(a)}=k$. Assume $v$ have two children $u$ and $w$. There are 4 cases to consider, depending on which of $\{u,w\}$ is on the same side of the partition as $v$.
 
 \[
 D(v,k) = \min \begin{cases}

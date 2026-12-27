@@ -33,7 +33,7 @@ We show [@prob:1] reduces to [@prob:2] with polynomial blow up, and [@prob:2] ca
 
 # Reduction
 
-The reduction goes through a few steps. We start with the integer program in [Problem 1], and let $y_i = a_i-x_i$, and we get
+The reduction goes through a few steps. We start with the integer program in [@prob:1], and let $y_i = a_i-x_i$, and we get
 
 \[\begin{aligned}
 \text{Minimize:} & \sum_{i=1}^n |y_i| \\

@@ -22,7 +22,7 @@ We can generalize it and put it in terms of modules, as $\Z$ is only a ring but 
 
   This shows if $M$ is not unimodular, then $v_1,\ldots,v_n$ can't be a basis. 
 
-  Alternative proof: $M$ is not unimodular then $M^{-1}$ contain a non-integer entry. This shows there exist a $b$, such that the solution $x$ to $Mx=b$ contain a non-integer entry. (proposed by [Thao Do](https://math.mit.edu/~thaodo/))
+  Alternative proof: $M$ is not unimodular then $M^{-1}$ contain a non-integer entry. This shows there exist a $b$, such that the solution $x$ to $Mx=b$ contain a non-integer entry. (proposed by [Thao Do](https://math.mit.edu/wim/members/thao-do/))
 
   $\Leftarrow$
   $|\det(M)|=1$ implies it has a inverse over $\Z$, thus $Mx = b$ for any $b\in \Z^n$ always has a solution. 

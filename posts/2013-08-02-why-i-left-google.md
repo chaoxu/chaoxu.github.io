@@ -11,6 +11,6 @@ The environment at Google is amazing. The life is flexible, one can decide to be
 
 The only problem is that I find little enjoyment in software engineering for real life products. The problems are technically easy, but complex. The code changes are easy, but one have to dive into the entire system to understand how one line change could affect someone else's design.
 
-The programming language choice is also a pain. It's so hard to switch to C++ when I know how powerful it is to pass around functions or currying as a first nature. 
+The programming language choice is also a pain. It's so hard to switch to C++ when I know how powerful it is to pass around functions or currying as a second nature. 
 
-It's not the fault of Google. There are rarely companies are going around tackling well defined theoretical problems. I'm a mathematician, not an engineer.
+It's not the fault of Google. There are rarely companies going around tackling well defined theoretical problems. I'm a mathematician, not an engineer.

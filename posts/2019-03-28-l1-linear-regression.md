@@ -3,7 +3,7 @@ title: $L_1$ linear regression
 tags: combinatorial optimization
 ---
 
-I read an article on the [errors in visualization](https://medium.economist.com/mistakes-weve-drawn-a-few-8cdd8a42d368). 
+I read an article on the [errors in visualization](https://web.archive.org/web/20200429114549/https://medium.economist.com/mistakes-weve-drawn-a-few-8cdd8a42d368). 
 The example of forcing a relationship by cherry-picking scales is delightful. I recommend reading it. 
 
 I am interested in misleading people while being completely honest. 
@@ -37,7 +37,7 @@ There are a few methods I found. One is to write it as a linear program on $n+2$
 
 There are a bunch of other algorithms that specializes the simplex algorithm on this particular problem. There are also some iterative methods. Unfortunately, those algorithms depends on the actual numbers in the input. I want a running time that only depends on $n$.
 
-There exists an optimal solution that contains two points in $S$. The native algorithm is to try all possible $O(n^2)$ lines. For each line, the algorithm can compute the error in $O(n)$ time. The naive algorithm's running time is $O(n^3)$. There is a smarter algorithm. The optimal line that contains the point can actually be found in $O(n)$ time. 
+There exists an optimal solution that contains two points in $S$. The naive algorithm is to try all possible $O(n^2)$ lines. For each line, the algorithm can compute the error in $O(n)$ time. The naive algorithm's running time is $O(n^3)$. There is a smarter algorithm. The optimal line that contains the point can actually be found in $O(n)$ time. 
 Indeed, consider the line passes through the point $(x,y)$. We consider changing the slope of the line, while maintaining it still contain $(x,y)$. One can see a minimum will be reached at some line. Indeed, assume we reorder the points, so $\frac{y_i-y}{x_i-x}\leq \frac{y_{i+1}-y}{x_{i+1}-x}$ (namely, increasing slope). Let $k$ be the smallest integer such that the sum of $\sum_{i=1}^k |x_i-x|\geq \sum_{i=k+1}^n |x_i-x|$. The line determined by $(x,y)$ and $(x_k,y_k)$ is the desired line. This can be computed in linear time by finding weighted median. Hence one can show the running time is $O(n^2)$. This is the idea of [@BloomfieldS80]. That is all I can find through an hour of search. 
 
 After discussing with [Qizheng He](https://sites.google.com/site/qizhenghe96/home), he suggested the following approach.

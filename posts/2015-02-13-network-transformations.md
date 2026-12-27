@@ -27,7 +27,7 @@ All operations are local, therefore we establish the notation. There is an edge 
 
 ## Remove non-zero lower bound
 
-The idea is we just send the flow of value $l$ along the edge! We transform so the new balance for $s$ is $b_s - l$, new balance for $t$ is $b_t+l$, and the new upper bound on the edge is $u-l$. The low The cost doesn't change. 
+The idea is we just send the flow of value $l$ along the edge! We transform so the new balance for $s$ is $b_s - l$, new balance for $t$ is $b_t+l$, and the new upper bound on the edge is $u-l$. The lower bound becomes $0$, and the per-unit cost doesn't change. 
 
 ## Remove upper bounds
 Here we assume $l=0$. If not, first remove the non-zero lower bound.

@@ -23,12 +23,12 @@ A sequence of points $x_0,x_1,\ldots,x_n$ is called $\delta$-grid if $\delta<\fr
   2. 
   \[|x_i-x_{i-1}|<\frac{1}{n}-\frac{\delta}{2^i}<|x_{i+1}-x_i|\]
   thus by isotonic function 
-  \[|\varphi(x_i)-\varphi(x_{i-1})|<|\varphi(x_{i+1})-\varphi(x_i)|\].
+  \[|\varphi(x_i)-\varphi(x_{i-1})|<|\varphi(x_{i+1})-\varphi(x_i)|.\]
   This is just $l_i<l_{i+1}$.
 
   3. $\sum_{i=1}^{m} l_i > \sum_{i=n-(m-2)}^{n} l_i$ for all $m$, because 
   $\frac{m}{n}\geq |x_m-x_0| > \frac{m}{n}-\delta > \frac{m-1}{n}+2\delta>|x_n - x_{n-(m-2)}|$, thus 
-  \[|\varphi(x_m)-\varphi(x_{0})|<|\varphi(x_{n})-\varphi(x_{n-(m-2)})|\].
+  \[|\varphi(x_m)-\varphi(x_{0})|<|\varphi(x_{n})-\varphi(x_{n-(m-2)})|.\]
 
   Combine the relations above, we have
   \[

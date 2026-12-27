@@ -24,7 +24,7 @@ We apply the following algorithm. Let $R$ consists of the multiset of representa
 Now, we split the matrices with more than one element into $4$ equally sized matrices, and repeat the algorithm.
 Recall at all times, the matrices does not contain any element in $[\lambda_1,\lambda_2]$ are discarded. 
 
-There is at most $O(\log n)$ iterations before range shrinks to a single element, hence at most $O(\log n)$ oracle calls. The difficulty is to show that the overall time is only $O(n)$. Intuitively, in each iteration we quadruple the number of matrices, but we half it by two calls to the oracle. Therefore in $\log n$ steps we obtain roughly $2^{\log n}=O(n)$ matrices. However, at this point, the matrices are all singletons, and no more matrix can be created. We will only decrease the number of matrices by each oracle call. Careful reader can trace the whole argument in Lemma 2.1 of [@FredericksonZ17].
+There is at most $O(\log n)$ iterations before range shrinks to a single element, hence at most $O(\log n)$ oracle calls. The difficulty is to show that the overall time is only $O(n)$. Intuitively, in each iteration we quadruple the number of matrices, but we halve it by two calls to the oracle. Therefore in $\log n$ steps we obtain roughly $2^{\log n}=O(n)$ matrices. However, at this point, the matrices are all singletons, and no more matrix can be created. We will only decrease the number of matrices by each oracle call. Careful reader can trace the whole argument in Lemma 2.1 of [@FredericksonZ17].
 
 For the more general case, one can find the proof in [@FredericksonJ84]. Note the proof is for selection, but one can easily modify it to work for search. 
 
@@ -38,7 +38,7 @@ Note if we relax on number of oracle calls. I know how to get a $O(\sqrt{k})$ ru
 Given $\lambda^*$ and a $n\times m$ sorted matrix such that the $i$th row has $k_i$ elements no larger than $x$. Let $k=\sum_{i} k_i$. We can find $\lambda^*$ in $O(\sum_{i} \log (k_{i+1}-k_i+1) ) = O(n \log \frac{k}{n^2})$ time.
 :::
 
-The idea is simple, we do exponential search on each row to find the largest element no larger than $\lambda^*$, but we reuse information from the previous row. This gives us the running time $O(\sum_{i} \log (k_{i+1}-k_i+1) )$. The main difficulty is to show why is is $O(n \log \frac{k}{n^2})$. 
+The idea is simple, we do exponential search on each row to find the largest element no larger than $\lambda^*$, but we reuse information from the previous row. This gives us the running time $O(\sum_{i} \log (k_{i+1}-k_i+1) )$. The main difficulty is to show why it is $O(n \log \frac{k}{n^2})$. 
 
 ::: Lemma
   If $\sum_{i=1}^n k_i=k$, then $\sum_{i=1}^n \log (k_{i+1}-k_i+1)=O(n\log k/n^2) = O(n\log k/n)$.
@@ -46,7 +46,7 @@ The idea is simple, we do exponential search on each row to find the largest ele
 
 Once we show that, we can use the theorem to obtain $O(\sqrt{k})$ running time.
 
-In fact, we can also get a very simple algorithm with running time $O(h \log(k/h))$, where $h$ is the number of stairs in the staircase shape. However, it also uses $O(h\log(k/h)$ oracle calls. The idea is to use exponential search to find the boundary of the staircase, but we switch between boundaries: horizontal then vertical. 
+In fact, we can also get a very simple algorithm with running time $O(h \log(k/h))$, where $h$ is the number of stairs in the staircase shape. However, it also uses $O(h\log(k/h))$ oracle calls. The idea is to use exponential search to find the boundary of the staircase, but we switch between boundaries: horizontal then vertical. 
 
 What about the best of both worlds? That is, $O(h\log(k/h))$ running time and $O(\log k)$ oracle calls. 
 
@@ -55,5 +55,5 @@ There is an alternative algorithm which can be found in [@JacobR08]. The alterna
 The paper [@JacobR08] actually also have an optimum algorithm. 
 
 ::: Theorem
-Given a $n\times m$ sorted matrix where $n\leq m$ and there are $h$ stairs, and an oracle that decide if a value is greater, lesser of equal to $\lambda^*$. We can find $\lambda^*$ in $O(p \log \frac{m}{p})$ time and matrix access, and $O(\log (nm))$ oracle calls. 
+Given a $n\times m$ sorted matrix where $n\leq m$ and there are $h$ stairs, and an oracle that decide if a value is greater, less than or equal to $\lambda^*$. We can find $\lambda^*$ in $O(p \log \frac{m}{p})$ time and matrix access, and $O(\log (nm))$ oracle calls. 
 :::

@@ -1,5 +1,5 @@
 ---
-title: Strings with hamming distance exactly $1$
+title: Strings with Hamming distance exactly $1$
 tags: algorithms, strings, tries
 ---
 
@@ -8,7 +8,7 @@ tags: algorithms, strings, tries
 ::: {.Problem #prob}
   Given a set $W$ of $n$ length $m$ strings. Decide if there are two of them that differs at exactly one position.
 :::
-In other words, we want to find two strings in $W$ with [hamming distance](https://en.wikipedia.org/wiki/Hamming_distance) $1$.
+In other words, we want to find two strings in $W$ with [Hamming distance](https://en.wikipedia.org/wiki/Hamming_distance) $1$.
 
 The naive algorithm would have running time $O(n^2m)$. The complexity of the problem have gathered a lot of attention a while ago, for example a [post in dev.to]( https://dev.to/conectado/advent-of-code-day-2-part-2-complexity-556l), and [on reddit](https://www.reddit.com/r/adventofcode/comments/a2damm/2018_day2_part_2_a_linear_time_solution/). Some of them had a running time of $O(nm^2)$ instead. Some require hashing to get the _expected_ running time of $O(mn)$. Here we are interested in an algorithm with _worst case_ $O(mn)$ time.
 
@@ -27,7 +27,7 @@ The algorithm uses the following idea. For each $i$, decide if there are any str
 Let $\mathcal{P}_i$ and $\mathcal{S}_i$ be the collection of equivalent classes of $\equiv^i$ and $\equiv_i$, respectively. We show a result related to the meet of partitions.  
 
 ::: {.Lemma #lem:3}
-  Let $\mathcal{A}$ and $\mathcal{B}$ be partitions of $[n]$. There is an $O(n)$ time algorithm to test find the sets in $\set{ A\cap B | A\in \mathcal{A}, B\in \mathcal{B}}$.
+  Let $\mathcal{A}$ and $\mathcal{B}$ be partitions of $[n]$. There is an $O(n)$ time algorithm to find the sets in $\set{ A\cap B | A\in \mathcal{A}, B\in \mathcal{B}}$.
 :::
 ::: Proof
   Let $\mathcal{A}=\set{A_1,\ldots,A_k}$ and $\mathcal{B} = \set{B_1,\ldots,B_\ell}$.
@@ -42,7 +42,7 @@ As a corollary, consider $\mathcal{A}=\mathcal{P}_i$ and $\mathcal{B}=\mathcal{S
 ::: {.Lemma #lem:4}
   Given the collections $\mathcal{P}_i$ and $\mathcal{S}_i$, there is an $O(n)$ time algorithm to test if there are two strings $x,y\in W$ that differs in precisely position $i$.
 :::
-::: Lemma
+::: {.Lemma #lem:5}
   Finding $\mathcal{P}_1,\ldots,\mathcal{P}_m$ and $\mathcal{S}_1,\ldots,\mathcal{S}_m$ can be done in $O(mn)$ time.
 :::
 ::: Proof
@@ -52,7 +52,7 @@ As a corollary, consider $\mathcal{A}=\mathcal{P}_i$ and $\mathcal{B}=\mathcal{S
   There is an $O(mn)$ time algorithm that solves [@prob].
 :::
 ::: Proof
-  Finding the sequence of equivalent classes takes $O(mn)$ time by [@lem:4]. For each $i$, checking if there exists $x,y\in W$ differs in precisely position $i$ takes $O(n)$ time by [@lem:3]. Since $i$ ranges from $1$ to $m$, we obtain the final running time is $O(mn)$.
+  Finding the sequence of equivalent classes takes $O(mn)$ time by [@lem:5]. For each $i$, checking if there exists $x,y\in W$ differs in precisely position $i$ takes $O(n)$ time by [@lem:4]. Since $i$ ranges from $1$ to $m$, we obtain the final running time is $O(mn)$.
 :::
 # Remarks
 
@@ -60,9 +60,9 @@ As a corollary, consider $\mathcal{A}=\mathcal{P}_i$ and $\mathcal{B}=\mathcal{S
 Let $\diamond$ be a symbol not in the alphabet. Build a [generalized suffix tree](https://en.wikipedia.org/wiki/Generalized_suffix_tree) over the set of strings $S'=\set{x\diamond x| x\in W}$. Traverse the suffix tree, up to level $m$, and output `true` if a path that contains $\diamond$ was traversed, and can lead to more than $2$ leaves. Indeed, this means the substring $x\diamond y$ appears at least twice. Hence there are at least two strings of the form $yax$ and $ybx$ in $W$. 
 This definitely hits the optimal running time, but implementing a generalized suffix tree is fairly hard.  
 
-We do assume the alphabet size is constant. If the alphabet size is $\sigma$ and ordered, then there is an extra factor of $\log \sigma$ in building the tries. The the final running time will be $O(mn\log \sigma)$. 
+We do assume the alphabet size is constant. If the alphabet size is $\sigma$ and ordered, then there is an extra factor of $\log \sigma$ in building the tries. The final running time will be $O(mn\log \sigma)$. 
 
-[@prob] also reduces to finding the closest pair of elements by hamming metric [@MinKZ09]. It does not get us the desired running time though. 
+[@prob] also reduces to finding the closest pair of elements by Hamming metric [@MinKZ09]. It does not get us the desired running time though. 
 
 # An implementation in Haskell
 

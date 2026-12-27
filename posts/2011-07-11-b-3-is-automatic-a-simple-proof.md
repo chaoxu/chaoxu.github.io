@@ -39,7 +39,7 @@ normal form.
 
   $R = (\Delta^*\cup(\Delta^{-1*}))(X\cup X')$
   where $X = \sigma_1^*(\sigma_2\sigma_2\sigma_2^*\sigma_1\sigma_1\sigma_1^*)^* 
-  ((\sigma_2\sigma_2\sigma_2^*\sigma_1^*)\cup \sigma_2^*))$ and $X'$ is the same
+  ((\sigma_2\sigma_2\sigma_2^*\sigma_1^*)\cup \sigma_2^*)$ and $X'$ is the same
   except the $\sigma_2$ and $\sigma_1$ are switched.
 :::
 

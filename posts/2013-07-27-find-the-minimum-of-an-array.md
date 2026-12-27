@@ -6,7 +6,7 @@ tags: Algorithm
 
 Consider an array $a$ of $n$ entries from a totally ordered set. There exist a index $j$, such that $a[i]\geq a[i+1]$ for all $i < j$, and $a[i]\leq a[i+1]$ for all $i\geq j$.
 
-How fast can we find such $j$? The worst time is $O(n)$. When all the elements are equal, you must transverse the entire array to figure that out.
+How fast can we find such $j$? The worst time is $O(n)$. When all the elements are equal, you must traverse the entire array to figure that out.
 
 If $m$ is the maximum time an element occurs in the array, then we can find an algorithm that solves this problem in $O(m+\log n)$ time.
 
@@ -21,7 +21,7 @@ First, we present a lemma.
 :::
 
 ![The specified positions](/files/decinc.png)
-<br /><sup>Image Credit: [Vanessa Li](http://vanessa.li).</sup>
+<br /><sup>Image Credit: [Vanessa Li](https://www.imvanessa.li/).</sup>
 
 Consider we want to find the minima from index $l$ to $r$ (not including $r$), and $r-l>3$. Let $m_1=l+\lfloor \frac{r-l}{3} \rfloor$ and $m_2=r-\lfloor \frac{r-l}{3} \rfloor$ such that $l < m_1 < m_2 < r$. 
     
@@ -52,4 +52,4 @@ For $n$ larger than $\frac{m}{6}$, the algorithm will have $O(\log \frac{n}{m})$
 Brosef Stalin offered an alternative logic that offers cleaner code.
 <script src="https://gist.github.com/chaoxu/2e9da8c6c7b04153756ab20e78fa5d0d.js"></script>
 
-Can we generalize this to first increase then decrease then increase arrays? One can show $O(n)$ is best possible by considering an array with $a[i]=i$ for all $i\neq j$, and $a[j]=-1$. There is no way to find $j$ with out looking over every position.
+Can we generalize this to first increase then decrease then increase arrays? One can show $O(n)$ is best possible by considering an array with $a[i]=i$ for all $i\neq j$, and $a[j]=-1$. There is no way to find $j$ without looking over every position.

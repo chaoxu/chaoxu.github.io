@@ -3,6 +3,8 @@ title: Bounds on number of cuts
 tags: Graph Theory
 ---
 
+> **Update (2026-12-26).** Conjectures 4 and 8 below have since been solved by Yu Cong and Chao Xu in [*Sharp Bounds on the Number of Small Cuts*](https://arxiv.org/abs/2609.10255) (`arXiv:2609.10255`).
+
 Consider we have an undirected graph $G=(V,E)$ of $n$ vertices, and there are _positive_ cost $c:E\to \R^+$ on the edges. We define $c(F)=\sum_{e\in F}c(e)$, to be the cost (value) of $F\subset E$. 
 
 Let $\mathcal{P}$ be a partition of $V$ where each partition class is non-empty. We define $E(\mathcal{P})$ to be the set of edges with end points in two different partition classes. 
@@ -72,7 +74,7 @@ One can show a lower bounds of the form ${n\choose k}$. Again, a cycle would be 
 
 :::
 
-In fact, they proved it by prorving the stronger theorem on $\alpha$-approximate min-$k$-cuts.
+In fact, they proved it by proving the stronger theorem on $\alpha$-approximate min-$k$-cuts.
 
 ::: Theorem
 
@@ -116,7 +118,7 @@ Of course, knowing the current result for number of $\alpha$-approximate $k$-cut
 
 :::
 
-Note, we might relax the requirement that all $c_i$ and $\mu$ are non-negative. Aissi et. al. showed the following [@AissiMMQ15], only assuming $c^\mu \geq 0$.
+Note, we might relax the requirement that all $c_i$ and $\mu$ are non-negative. Aissi et al. showed the following [@AissiMMQ15], only assuming $c^\mu \geq 0$.
 
 ::: Theorem
 
@@ -130,7 +132,7 @@ Parametric min-cut is related to multicriteria min-cut, which also have a lot of
 
 # Projected cut bounds?
 
-Let $\tau_e = \min_{U:e\in \delta(U)}c(\delta(U))$, i.e. the minimum value of a cut containing $e$. Fung et. al. showed a projected generalization of the cut counting bound [@FungHHP19] by ignore edges appeared in small cuts. Let $E_\lambda = \set{ e | \tau_e \geq \lambda }$.
+Let $\tau_e = \min_{U:e\in \delta(U)}c(\delta(U))$, i.e. the minimum value of a cut containing $e$. Fung et al. showed a projected generalization of the cut counting bound [@FungHHP19] by ignore edges appeared in small cuts. Let $E_\lambda = \set{ e | \tau_e \geq \lambda }$.
 
 ::: Theorem
   
@@ -152,4 +154,4 @@ All the exact min-cut counting can be generalized to hypergraphs with unbounded 
 
 :::
 
- One can construct a hypergraph where every set $\emptyset \subsetneq S\subsetneq V$ induces a distinct $\alpha$-approximate min-cut for all $\alpha>1$, so counting $\alpha$-approximate min-cut is unintresting for hypergraphs of unbounded rank. 
+ One can construct a hypergraph where every set $\emptyset \subsetneq S\subsetneq V$ induces a distinct $\alpha$-approximate min-cut for all $\alpha>1$, so counting $\alpha$-approximate min-cut is uninteresting for hypergraphs of unbounded rank. 

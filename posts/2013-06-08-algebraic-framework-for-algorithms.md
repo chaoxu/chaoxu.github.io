@@ -7,7 +7,7 @@ A common algorithmic problem is to find if there is a way to do arbitrage. If we
 
 To solve the problem, take the $-\log$ of the edge weights, and the problem become find any negative cycle. Bellman-Ford does well for this problem. One might question what other kind of optimization problem we can use this kind of tricks so the original algorithm still works? Once we notice that $-\log$ is a order preserving homomorphism from $(\R^+,\cdot)$ to $(\R,+)$, then everything becomes clear. 
 
-A group $(G,+)$ is a linearly ordered abelian group if it's abelian and for all $a,b,c\in G$, if $a\leq b$, then $ac\leq bc$. Find any proof of Bellman-Ford algorithm, and replace the use of reals with such a group, it would still work. Many weighted graph algorithms that only uses the addition property of the reals, all of them would work well with the underlaying set replaced by a linearly ordered abelian group.
+A group $(G,+)$ is a linearly ordered abelian group if it's abelian and for all $a,b,c\in G$, if $a\leq b$, then $ac\leq bc$. Find any proof of Bellman-Ford algorithm, and replace the use of reals with such a group, it would still work. Many weighted graph algorithms that only uses the addition property of the reals, all of them would work well with the underlying set replaced by a linearly ordered abelian group.
 
 In fact, if there is no negative edges, we don't even need to require it to be a group, a monoid structure is enough.
 

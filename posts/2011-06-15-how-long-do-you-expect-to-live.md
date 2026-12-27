@@ -9,7 +9,7 @@ While discussing conditional probability, someone said the following:
 The expected life expectancy of some country is 70, and there exist people who die at every age before 70. What is the expected life expectancy for a 60 year old?
 :::
 
-Most people would answer 10. However, he continuous:
+Most people would answer 10. However, he continues:
 
 > It could be 10, but for many distributions, it's likely more than that. You can convince yourself by thinking about the expected life expectancy for a 80 year old.
 

@@ -15,7 +15,8 @@ const macros = {
   "\\set": "\\left\\{ #1 \\right\\}",
   "\\floor": "\\left\\lfloor #1 \\right\\rfloor",
   "\\ceil": "\\left\\lceil #1 \\right\\rceil",
-  "\\abs": "\\left\\| #1 \\right\\|"
+  "\\abs": "\\left| #1 \\right|",
+  "\\norm": "\\left\\| #1 \\right\\|"
 };
 
 function decode(source) {

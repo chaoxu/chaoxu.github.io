@@ -1,13 +1,12 @@
 ---
 title: An algorithm for covert back-to-back ticketing
 tags: Optimization, algorithm, airline
-typora-root-url: ../
 ---
 
 
 [Airline booking ploys](https://en.wikipedia.org/wiki/Airline_booking_ploys) are ways to circumventing airlines ticket rules in order to spend less on the ticket. We consider a special case, the back-to-back ticketing/nested ticketing. [TripSavvy has a good article on back-to-back ticketing](https://www.tripsavvy.com/back-to-back-ticketing-468287). 
 
-For many airlines, back-to-back ticketing is explicitly forbidden, this includes [American Airlines](https://www.aa.com/i18n/customer-service/support/conditions-of-carriage.jsp?anchorEvent=false&from=footer?#ticketvalidity), [Delta](https://www.delta.com/us/en/booking-information/fare-classes-and-tickets/ticket-rules-restrictions) and [United](https://www.united.com/ual/en/us/fly/contract-of-carriage.html).
+For many airlines, back-to-back ticketing is explicitly forbidden, this includes [American Airlines](https://www.aa.com/i18n/customer-service/support/conditions-of-carriage.jsp?anchorEvent=false&from=footer?#ticketvalidity), [Delta](https://www.delta.com/us/en/legal/contract-of-carriage-dgr) and [United](https://www.united.com/ual/en/us/fly/contract-of-carriage.html).
 
 We want to model back-to-back ticketing into an algorithmic problem. There is a sequence of trips between two locations, and it can be grouped into different round trips. Each round trip itinerary has a different cost. A round trip itinerary is no more than a matching between two trips. 
 

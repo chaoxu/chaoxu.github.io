@@ -7,9 +7,9 @@ A common recurrence has the form
 a_n = \begin{cases}
    \sum_{i=0}^\infty b_ia_{n-m_i} &\text{if }n>k\\
    c_n & \text{if }n\leq k
-       \end{cases}
+       \end{cases},
 \]
-, where $m_i$ and $b_i$ are both *infinite* sequences, and $c_i$ is a finite sequence. $m_i\in \mathbb{N}$. $a_{-i}=0$ for all positive $i$. This is well defined as long as $b_i, a_i, c_i$ are in the same ring.
+where $m_i$ and $b_i$ are both *infinite* sequences, and $c_i$ is a finite sequence. $m_i\in \mathbb{N}$. $a_{-i}=0$ for all positive $i$. This is well defined as long as $b_i, a_i, c_i$ are in the same ring.
 
 One can use a balanced binary tree to store the entire infinite list, and the time to generate the $n$th element is $O(d(n)\log n)$, where $d$ is the density function of $\set{m_i}$.
 

@@ -55,7 +55,7 @@ ORDER BY t1.a
 
 Unfortunately, the performance is not promising. Indeed, this is a $O(n^2)$ time algorithm. After generating $10000$ random intervals in PostgreSQL, it took 13 seconds to run. Also making it work in Hive is next to impossible due to Hive's limitations on joins and subqueries.
 
-[Itzik Ben-Gan](http://tsql.solidq.com/) has [written](https://www.itprotoday.com/development-techniques-and-management/packing-date-intervals) [multiple](https://blogs.solidq.com/en/sqlserver/packing-intervals/) [articles](https://www.itprotoday.com/sql-server/new-solution-packing-intervals-problem) on how to solve this problem. I recommend reading them to learn various tricks. In fact, my solution here is quite similar to one of Ben-Gan's. 
+[Itzik Ben-Gan](https://itziktsql.com/) has [written](https://web.archive.org/web/20191023101232/https://www.itprotoday.com/development-techniques-and-management/packing-date-intervals) [multiple](https://web.archive.org/web/20220526014053/https://blogs.solidq.com/en/sqlserver/packing-intervals/) [articles](https://web.archive.org/web/20240423134014/https://www.itprotoday.com/sql-server/new-solution-packing-intervals-problem) on how to solve this problem. I recommend reading them to learn various tricks. In fact, my solution here is quite similar to one of Ben-Gan's. 
 
 Thanks to [Peng Yu](https://scholar.google.com/citations?user=jB4qJYEAAAAJ&hl=en) who pointed out this kind of queries is very common in sessionization.
 

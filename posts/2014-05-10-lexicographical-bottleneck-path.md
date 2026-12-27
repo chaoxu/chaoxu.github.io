@@ -11,7 +11,7 @@ Let $X$ be a totally ordered set. Let $l(S)$ be the sorted sequence of all the e
   $S\preccurlyeq T$ for $S,T\subset X$ if $l(S)\leq l(T)$ in lexicographic ordering. $\preccurlyeq$ is called the lexicographic bottleneck ordering.
 :::
 ::: Lemma
-  For nonempty sets $A$ and $B$, if $A\preccurlyeq B$ , then $A - min A \preccurlyeq B - min B$. Also if $A\preccurlyeq B$ then $A \preccurlyeq A\cup B \preccurlyeq B$.
+  For nonempty sets $A$ and $B$, if $A\preccurlyeq B$ , then $A - \min A \preccurlyeq B - \min B$. Also if $A\preccurlyeq B$ then $A \preccurlyeq A\cup B \preccurlyeq B$.
 :::
 ::: {.Theorem #thm:prec}
   $A\preccurlyeq A'$, $B\preccurlyeq B'$ then $A\cup B \preccurlyeq A'\cup B'$

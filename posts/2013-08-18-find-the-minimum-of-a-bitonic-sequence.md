@@ -3,7 +3,7 @@ title: Find the minimum of a bitonic sequence
 tags: Algorithm
 ---
 
-A sequence is $a_0,\ldots,a_{n-1}$ is *bitonic* if it is a circular shift of a first non-increasing then non-decreasing sequence. 
+A sequence $a_0,\ldots,a_{n-1}$ is *bitonic* if it is a circular shift of a first non-increasing then non-decreasing sequence. 
 
 Find an algorithm that can find the minimum value in the sequence in $O(m+\log n)$ time, where $m$ is the maximum number of repeats for a single element. This problem is a generalization of [a previous problem](/posts/2013-07-27-find-the-minimum-of-an-array.html).
 

@@ -1,10 +1,11 @@
 {-# LANGUAGE OverloadedStrings #-}
-module ChaoDoc ( chaoDocRead, chaoDocWrite, theoremFilter, chaoDocInline) where
+module ChaoDoc ( chaoDocRead, chaoDocWrite, theoremFilter, chaoDocInline, chaoDocPlainText) where
 import Text.Pandoc
 import Text.Regex (mkRegex, matchRegex)
 import Data.Maybe
 import Text.Pandoc.Writers.HTML
 import Data.Text (Text, unpack, pack)
+import qualified Data.Text as T
 import Data.Set (insert)
 import System.Environment (getArgs)
 import System.IO.Unsafe
@@ -32,11 +33,101 @@ chaoDocWrite = def{writerHTMLMathMethod = KaTeX "",
 chaoDocToPandoc :: Text -> Pandoc
 chaoDocToPandoc x = fromRight (Pandoc nullMeta []) $ runPure (readMarkdown chaoDocRead x)
 
-getInline :: Inline -> [Inline]
-getInline x = [x]
+blockToInlines :: Block -> [Inline]
+blockToInlines (Para inls)  = inls
+blockToInlines (Plain inls) = inls
+blockToInlines _            = []
 
 pandocToInline :: Pandoc -> [Inline]
-pandocToInline x = query getInline x
+pandocToInline (Pandoc _ bs) = concatMap blockToInlines bs
+
+plainInline :: Inline -> Text
+plainInline (Str s)                   = s
+plainInline Space                     = " "
+plainInline SoftBreak                 = " "
+plainInline LineBreak                 = " "
+plainInline (Code _ s)                = s
+plainInline (Math _ tex)              = mathToPlain tex
+plainInline (Emph inls)               = T.concat (map plainInline inls)
+plainInline (Strong inls)             = T.concat (map plainInline inls)
+plainInline (Strikeout inls)          = T.concat (map plainInline inls)
+plainInline (Superscript inls)        = T.concat (map plainInline inls)
+plainInline (Subscript inls)          = T.concat (map plainInline inls)
+plainInline (SmallCaps inls)          = T.concat (map plainInline inls)
+plainInline (Quoted SingleQuote inls) = "'" <> T.concat (map plainInline inls) <> "'"
+plainInline (Quoted DoubleQuote inls) = "\"" <> T.concat (map plainInline inls) <> "\""
+plainInline (Span _ inls)             = T.concat (map plainInline inls)
+plainInline (Link _ inls _)           = T.concat (map plainInline inls)
+plainInline (Cite _ inls)             = T.concat (map plainInline inls)
+plainInline _                         = ""
+
+mathToPlain :: Text -> Text
+mathToPlain = collapseSpaces . cleanDelims . applySubs
+  where
+    applySubs t = foldl (\acc (a, b) -> T.replace a b acc) t
+      [ ("\\mathbb{R}", "ℝ")
+      , ("\\mathbb{Z}", "ℤ")
+      , ("\\mathbb{N}", "ℕ")
+      , ("\\mathbb{C}", "ℂ")
+      , ("\\mathbb{F}", "𝔽")
+      , ("\\R", "ℝ")
+      , ("\\Z", "ℤ")
+      , ("\\N", "ℕ")
+      , ("\\C", "ℂ")
+      , ("\\F", "𝔽")
+      , ("\\lcm", "lcm")
+      , ("\\gcd", "gcd")
+      , ("\\mex", "mex")
+      , ("\\dist", "dist")
+      , ("\\infty", "∞")
+      , ("\\lceil", "⌈")
+      , ("\\rceil", "⌉")
+      , ("\\lfloor", "⌊")
+      , ("\\rfloor", "⌋")
+      , ("\\left", "")
+      , ("\\right", "")
+      , ("\\sigma", "σ")
+      , ("\\alpha", "α")
+      , ("\\beta", "β")
+      , ("\\varepsilon", "ε")
+      , ("\\epsilon", "ε")
+      , ("\\eps", "ε")
+      , ("\\lambda", "λ")
+      , ("\\pi", "π")
+      , ("\\theta", "θ")
+      , ("\\Delta", "Δ")
+      , ("\\leq", "≤")
+      , ("\\le", "≤")
+      , ("\\geq", "≥")
+      , ("\\ge", "≥")
+      , ("\\neq", "≠")
+      , ("\\ne", "≠")
+      , ("\\times", "×")
+      , ("\\cdot", "·")
+      , ("_∞", "∞")
+      , ("_0", "₀")
+      , ("_1", "₁")
+      , ("_2", "₂")
+      , ("_3", "₃")
+      , ("_4", "₄")
+      , ("_5", "₅")
+      , ("_6", "₆")
+      , ("_7", "₇")
+      , ("_8", "₈")
+      , ("_9", "₉")
+      , ("^0", "⁰")
+      , ("^1", "¹")
+      , ("^2", "²")
+      , ("^3", "³")
+      , ("^n", "ⁿ")
+      , ("{", "")
+      , ("}", "")
+      ]
+    cleanDelims = T.replace "⌈ " "⌈" . T.replace " ⌉" "⌉" . T.replace "⌊ " "⌊" . T.replace " ⌋" "⌋"
+    collapseSpaces = T.unwords . T.words
+
+chaoDocPlainText :: Text -> String
+chaoDocPlainText x = unpack $ T.unwords $ T.words $ T.concat $ map plainInline $ pandocToInline $ chaoDocToPandoc x
 
 writeDocT :: Pandoc -> Text
 writeDocT x = fromRight "" $ runPure $ writeHtml5String chaoDocWrite x
@@ -73,6 +164,9 @@ addClass (a,b,c) d = (a,d:b,c)
 
 addAttr :: Attr -> Text -> Text -> Attr
 addAttr (a,b,c) x y = (a,b,(x,y):c)
+
+dropAttr :: Attr -> Text -> Attr
+dropAttr (a,b,c) x = (a,b,filter ((/= x) . fst) c)
 
 -- For each theorem, add a number, and also add add class theorem
 preprocessTheorems :: Block -> State Int Block
@@ -122,7 +216,7 @@ autorefFilter x = walk (autoref links) x
 makeTheorem :: Block -> Block
 makeTheorem (Div attr xs)
  | isNothing t = Div attr xs
- | otherwise = Div (addClass attr "theorem-environment") (Plain [header]:xs)
+ | otherwise = Div (addClass (dropAttr attr "title") "theorem-environment") (Plain [header]:xs)
  where (_,_,parm) = attr 
        t = lookup "data-type" parm
        name = lookup "title" parm

@@ -37,7 +37,7 @@ If we call $j$ the index of $i$ if $\pi(j) = i$. Then each transposition is a sw
 
 The value of `a[i]` in the algorithm stores the index of $i$. Array `a` represent the identity iff `a[i] = i` for all $i$.
 
-This proves the the correctness of the algorithm.
+This proves the correctness of the algorithm.
 :::
 
 The algorithm can be modified so it runs in $O(\ell n!)$ time for a Turing machine. For each fixed $n$, a Turing machine $M$ can construct another Turing machine $M_n$, such that it store the state of the array as the state of the Turing machine.
@@ -55,7 +55,7 @@ One can construct a purely symbolic algorithm that apply only the group relation
 
 Siegel proposed an $O(l^2)$ algorithm to solve this problem.
 
-If there exist an algorithm $A(w)$ that write the word $w$ of length $l$ in normal form in $O(f(\ell,n))$ time., then one can always make it into an algorithm taking $O(\ell f(n^2,n))$ time.
+If there exist an algorithm $A(w)$ that write the word $w$ of length $l$ in normal form in $O(f(\ell,n))$ time, then one can always make it into an algorithm taking $O(\ell f(n^2,n))$ time.
 
 Observe that $w = w'yz$ where $y$ and $z$ are words in normal form, and the length of $|z|$ is maximized. $A(w) =A(w'A(yz))$. Here $y$ can be worst case, one single letter, it doesn't change the complexity. Let's introduce two algorithms. A' and A''.
 

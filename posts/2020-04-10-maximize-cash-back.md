@@ -21,7 +21,7 @@ We also have $n$ credit cards. Each credit card have an upper limit $u_i$. For c
 
 This is a min-cost flow problem. Indeed, let's build the graph. Edges default to have infinite capacity and 0 cost. Node default to have 0 demand.
 
-For credit card $i$, we create $3$ nodes, $a_i, b_i^+, b_i^-$. There is is edge $(a_i,b_i^+)$ with capacity $u_i$, there is an edge $(a_i,b_i^-)$ with infinite capacity. 
+For credit card $i$, we create $3$ nodes, $a_i, b_i^+, b_i^-$. There is an edge $(a_i,b_i^+)$ with capacity $u_i$, there is an edge $(a_i,b_i^-)$ with infinite capacity. 
 For each store, we create a node $s_i$, and there are edges $(s_i,s_j)$ with cost $-g_{i,j}$. The demand on $s_i$ is $d_i$.
 For each credit card $i$ and store $j$, there is an edge $(b_i^+,s_i)$ with cost $-c_{i,j}$, and an edge $(b_i^-,s_i)$ with cost $-c'_{i,j}$. Finally add a source node connect to each $a_i$. Source node has demand $-\sum_{i} d_i$.
 

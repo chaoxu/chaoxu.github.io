@@ -7,7 +7,7 @@ tags: algorithm
   $G=(V,E)$ is a simple graph, decide if there exist a cycle of even length in $G$.
 :::
 
-The problem comes from 2014 Spring UIUC Theory Qualify Exam. 
+The problem comes from 2014 Spring UIUC Theory Qualifying Exam. 
 
 # Characterizations
 Let $\lambda(u,v)$ denote the local edge connectivity of vertices $u$ and $v$. It's the same as the largest number of edge disjoint paths connecting $u$ and $v$. $\overline{\lambda}(G) = \max_{u,v\in V} \{\lambda(u,v)\}$. Similarly, $\kappa(u,v)$ is defined as local vertex connectivity, and $\overline{\kappa}(G) = \max_{u,v\in V} \{\kappa(u,v)\}$
@@ -52,7 +52,7 @@ However we can do it better, because we can easily check graphs without a diamon
 The second step is computationally easy. Do a DFS, whenever we find a cycle, check if the cycle is even, delete all those edges, and keep going. The number of steps we take is at most $O(n+m)$ time. In fact, we don't really need to delete the edges once we find a cycle, as we know they will never get used by another cycle.
 
 # A much simpler algorithm
-Our algorithm above is pretty general and uses some heavy machinery. That's the kind of solution I would give during a qualify exam due to time constraints(well, always use the most powerful technique possible). 
+Our algorithm above is pretty general and uses some heavy machinery. That's the kind of solution I would give during a qualifying exam due to time constraints(well, always use the most powerful technique possible). 
 
 The theorems we proved implies one nice corollary
 
