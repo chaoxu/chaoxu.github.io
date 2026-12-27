@@ -4,19 +4,40 @@
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chao Xu | 许超</title>
-  <meta name="description" content="The personal webpage of Chao Xu.">
+  <meta name="description" content="Personal webpage of Chao Xu — algorithms, combinatorial optimization, computational geometry, and AI systems for mathematical reasoning.">
+  <meta name="author" content="Chao Xu">
+  <meta name="google-site-verification" content="YE2oeW4OwVOPdVVfdpYIakOuD0A2Qo80W_sUbMJDGok">
+  <link rel="canonical" href="https://chaoxu.prof/">
+  <meta property="og:title" content="Chao Xu | 许超">
+  <meta property="og:description" content="Personal webpage of Chao Xu — algorithms, combinatorial optimization, computational geometry, and AI systems for mathematical reasoning.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chaoxu.prof/">
+  <meta property="og:site_name" content="Chao Xu">
 
-  <!-- KaTeX for inline math in paper titles and abstracts -->
-  <link rel="stylesheet" href="/files/katex/katex.min.css">
   <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/css/theme.css?v=20261226">
-  <link rel="stylesheet" href="/css/essay.css?v=20261226">
-  <link rel="stylesheet" href="/css/site-home.css?v=20261226">
-  <script src="/files/js/essay.js?v=20261226"></script>
+  <link rel="stylesheet" href="/css/theme.css?v=20261227">
+  <link rel="stylesheet" href="/css/essay.css?v=20261227">
+  <link rel="stylesheet" href="/css/site-home.css?v=20261227">
+  <script src="/files/js/essay.js?v=20261227"></script>
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="https://chaoxu.prof/rss.xml">
+  <script>
+    (function() {
+      var hash = window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : "";
+      if (!hash) return;
+      if (hash === "publications") {
+        window.location.replace("/publications.html");
+        return;
+      }
+      var pubIds = new Set({{ pub_ids_json }});
+      if (pubIds.has(hash)) {
+        window.location.replace("/publications.html#" + encodeURIComponent(hash));
+      }
+    })();
+  </script>
 </head>
 <body class="pf-essay">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="pf-essay-topnav">
+  <header class="pf-essay-topnav hide-on-print">
     <a class="pf-essay-brand" href="/">chaoxu.prof</a>
     <nav class="pf-essay-navlinks" aria-label="Primary">
       {% include "templates/navigation.html" %}
@@ -27,7 +48,6 @@
   <main id="main" tabindex="-1" class="home-shell">
     <section class="home-masthead person" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="gender" content="Male">
-      <meta itemprop="birthDate" content="September 12, 1989">
       <meta itemprop="honorificPrefix" content="Dr">
       <meta itemprop="honorificSuffix" content="PhD">
       <meta itemprop="url" content="https://chaoxu.prof">
@@ -50,168 +70,43 @@
       <div class="home-bio-copy">
         <p>
           My research interests are <span itemprop="knowsAbout">algorithms</span>, <span itemprop="knowsAbout">combinatorial optimization</span>, and <span itemprop="knowsAbout">computational geometry</span>, along with <span itemprop="knowsAbout">AI systems for mathematical reasoning</span> and applied problems that admit clean theoretical structure.
-          Here is my <a href="/files/cv.pdf">CV</a>.
+          Here is my <a href="/files/cv.pdf">CV</a> and list of <a href="/publications.html">publications</a>.
         </p>
         <p>
-          I maintain a <a href="https://github.com/chaoxu/">GitHub</a>, an English <a href="/blog.html">writing archive</a>, and Mastodon <a rel="me" href="https://mathstodon.xyz/@chao">@chao</a>. I frequent <a href="https://cstheory.stackexchange.com/users/314/chao-xu">cstheory</a> and keep a <a href="/pages/open-problems.html">catalog of open problems</a>.
+          I maintain a <a href="https://github.com/chaoxu/">GitHub</a>, a <a href="/blog.html">writing archive</a>, and Mastodon <a rel="me" href="https://mathstodon.xyz/@chao">@chao</a>. I frequent <a href="https://cstheory.stackexchange.com/users/314/chao-xu">cstheory</a> and keep a <a href="/pages/open-problems.html">catalog of open problems</a>.
         </p>
         <p>
           Contact: <a href="mailto:thechaoxu@gmail.com"><samp itemprop="email">thechaoxu@gmail.com</samp></a>.
         </p>
       </div>
-
-      <div class="home-search-wrap">
-        <input type="search" class="pub-search" id="pub-search" placeholder="Search papers, coauthors, venues…" aria-label="Search publications">
-      </div>
     </section>
 
-    <section class="pub-section" id="publications" aria-labelledby="pub-heading">
+    <section class="home-writing" aria-labelledby="writing-heading">
       <div class="pub-toolbar">
         <div class="pub-heading-group">
-          <h2 id="pub-heading">Selected Publications</h2>
-          <span class="pub-count" id="pub-count" role="status"></span>
+          <h2 id="writing-heading">Selected Writing</h2>
         </div>
-        <div class="pub-mode-switch" role="group" aria-label="Publication filter">
-          <button type="button" class="pub-mode-btn is-active" data-pub-mode="selected">Selected</button>
+        <div class="home-writing-links">
+          <a href="/blog.html">All writing</a>
           <span class="pub-mode-sep">/</span>
-          <button type="button" class="pub-mode-btn" data-pub-mode="all">All Papers</button>
+          <a href="/publications.html">Publications</a>
         </div>
       </div>
 
-      <div class="pub-list" id="pub-list" data-mode="selected">
-        {% for pub_type in pub_types %}
-        <div class="pub-category">
-          <h3 class="pub-category-title">{{pub_type.title}}</h3>
-          {% for paper in pub_type.papers %}
-          <article class="pub-entry {{paper.selected}}" id="{{paper.id}}">
-            <div class="pub-year"><time>{{paper.year}}</time></div>
-            <div class="pub-body">
-              <cite class="pub-title">{{paper.title}}</cite>
-              <div class="pub-subline">
-                {% if paper.authors %}
-                <ul class="pub-authors">
-                  {% for author in paper.authors %}<li>{% if author.link %}<a href="{{author.link}}">{{author.name}}</a>{% else %}{{author.name}}{% endif %}</li>{% endfor %}
-                </ul>
-                <span class="pub-dot">·</span>
-                {% endif %}
-                <span class="pub-venue">
-                  {% if paper.bib %}
-                    {{paper.bib}}
-                  {% elif paper.pub %}
-                    {% if pub_type.title == "Journal Publications" %}
-                      {{paper.pub.venue}} {{paper.year}}
-                    {% else %}
-                      <abbr title="{{paper.pub.venue}}">{{paper.pub.name}}</abbr> {{paper.year}}
-                    {% endif %}
-                  {% else %}
-                    {{paper.year}}
-                  {% endif %}
-                </span>
-                {% if 'a' in paper.show or 'd' in paper.show or 'p' in paper.show %}
-                <span class="pub-actions">
-                  {% if 'a' in paper.show %}
-                  <button type="button" class="pub-action-link" aria-expanded="false" aria-controls="{{paper.id}}-abs" data-abs-toggle="{{paper.id}}-abs">abstract</button>
-                  {% endif %}
-                  {% if 'd' in paper.show %}
-                  <a class="pub-action-link" href="/files/papers/{{paper.id}}.pdf">pdf</a>
-                  {% endif %}
-                  {% if 'p' in paper.show %}
-                  <a class="pub-action-link" href="/files/presentations/{{paper.id}}.pdf">slides</a>
-                  {% endif %}
-                </span>
-                {% endif %}
-              </div>
-
-              {% for note in paper.notes %}
-              <aside class="pub-note">{{note}}</aside>
-              {% endfor %}
-
-              {% if paper.abstract %}
-              <div class="pub-abstract" id="{{paper.id}}-abs">
-                {{paper.abstract}}
-                {% if paper.dedication %}
-                <aside class="pub-dedication">{{paper.dedication}}</aside>
-                {% endif %}
-              </div>
-              {% endif %}
-            </div>
-          </article>
-          {% endfor %}
-        </div>
+      <ul class="home-writing-list">
+        {% for item in selected_writing %}
+        <li class="home-writing-item">
+          <time class="home-writing-date" datetime="{{ item.date }}">{{ item.date }}</time>
+          <a class="home-writing-title" href="{{ item.url }}">{{ item.title }}</a>
+        </li>
         {% endfor %}
-      </div>
-      <p class="pub-empty-msg" id="pub-empty">No matching publications.</p>
+      </ul>
     </section>
+
+    <footer class="pf-essay-footer home-footer hide-on-print">
+      <span>© 2010–2026 <a href="/" rel="author">Chao Xu</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+      <span><a href="/blog.html">All Writing</a> · <a href="/rss.xml">RSS</a></span>
+    </footer>
   </main>
-
-  <script>
-    (function() {
-      var list = document.getElementById("pub-list");
-      var search = document.getElementById("pub-search");
-      var headingEl = document.getElementById("pub-heading");
-      var countEl = document.getElementById("pub-count");
-      var emptyEl = document.getElementById("pub-empty");
-      var modeBtns = Array.from(document.querySelectorAll("[data-pub-mode]"));
-      var entries = Array.from(list.querySelectorAll(".pub-entry"));
-      var categories = Array.from(list.querySelectorAll(".pub-category"));
-      var manualMode = "selected";
-
-      function sync() {
-        var q = (search.value || "").trim().toLowerCase();
-        var effectiveMode = q ? "all" : manualMode;
-        list.setAttribute("data-mode", effectiveMode);
-        modeBtns.forEach(function(b) {
-          var active = b.getAttribute("data-pub-mode") === effectiveMode;
-          b.classList.toggle("is-active", active);
-          b.setAttribute("aria-pressed", String(active));
-        });
-
-        var shown = 0;
-        entries.forEach(function(el) {
-          var inMode = effectiveMode === "all" || el.classList.contains("cv-selected");
-          var match = !q || el.textContent.toLowerCase().indexOf(q) !== -1;
-          el.classList.toggle("is-filtered-out", !match);
-          if (inMode && match) shown++;
-        });
-
-        categories.forEach(function(cat) {
-          var visibleInCat = Array.from(cat.querySelectorAll(".pub-entry")).some(function(el) {
-            var inMode = effectiveMode === "all" || el.classList.contains("cv-selected");
-            return inMode && !el.classList.contains("is-filtered-out");
-          });
-          cat.classList.toggle("is-empty", !visibleInCat);
-        });
-
-        headingEl.textContent = q
-          ? "Search Results"
-          : effectiveMode === "selected"
-            ? "Selected Publications"
-            : "All Publications";
-        countEl.textContent = "(" + shown + ")";
-        emptyEl.style.display = shown === 0 ? "block" : "none";
-      }
-
-      modeBtns.forEach(function(btn) {
-        btn.addEventListener("click", function() {
-          manualMode = btn.getAttribute("data-pub-mode");
-          if (manualMode === "selected" && search.value) search.value = "";
-          sync();
-        });
-      });
-
-      search.addEventListener("input", sync);
-
-      document.querySelectorAll("[data-abs-toggle]").forEach(function(btn) {
-        btn.addEventListener("click", function() {
-          var target = document.getElementById(btn.getAttribute("data-abs-toggle"));
-          if (!target) return;
-          var open = target.classList.toggle("is-open");
-          btn.setAttribute("aria-expanded", String(open));
-        });
-      });
-
-      sync();
-    })();
-  </script>
 </body>
 </html>

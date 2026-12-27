@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Offline checks for a clean Hakyll build after pub.py has run."""
+import json
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -142,7 +143,8 @@ def check_xml(root, pages):
         errors.append("invalid sitemap root")
     urls = [e.findtext("{*}loc") or "" for e in root.findall("{*}url")]
     expected = {ROOT + ("" if p == "index.html" else p)
-                for p in pages - redirects.keys() if p not in {"404.html", "README.html"}}
+                for p in pages - redirects.keys()
+                if p not in {"404.html", "README.html", "pages/math-harness.html"}}
     if set(urls) != expected or len(urls) != len(expected):
         errors.append(f"sitemap coverage or duplicates: {sorted(expected ^ set(urls))}")
     for url in urls:
@@ -173,7 +175,10 @@ def check_feed(path, root, prefix):
             errors.append(f"{path}: mismatched guid")
         if any(not item.findtext(k) for k in ("title", "description", "link", "pubDate")):
             errors.append(f"{path}: incomplete item")
-        Page(path, fragment=True).check(item.findtext("description") or "")
+        desc = item.findtext("description") or ""
+        if "katex-html" in desc or "<annotation" in desc:
+            errors.append(f"{path}: duplicated/CSS-dependent math in feed description")
+        Page(path, fragment=True).check(desc)
 
 
 def main(site):
@@ -194,9 +199,26 @@ def main(site):
         if page.site:
             pages.add(path)
             formulas += page.count["math"]
-    for path in ("index.html", "blog.html", "cnblog.html", "404.html"):
+    for path in ("index.html", "publications.html", "blog.html", "cnblog.html", "404.html"):
         if path not in pages:
             errors.append("missing " + path)
+    if "pages/churn-cn.html" in files:
+        errors.append("retired pages/churn-cn.html should not be built")
+    if "robots.txt" not in files:
+        errors.append("missing robots.txt")
+    else:
+        robots = (site / "robots.txt").read_text()
+        if "Sitemap: https://chaoxu.prof/sitemap.xml" not in robots:
+            errors.append("robots.txt missing sitemap declaration")
+    if "files/pub-abstracts.json" not in files:
+        errors.append("missing files/pub-abstracts.json")
+    else:
+        abstracts = json.loads((site / "files/pub-abstracts.json").read_text())
+        if not isinstance(abstracts, dict) or not abstracts:
+            errors.append("files/pub-abstracts.json is empty or invalid")
+        for pid, frag in abstracts.items():
+            if 'class="math' in frag or "katex-error" in frag:
+                errors.append(f"files/pub-abstracts.json:{pid}: unrendered math")
     for folder in ("posts", "cnposts", "pages"):
         for source in (Path(__file__).parent / folder).glob("*.md"):
             if folder + "/" + source.with_suffix(".html").name not in pages:

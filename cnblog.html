@@ -1,9 +1,13 @@
 ---
 title: 文章
+description: 许超的中文文章归档。
 ---
 
-<div class="archive-filter-bar">
-  <input type="search" class="archive-filter-input" id="cnpost-filter" placeholder="搜索文章标题或年份…" aria-label="搜索文章">
+<div class="archive-controls">
+  <div class="archive-filter-bar">
+    <input type="search" class="archive-filter-input" id="cnpost-filter" placeholder="搜索文章标题或年份…" aria-label="搜索文章">
+  </div>
+  <p class="archive-filter-status" id="cnpost-filter-status" role="status" aria-live="polite" hidden></p>
 </div>
 
 <table class="postindex" id="cnpost-table" aria-label="文章">
@@ -12,5 +16,6 @@ title: 文章
 $cnposts$
   </tbody>
 </table>
+<p class="archive-empty-msg" id="cnpost-empty" hidden>没有匹配的文章。</p>
 
-<script src="/files/js/archive-search.js"></script>
+<script src="/files/js/archive-search.js?v=20261227"></script>

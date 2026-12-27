@@ -1,5 +1,5 @@
 {-# LANGUAGE OverloadedStrings #-}
-module ChaoDoc ( chaoDocRead, chaoDocWrite, theoremFilter, chaoDocInline, chaoDocPlainText) where
+module ChaoDoc ( chaoDocRead, chaoDocWrite, theoremFilter, chaoDocInline, chaoDocPlainText, chaoDocSummary) where
 import Text.Pandoc
 import Text.Regex (mkRegex, matchRegex)
 import Data.Maybe
@@ -128,6 +128,31 @@ mathToPlain = collapseSpaces . cleanDelims . applySubs
 
 chaoDocPlainText :: Text -> String
 chaoDocPlainText x = unpack $ T.unwords $ T.words $ T.concat $ map plainInline $ pandocToInline $ chaoDocToPandoc x
+
+chaoDocSummary :: Int -> Text -> String
+chaoDocSummary maxLen x =
+    let Pandoc _ bs = chaoDocToPandoc x
+        paras = concatMap extractPara bs
+        texts = if null paras then concatMap extractAny bs else paras
+        joined = T.unwords $ T.words $ T.intercalate " " texts
+    in unpack $ truncateSummary maxLen joined
+  where
+    extractPara (Para inls)    = [T.concat (map plainInline inls)]
+    extractPara (Plain inls)   = [T.concat (map plainInline inls)]
+    extractPara (Div _ inner)  = concatMap extractPara inner
+    extractPara _              = []
+    extractAny (BlockQuote inner)    = concatMap extractAny inner
+    extractAny (BulletList items)    = concatMap (concatMap extractAny) items
+    extractAny (OrderedList _ items) = concatMap (concatMap extractAny) items
+    extractAny b                     = extractPara b
+    truncateSummary n t
+      | T.length t <= n = t
+      | otherwise =
+          let prefix = T.take (n - 1) t
+              (before, _) = T.breakOnEnd " " prefix
+              trimmed = if T.length before >= n `div` 2 then T.stripEnd before else prefix
+              clean = T.dropWhileEnd (`elem` (",;:-(" :: String)) trimmed
+          in (if T.null clean then prefix else clean) <> "…"
 
 writeDocT :: Pandoc -> Text
 writeDocT x = fromRight "" $ runPure $ writeHtml5String chaoDocWrite x

@@ -14,6 +14,7 @@ import           Control.Applicative        ((<$>), Alternative (..), (<$>))
 import           Data.Maybe
 import           Data.Monoid
 import           Data.Text (Text, unpack, pack)
+import qualified Data.Text as T
 import qualified Data.Map as M
 import           Hakyll.Web.Pandoc.Biblio 
 -- import qualified Text.CSL as CSL
@@ -43,8 +44,10 @@ main = hakyll $ do
         compile $ do
             chinese <- matches "pages/*-cn*.md" <$> getUnderlying
             let layout = if chinese then "templates/cndefault.html" else "templates/default.html"
+                ctx = if chinese then cnPostCtx else postCtx
             chaoDocCompiler
-              >>= loadAndApplyTemplate layout postCtx
+              >>= loadAndApplyTemplate layout ctx
+              >>= markActiveNav
               >>= katexFilter
     -- some pages not in pages for some reason (looking at you, README.md, 404.md)
     match "*.md" $ do
@@ -52,6 +55,7 @@ main = hakyll $ do
         compile $ do 
             chaoDocCompiler
               >>= loadAndApplyTemplate "templates/default.html" postCtx
+              >>= markActiveNav
               >>= katexFilter
     -- posts
     match "posts/*.md" $ do
@@ -61,6 +65,7 @@ main = hakyll $ do
                 >>= loadAndApplyTemplate "templates/post.html" postCtx
                 >>= saveSnapshot "content"
                 >>= loadAndApplyTemplate "templates/default.html" postCtx
+                >>= markActiveNav
                 >>= katexFilter
 
     -- cnposts
@@ -68,9 +73,10 @@ main = hakyll $ do
         route   $ setExtension ".html"
         compile $ do
             chaoDocCompiler
-                >>= loadAndApplyTemplate "templates/cnpost.html" postCtx
+                >>= loadAndApplyTemplate "templates/cnpost.html" cnPostCtx
                 >>= saveSnapshot "content"
-                >>= loadAndApplyTemplate "templates/cndefault.html" postCtx
+                >>= loadAndApplyTemplate "templates/cndefault.html" cnPostCtx
+                >>= markActiveNav
                 >>= katexFilter
 
     -- drafts
@@ -95,7 +101,8 @@ main = hakyll $ do
     create ["sitemap.xml"] $ do
         route idRoute
         compile $ do
-            pages <- loadAll ("posts/*.md" .||. "cnposts/*.md" .||. "pages/*.md"
+            pages <- loadAll ("posts/*.md" .||. "cnposts/*.md"
+                              .||. ("pages/*.md" .&&. complement "pages/math-harness.md")
                               .||. fromList ["blog.html", "cnblog.html"])
             let sitemapCtx = listField "pages" postCtx (return pages)
             makeItem ""
@@ -129,6 +136,7 @@ main = hakyll $ do
             getResourceBody
                 >>= applyAsTemplate indexCtx
                 >>= loadAndApplyTemplate "templates/default.html" postCtx
+                >>= markActiveNav
                 >>= katexFilter
             --    >>= relativizeUrls
 
@@ -141,7 +149,8 @@ main = hakyll $ do
 
             getResourceBody
                 >>= applyAsTemplate indexCtx
-                >>= loadAndApplyTemplate "templates/cndefault.html" postCtx
+                >>= loadAndApplyTemplate "templates/cndefault.html" cnPostCtx
+                >>= markActiveNav
                 >>= katexFilter
 
     -- bib
@@ -169,10 +178,40 @@ feedItem item = do
 idPages = ["favicon.ico",
            "googled46bf4e1cd540289.html",
            "CNAME",
+           "robots.txt",
            "pages/tools.html",
            "index.html",
            ".nojekyll",
            "docmath.js"]
+
+markActiveNav :: Item String -> Compiler (Item String)
+markActiveNav item = do
+    routePath <- getRoute (itemIdentifier item)
+    return $ case routePath of
+        Just path -> fmap (setActiveNavLink (toUrl path)) item
+        Nothing   -> item
+
+setActiveNavLink :: String -> String -> String
+setActiveNavLink url html =
+    let doc = pack html
+        (before, rest) = T.breakOn "<nav class=\"pf-essay-navlinks\"" doc
+    in if T.null rest
+       then html
+       else
+           let (navPart, after) = T.breakOn "</nav>" rest
+               target = pack ("href=\"" ++ url ++ "\"")
+               replacement = target <> " aria-current=\"page\""
+           in unpack (before <> T.replace target replacement navPart <> after)
+
+metaDescriptionField :: String -> String -> Context String
+metaDescriptionField fallback key = field key $ \i -> do
+    explicit <- getMetadataField (itemIdentifier i) "description"
+    case explicit of
+        Just d | not (null (trim d)) -> return (escapeHtml (trim d))
+        _ -> do
+            raw <- getResourceBody
+            let summary = chaoDocSummary 160 (pack (itemBody raw))
+            return $ escapeHtml (if null summary then fallback else summary)
 
 plainTitleField :: String -> Context String
 plainTitleField key = field key $ \i -> do
@@ -211,6 +250,7 @@ feedConfiguration = FeedConfiguration
 --------------------------------------------------------------------------------
 postCtx :: Context String 
 postCtx =
+    metaDescriptionField "The Art Gallery Guardian" "metaDescription" `mappend`
     sourceField "source"  `mappend`
     dateField "date" "%F" `mappend`
     bodyField     "body"  `mappend`
@@ -219,10 +259,15 @@ postCtx =
     defaultContext        `mappend`
     constField "tags"  "" `mappend`
     missingField
+
+cnPostCtx :: Context String
+cnPostCtx =
+    metaDescriptionField "艺术画廊守护者" "metaDescription" `mappend`
+    postCtx
 --------------------------------------------------------------------------------
 postList :: ([Item String] -> Compiler [Item String]) -> Compiler String 
 postList sortFilter = do
-    posts   <- sortFilter =<< loadAll ("posts/*" .&&. hasNoVersion)
+    posts   <- sortFilter =<< loadAll (("posts/*" .||. "pages/ihg-point-value.md") .&&. hasNoVersion)
     itemTpl <- loadBody "templates/post-item.html"
     list    <- applyTemplateList itemTpl postCtx posts
     return list

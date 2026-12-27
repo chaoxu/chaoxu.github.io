@@ -1,9 +1,14 @@
 ---
 title: Posts
+description: Writing archive of Chao Xu — notes on algorithms, combinatorial optimization, computational geometry, finance, and AI for mathematics.
 ---
 
-<div class="archive-filter-bar">
-  <input type="search" class="archive-filter-input" id="post-filter" placeholder="Filter posts by title or year…" aria-label="Filter posts">
+<div class="archive-controls">
+  <div class="archive-filter-bar">
+    <input type="search" class="archive-filter-input" id="post-filter" placeholder="Filter by title, year, or tag…" aria-label="Filter posts">
+  </div>
+  <div class="archive-tag-bar" id="post-tags" role="group" aria-label="Filter by tag"></div>
+  <p class="archive-filter-status" id="post-filter-status" role="status" aria-live="polite" hidden></p>
 </div>
 
 <table class="postindex" id="post-table" aria-label="Posts">
@@ -12,5 +17,6 @@ title: Posts
 $posts$
   </tbody>
 </table>
+<p class="archive-empty-msg" id="post-empty" hidden>No matching posts.</p>
 
-<script src="/files/js/archive-search.js"></script>
+<script src="/files/js/archive-search.js?v=20261227"></script>

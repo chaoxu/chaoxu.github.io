@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publications — Chao Xu</title>
+  <meta name="description" content="Selected and complete publications of Chao Xu in algorithms, combinatorial optimization, computational geometry, and AI systems for mathematical reasoning.">
+  <meta name="author" content="Chao Xu">
+  <meta name="google-site-verification" content="YE2oeW4OwVOPdVVfdpYIakOuD0A2Qo80W_sUbMJDGok">
+  <link rel="canonical" href="https://chaoxu.prof/publications.html">
+  <meta property="og:title" content="Publications — Chao Xu">
+  <meta property="og:description" content="Selected and complete publications of Chao Xu in algorithms, combinatorial optimization, computational geometry, and AI systems for mathematical reasoning.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://chaoxu.prof/publications.html">
+  <meta property="og:site_name" content="Chao Xu">
+
+  <link rel="stylesheet" href="/files/katex/katex.min.css">
+  <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/theme.css?v=20261227">
+  <link rel="stylesheet" href="/css/essay.css?v=20261227">
+  <link rel="stylesheet" href="/css/site-home.css?v=20261227">
+  <script src="/files/js/essay.js?v=20261227"></script>
+  <link rel="alternate" type="application/rss+xml" title="RSS" href="https://chaoxu.prof/rss.xml">
+</head>
+<body class="pf-essay">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="pf-essay-topnav hide-on-print">
+    <a class="pf-essay-brand" href="/">chaoxu.prof</a>
+    <nav class="pf-essay-navlinks" aria-label="Primary">
+      {% include "templates/navigation.html" %}
+      <button class="pf-essay-theme-btn" type="button" data-pf-theme-toggle data-pf-theme-short aria-label="Switch to dark mode">☾</button>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1" class="home-shell pub-page-shell">
+    <header class="pub-page-masthead">
+      <h1 class="pf-essay-title" id="article-title">Publications</h1>
+      <div class="home-search-wrap">
+        <input type="search" class="pub-search" id="pub-search" placeholder="Search papers, coauthors, venues…" aria-label="Search publications">
+      </div>
+    </header>
+
+    <section class="pub-section pub-page-section" id="publications" aria-labelledby="pub-heading">
+      <div class="pub-toolbar">
+        <div class="pub-heading-group">
+          <h2 id="pub-heading">Selected Publications</h2>
+          <span class="pub-count" id="pub-count" role="status"></span>
+        </div>
+        <div class="pub-mode-switch" role="group" aria-label="Publication filter">
+          <button type="button" class="pub-mode-btn is-active" data-pub-mode="selected">Selected</button>
+          <span class="pub-mode-sep">/</span>
+          <button type="button" class="pub-mode-btn" data-pub-mode="all">All Papers</button>
+        </div>
+      </div>
+
+      <div class="pub-list" id="pub-list" data-mode="selected">
+        {% for pub_type in pub_types %}
+        <div class="pub-category">
+          <h3 class="pub-category-title">{{pub_type.title}}</h3>
+          {% for paper in pub_type.papers %}
+          <article class="pub-entry {{paper.selected}}" id="{{paper.id}}">
+            <div class="pub-year"><time>{{paper.year}}</time></div>
+            <div class="pub-body">
+              <cite class="pub-title">{{paper.title}}</cite>
+              <div class="pub-subline">
+                {% if paper.authors %}
+                <ul class="pub-authors">
+                  {% for author in paper.authors %}<li>{% if author.link %}<a href="{{author.link}}">{{author.name}}</a>{% else %}{{author.name}}{% endif %}</li>{% endfor %}
+                </ul>
+                <span class="pub-dot">·</span>
+                {% endif %}
+                <span class="pub-venue">
+                  {% if paper.bib %}
+                    {{paper.bib}}
+                  {% elif paper.pub %}
+                    {% if pub_type.title == "Journal Publications" %}
+                      {{paper.pub.venue}} {{paper.year}}
+                    {% else %}
+                      <abbr title="{{paper.pub.venue}}">{{paper.pub.name}}</abbr> {{paper.year}}
+                    {% endif %}
+                  {% else %}
+                    {{paper.year}}
+                  {% endif %}
+                </span>
+                {% if 'a' in paper.show or 'd' in paper.show or 'p' in paper.show %}
+                <span class="pub-actions">
+                  {% if 'a' in paper.show %}
+                  <button type="button" class="pub-action-link" aria-expanded="false" aria-controls="{{paper.id}}-abs" data-abs-toggle="{{paper.id}}">abstract</button>
+                  {% endif %}
+                  {% if 'd' in paper.show %}
+                  <a class="pub-action-link" href="/files/papers/{{paper.id}}.pdf">pdf</a>
+                  {% endif %}
+                  {% if 'p' in paper.show %}
+                  <a class="pub-action-link" href="/files/presentations/{{paper.id}}.pdf">slides</a>
+                  {% endif %}
+                </span>
+                {% endif %}
+              </div>
+
+              {% for note in paper.notes %}
+              <aside class="pub-note">{{note}}</aside>
+              {% endfor %}
+
+              {% if paper.has_abstract %}
+              <div class="pub-abstract" id="{{paper.id}}-abs"></div>
+              {% endif %}
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+        {% endfor %}
+      </div>
+      <p class="pub-empty-msg" id="pub-empty">No matching publications.</p>
+    </section>
+
+    <footer class="pf-essay-footer home-footer hide-on-print">
+      <span>© 2010–2026 <a href="/" rel="author">Chao Xu</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+      <span><a href="/blog.html">All Writing</a> · <a href="/rss.xml">RSS</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function() {
+      var list = document.getElementById("pub-list");
+      var search = document.getElementById("pub-search");
+      var headingEl = document.getElementById("pub-heading");
+      var countEl = document.getElementById("pub-count");
+      var emptyEl = document.getElementById("pub-empty");
+      var modeBtns = Array.from(document.querySelectorAll("[data-pub-mode]"));
+      var entries = Array.from(list.querySelectorAll(".pub-entry"));
+      var categories = Array.from(list.querySelectorAll(".pub-category"));
+      var manualMode = "selected";
+
+      var abstractsPromise = null;
+      var abstractsData = null;
+      var abstractSearchText = Object.create(null);
+
+      function visibleText(el) {
+        var copy = el.cloneNode(true);
+        copy.querySelectorAll(".katex-mathml").forEach(function(n) { n.remove(); });
+        return copy.textContent.replace(/\u200b/g, "").replace(/\s+/g, " ").toLowerCase();
+      }
+
+      var baseTextById = Object.create(null);
+      entries.forEach(function(el) {
+        baseTextById[el.id] = visibleText(el);
+      });
+
+      function extractPlainFromHtml(htmlStr) {
+        var tmp = document.createElement("div");
+        tmp.innerHTML = htmlStr;
+        tmp.querySelectorAll(".katex-mathml").forEach(function(n) { n.remove(); });
+        return tmp.textContent.replace(/\u200b/g, "").replace(/\s+/g, " ").toLowerCase();
+      }
+
+      function loadAbstracts() {
+        if (abstractsData) return Promise.resolve(abstractsData);
+        if (!abstractsPromise) {
+          abstractsPromise = fetch("/files/pub-abstracts.json?v=20261227")
+            .then(function(resp) {
+              if (!resp.ok) throw new Error("HTTP " + resp.status);
+              return resp.json();
+            })
+            .then(function(data) {
+              abstractsData = data;
+              Object.keys(data).forEach(function(id) {
+                abstractSearchText[id] = extractPlainFromHtml(data[id]);
+              });
+              return data;
+            })
+            .catch(function(err) {
+              abstractsPromise = null;
+              throw err;
+            });
+        }
+        return abstractsPromise;
+      }
+
+      function sync() {
+        var q = (search.value || "").trim().replace(/\s+/g, " ").toLowerCase();
+        var effectiveMode = q ? "all" : manualMode;
+        list.setAttribute("data-mode", effectiveMode);
+        modeBtns.forEach(function(b) {
+          var active = b.getAttribute("data-pub-mode") === effectiveMode;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+
+        var shown = 0;
+        entries.forEach(function(el) {
+          var inMode = effectiveMode === "all" || el.classList.contains("cv-selected");
+          var haystack = baseTextById[el.id] + " " + (abstractSearchText[el.id] || "");
+          var match = !q || haystack.indexOf(q) !== -1;
+          el.classList.toggle("is-filtered-out", !match);
+          if (inMode && match) shown++;
+        });
+
+        categories.forEach(function(cat) {
+          var visibleInCat = Array.from(cat.querySelectorAll(".pub-entry")).some(function(el) {
+            var inMode = effectiveMode === "all" || el.classList.contains("cv-selected");
+            return inMode && !el.classList.contains("is-filtered-out");
+          });
+          cat.classList.toggle("is-empty", !visibleInCat);
+        });
+
+        headingEl.textContent = q
+          ? "Search Results"
+          : effectiveMode === "selected"
+            ? "Selected Publications"
+            : "All Publications";
+        countEl.textContent = "(" + shown + ")";
+        emptyEl.style.display = shown === 0 ? "block" : "none";
+      }
+
+      modeBtns.forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          manualMode = btn.getAttribute("data-pub-mode");
+          if (manualMode === "selected" && search.value) search.value = "";
+          sync();
+        });
+      });
+
+      search.addEventListener("input", function() {
+        sync();
+        if ((search.value || "").trim() && !abstractsData) {
+          loadAbstracts().then(sync).catch(function() {});
+        }
+      });
+
+      document.querySelectorAll("[data-abs-toggle]").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+          var id = btn.getAttribute("data-abs-toggle");
+          var target = document.getElementById(id + "-abs");
+          if (!target) return;
+          if (target.classList.contains("is-open")) {
+            target.classList.remove("is-open");
+            btn.setAttribute("aria-expanded", "false");
+            return;
+          }
+          if (target.dataset.loaded === "1") {
+            target.classList.add("is-open");
+            btn.setAttribute("aria-expanded", "true");
+            return;
+          }
+          target.textContent = "Loading abstract…";
+          target.classList.add("is-open");
+          btn.setAttribute("aria-expanded", "true");
+          loadAbstracts()
+            .then(function(data) {
+              if (data[id]) {
+                target.innerHTML = data[id];
+                target.dataset.loaded = "1";
+              } else {
+                target.textContent = "Abstract unavailable.";
+              }
+            })
+            .catch(function() {
+              target.textContent = "Could not load abstract.";
+            });
+        });
+      });
+
+      function revealHashTarget() {
+        var id = window.location.hash ? decodeURIComponent(window.location.hash.slice(1)) : "";
+        if (!id) return;
+        var el = document.getElementById(id);
+        if (el && el.classList.contains("pub-entry")) {
+          if (!el.classList.contains("cv-selected") && manualMode !== "all") {
+            manualMode = "all";
+            sync();
+          }
+          el.scrollIntoView({ block: "start" });
+        }
+      }
+
+      window.addEventListener("hashchange", revealHashTarget);
+      sync();
+      revealHashTarget();
+    })();
+  </script>
+</body>
+</html>

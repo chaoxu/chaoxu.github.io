@@ -17,6 +17,11 @@
   line-height: 1;
 }
 
+.pf-essay-navlinks a[aria-current="page"] {
+  font-weight: 500;
+  border-bottom: 1px solid var(--pf-essay-fg);
+}
+
 table.postindex {
   width: 100%;
   margin: 0.25rem 0 2rem;
@@ -70,21 +75,26 @@ table.postindex cite {
   font-style: normal;
 }
 
+.archive-controls {
+  margin: 0 auto 1.75rem;
+}
+
 .archive-filter-bar {
-  margin: 0 auto 2.1rem;
+  margin: 0 auto 1rem;
   display: flex;
   justify-content: center;
 }
 
 .archive-filter-input {
   width: 100%;
-  max-width: 21rem;
+  max-width: 22rem;
   padding: 0.48rem 0.8rem;
   font-family: var(--pf-essay-font-prose);
   font-size: 0.9rem;
   background-color: var(--pf-essay-bg);
   color: var(--pf-essay-fg);
   border: 1px solid var(--pf-essay-muted);
+  border-radius: 0;
 }
 
 .archive-filter-input::placeholder {
@@ -94,6 +104,103 @@ table.postindex cite {
 .archive-filter-input:focus {
   border-color: var(--pf-essay-fg);
   box-shadow: none;
+}
+
+.archive-tag-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 0.4rem;
+  margin: 0 auto 0.75rem;
+}
+
+.archive-tag-bar:empty {
+  display: none;
+}
+
+.archive-tag-pill {
+  padding: 0.16rem 0.52rem;
+  font-family: var(--pf-essay-font-prose);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--pf-essay-muted);
+  background-color: transparent;
+  border: 1px solid var(--pf-essay-rule-strong);
+  border-radius: 0;
+  cursor: pointer;
+  transition: none;
+}
+
+.archive-tag-pill:hover {
+  color: var(--pf-essay-fg);
+  border-color: var(--pf-essay-fg);
+  background-color: var(--pf-essay-surface);
+}
+
+.archive-tag-pill.is-active,
+.archive-tag-pill.is-active:hover {
+  color: var(--pf-essay-bg);
+  background-color: var(--pf-essay-fg);
+  border-color: var(--pf-essay-fg);
+}
+
+.archive-filter-status {
+  margin: 0.35rem 0 0;
+  text-align: center;
+  font-family: var(--pf-essay-font-prose);
+  font-size: 0.8rem;
+  color: var(--pf-essay-muted);
+}
+
+.archive-empty-msg {
+  margin: 1.5rem 0 2rem;
+  text-align: center;
+  font-family: var(--pf-essay-font-prose);
+  font-size: 0.9rem;
+  color: var(--pf-essay-muted);
+}
+
+/* Interactive reactive document controls (docmath.js) */
+.dm-hint {
+  margin: 0 0 1.25rem;
+  padding: 0.55rem 0.85rem;
+  background-color: var(--pf-essay-surface);
+  border-left: 1.5px solid var(--pf-essay-rule-strong);
+  font-family: var(--pf-essay-font-prose);
+  font-size: 0.86rem;
+  color: var(--pf-essay-muted);
+}
+
+.dm-unit {
+  white-space: nowrap;
+}
+
+.dm-var {
+  display: inline-block;
+  min-width: 0.9em;
+  padding: 0 0.14em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  background-color: var(--pf-essay-surface);
+  border-bottom: 1.5px dotted var(--pf-essay-fg);
+  cursor: text;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.dm-var:hover {
+  background-color: var(--pf-essay-sidenote-active);
+  border-bottom-style: solid;
+}
+
+.dm-var:focus {
+  outline: 1px solid var(--pf-essay-fg);
+  outline-offset: 1px;
+  background-color: var(--pf-essay-sidenote-active);
+  border-bottom-style: solid;
+}
+
+.dm-expr {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Legacy post notices / figures */

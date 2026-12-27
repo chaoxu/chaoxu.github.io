@@ -3,10 +3,103 @@
    Calibrated to nathan.rs serene centered serif proportions + chao-ui 0px rules
    ========================================================================== */
 
+.pf-essay-navlinks a[aria-current="page"] {
+  font-weight: 500;
+  border-bottom: 1px solid var(--pf-essay-fg);
+}
+
 .home-shell {
   max-width: 48rem;
   margin: 0 auto;
-  padding: 2.4rem clamp(1.25rem, 4vw, 2.25rem) 5.5rem;
+  padding: 2.4rem clamp(1.25rem, 4vw, 2.25rem) 4rem;
+}
+
+.pub-page-shell {
+  padding-top: clamp(2rem, 4.5vw, 3.6rem);
+}
+
+.pub-page-masthead {
+  max-width: 40rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.pub-page-masthead .home-search-wrap {
+  margin-top: 1.6rem;
+}
+
+.pub-page-section {
+  margin-top: 2.4rem;
+}
+
+.home-writing {
+  max-width: 40rem;
+  margin: 2.85rem auto 0;
+}
+
+.home-writing-links {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  font-family: var(--pf-essay-font-prose);
+  font-size: 0.82rem;
+}
+
+.home-writing-links a {
+  color: var(--pf-essay-muted);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--pf-essay-link-rule);
+}
+
+.home-writing-links a:hover {
+  color: var(--pf-essay-fg);
+  border-bottom-style: solid;
+  border-bottom-color: var(--pf-essay-fg);
+}
+
+.home-writing-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.home-writing-item {
+  display: grid;
+  grid-template-columns: 6.2rem minmax(0, 1fr);
+  gap: 0.15rem 1rem;
+  padding: 0.42rem 0;
+  align-items: baseline;
+}
+
+.home-writing-date {
+  font-family: var(--pf-essay-font-prose);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--pf-essay-muted);
+  white-space: nowrap;
+}
+
+.home-writing-title {
+  font-family: var(--pf-essay-font-prose);
+  font-size: 0.96875rem;
+  color: var(--pf-essay-fg);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--pf-essay-link-rule);
+  justify-self: start;
+}
+
+.home-writing-title:hover {
+  border-bottom-style: solid;
+  border-bottom-color: var(--pf-essay-fg);
+}
+
+.home-footer {
+  max-width: 40rem;
+  margin-top: 3.5rem;
+}
+
+.pub-page-shell .home-footer {
+  max-width: none;
 }
 
 .home-masthead {
@@ -411,6 +504,11 @@
 @media (max-width: 640px) {
   .pub-entry {
     grid-template-columns: 2.65rem minmax(0, 1fr);
+    gap: 0.15rem 0.7rem;
+  }
+
+  .home-writing-item {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
     gap: 0.15rem 0.7rem;
   }
 }

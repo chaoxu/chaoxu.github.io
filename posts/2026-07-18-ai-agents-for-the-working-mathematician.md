@@ -4,8 +4,6 @@ tags: math, AI
 ---
 
 > **REVISED 2026-12-26.** Most of what I wrote here is out of date. It’s best to just use Codex.
->
-> **REVISED 2026-09-19.**
 
 This is a living document. I revise it as the mathematical AI frontier changes and as experience with these systems changes what we know about using them for mathematics. The recommendations below describe current practice and will keep changing.
 

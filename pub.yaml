@@ -28,9 +28,8 @@ venues:
   ToN: IEEE Transactions on Networking
 
 people:
-  Chao Xu: https://chaoxu.prof
   Kristóf Bérczi: https://berkri.web.elte.hu/
-  Ken-ichi Kawarabayashi: http://research.nii.ac.jp/~k_keniti/
+  Ken-ichi Kawarabayashi: https://research.nii.ac.jp/~k_keniti/
   Bin Cao: https://scholar.google.com/citations?user=4DRkxEoAAAAJ&hl=en
   Amir Gharehgozli: https://www.csun.edu/som/amir-gharehgozli
   Wenda Zhang: https://www.linkedin.com/in/wenda-zhang-a5359a36/
@@ -39,17 +38,17 @@ people:
   Yuhao Liu: https://yhliu126.github.io/
   Tsuyoshi Hirayama:
   Kazuhisa Makino: https://www.kurims.kyoto-u.ac.jp/en/list/makino.html
-  Qian Zhang: http://qianzhang.me/
-  Chandra Chekuri: http://chekuri.cs.illinois.edu/
+  Qian Zhang: https://qianzhang.me/
+  Chandra Chekuri: https://chekuri.cs.illinois.edu/
   Kent Quanrud: https://kentquanrud.com/
-  Karthekeyan Chandrasekaran: http://karthik.ise.illinois.edu/
-  Xilin Yu: http://xilinyu2.web.engr.illinois.edu/
-  Tamás Király: http://www.cs.elte.hu/~tkiraly/
-  Euiwoong Lee: http://www.cs.cmu.edu/~euiwoonl/
+  Karthekeyan Chandrasekaran: https://karthik.ise.illinois.edu/
+  Xilin Yu:
+  Tamás Király: https://tkiraly.web.elte.hu/
+  Euiwoong Lee: https://web.eecs.umich.edu/~euiwoong/
   Konstantinos Koiliaris: https://koiliaris.com/
-  Thapanapong Rukkanchanunt: https://www2.cs.science.cmu.ac.th/staff/THAPANAPONG/doku.php
-  Jeff Erickson: http://jeffe.cs.illinois.edu/
-  Hsien-Chih Chang: https://users.cs.duke.edu/~hc252/
+  Thapanapong Rukkanchanunt: https://www.cs.science.cmu.ac.th/staff/THAPANAPONG/
+  Jeff Erickson: https://jeffe.cs.illinois.edu/
+  Hsien-Chih Chang: https://hcsoso.github.io/
   Neil J. Calkin: https://www.math.clemson.edu/~calkin/
   Janine E. Janoski:
   Allison Nelson:
@@ -118,14 +117,15 @@ abstract: >
   introduced naturally. In particular, we study the $\tau$-Bounded-Density Edge
   Deletion problem ($\tau$-BDED), which asks for the minimum number of edges to be
   removed so that the density of the densest subgraph in the remaining graph is no more
-  than $\tau$, a given threshold. $\tau$ value; however, there is still a lack of
-  practical algorithms for general thresholds. In this paper, we fill this gap by
-  developing two algorithms with an exactness guarantee: a combinatorial algorithm
-  based on branch-and-bound and a mixed-integer programming algorithm based on the
-  duality of linear programming. We also study a novel preprocessing algorithm that
-  removes vertices and edges in linear time and without changing optimality. Extensive
+  than $\tau$, a given threshold. Although existing studies establish the complexity of
+  $\tau$-BDED depending on the $\tau$ value, there is still a lack of practical
+  algorithms for general thresholds. In this paper, we fill this gap by developing two
+  algorithms with an exactness guarantee: a combinatorial algorithm based on
+  branch-and-bound and a mixed-integer programming algorithm based on the duality of
+  linear programming. We also study a novel preprocessing algorithm that removes
+  vertices and edges in linear time and without changing optimality. Extensive
   experiments on real-world networks demonstrate the effectiveness of the proposed
-  approaches, especially the superiority of the MIP approach.The results also show that
+  approaches, especially the superiority of the MIP approach. The results also show that
   preprocessing significantly reduces instance sizes, scaling the exact algorithms to
   graphs with up to one million edges.
 
@@ -267,7 +267,7 @@ abstract: >
 
 ---
 id: resource-limited-game
-title: Resource-Limited Network Security Games with General Contagious Attacks
+title: "[Resource-Limited Network Security Games with General Contagious Attacks](https://doi.org/10.1007/978-981-96-1093-8_7)"
 type: conference
 show: []
 year: 2024
@@ -400,7 +400,7 @@ abstract: >
 ---
 id: approxbyhypergraph
 show: []
-title: Approximate Representation of Symmetric Submodular Functions via Hypergraph Cut Functions
+title: "[Approximate Representation of Symmetric Submodular Functions via Hypergraph Cut Functions](https://doi.org/10.4230/LIPIcs.FSTTCS.2022.6)"
 authors: [Calvin Beideman, Karthekeyan Chandrasekaran, Chandra Chekuri, Chao Xu]
 type: conference
 year: 2022
@@ -614,8 +614,8 @@ type: conference
 show: [d,p]
 pub: SODA
 year: 2015
-dedication: Dedicated with thanks to our colleague [Ferran Hurtado](http://dccg.upc.edu/people/ferran/) (1951–2014).
-abstract: A closed curve in the plane is weakly simple if it is the limit (in the Fréchet metric) of a sequence of simple closed curves. We describe an algorithm to determine whether a closed walk of length n in a simple plane graph is weakly simple in $O(n \log n)$ time, improving an earlier $O(n^3)$-time algorithm of [Cortese et al.](http://www.sciencedirect.com/science/article/pii/S0012365X07010680). As an immediate corollary, we obtain the first efficient algorithm to determine whether an arbitrary n-vertex polygon is weakly simple; our algorithm runs in $O(n^2 \log n)$ time. We also describe algorithms that detect weak simplicity in $O(n \log n)$ time for two interesting classes of polygons. Finally, we discuss subtle errors in several previously published definitions of weak simplicity.
+dedication: Dedicated with thanks to our colleague [Ferran Hurtado](https://dccg.upc.edu/people/ferran/) (1951–2014).
+abstract: A closed curve in the plane is weakly simple if it is the limit (in the Fréchet metric) of a sequence of simple closed curves. We describe an algorithm to determine whether a closed walk of length n in a simple plane graph is weakly simple in $O(n \log n)$ time, improving an earlier $O(n^3)$-time algorithm of [Cortese et al.](https://www.sciencedirect.com/science/article/pii/S0012365X07010680) As an immediate corollary, we obtain the first efficient algorithm to determine whether an arbitrary n-vertex polygon is weakly simple; our algorithm runs in $O(n^2 \log n)$ time. We also describe algorithms that detect weak simplicity in $O(n \log n)$ time for two interesting classes of polygons. Finally, we discuss subtle errors in several previously published definitions of weak simplicity.
 
 
 # journal publications
@@ -709,7 +709,7 @@ abstract: >
   and the number of node-budgeted $b$-multiobjective min-cuts for a fixed budget-vector $b\in\R^t_{\geq 0}$ is $O(n^2)$.
 
   3. We show that min-$k$-cut in hypergraphs subject to constant lower bounds on part sizes is solvable in polynomial-time 
-  for constant $k$, thus resolving an open problem posed by Guinez and Queyranne (Unpublished manuscript. . See also , 2012). 
+  for constant $k$, thus resolving an open problem posed by Guinez and Queyranne (Unpublished manuscript, 2012).
   Our technique also shows that the number of optimal solutions is polynomial.
 
   All of our results build on the random contraction approach of Karger 
