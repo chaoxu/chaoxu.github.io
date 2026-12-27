@@ -32,15 +32,11 @@ The lower bound can be proved with a Chvátal's comb with very thin teeth. A Chv
 
 ![Chvátal's comb](/files/chvatals_comb.png)
 
-Since for each tooth, the result is symmetric. We only have to consider one tooth. Suppose we pick $p$ to be the tooth vertex. A ray can behave in 2 cases:
-Case 1: The ray escape the tooth after the first reflection, and bounce between the parallel lines for $k-1$ times. It's easy to see the furthest distance this ray can travel from the tooth is bounded by the angle of the tooth and the distance between the lines. One can always find a polygon, such that the distance between teeth is large enough, such that no visible region from case 1 can overlap.
+Write $t=\lfloor n/3\rfloor$. Make a comb with $t$ sharp tips, total height at most $1$ and consecutive tips more than $2(k+1)$ apart horizontally. Choose $\eta>0$ with $(2k+1)\eta<\pi/4$. Each tip points straight up with both sides within $\eta$ of vertical. All remaining edges are within $\eta$ of horizontal. For $3t$ vertices use two bottom corners, $t$ tips and two mouth corners between each pair of successive tips, extending the two outer flanks down to the bottom. For one or two extra vertices bend the bottom slightly, keeping the same angle and height bounds.
 
-Case 2: The ray went into the tooth after the first reflection. One can construct a tooth such that rays will bounce inside the tooth for at least $k-1$ times. If $\alpha$ is the angle of the tooth, the amount of times the ray hit the tooth is at least $\frac{\pi}{2\alpha}$ times. Convince yourself this is true by reflect entire tooth along it's edge repeatedly. The ray has to hit at least all the reflections lies between a $\frac{\pi}{2}$ sector. One can make $\alpha$ small enough, so $\frac{\pi}{2\alpha}\geq k-1$. Thus all the rays in this case has to stay in the tooth, therefore it can't overlap with visible regions of other teeth.
+A ray from a tip starts within $\eta$ of the vertical axis, measuring direction modulo $\pi$. Reflection in a horizontal or vertical line preserves that deviation, and tilting the mirror by at most $\eta$ increases it by at most $2\eta$. Thus every one of the at most $k+1$ segments deviates by less than $\pi/4$. Its horizontal displacement is at most its vertical displacement in absolute value, hence at most $1$. The visible regions of the tips lie in disjoint vertical strips of half-width $k+1$. By reversibility a guard sees at most one tip.
 
-![proof](/files/artgallery_proof.png)
-
-Each visible region is independent. There are $\lfloor \frac{n}{3} \rfloor$ visibility regions. This gives us the desired result
-$\lfloor \frac{n}{3} \rfloor \leq G_k(n)\leq  \lfloor \frac{n}{3} \rfloor$, $G_k(n) = \lfloor \frac{n}{3} \rfloor$.
+Thus $\lfloor \frac{n}{3} \rfloor \leq G_k(n)\leq \lfloor \frac{n}{3} \rfloor$, so $G_k(n) = \lfloor \frac{n}{3} \rfloor$.
 :::
 
 Just for fun. Here is another toy problem from last year's AMS 345 homework.

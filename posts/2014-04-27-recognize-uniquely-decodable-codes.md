@@ -17,6 +17,8 @@ In the entire article, we assume the alphabet size is fixed.
 
 For variable sized alphabet, let $\sigma$ be the number of distinct alphabet appeared in $C$. There is an extra factor of $\sigma$ or $\log \sigma$ depending on if there exist a comparator for the alphabet.
 
+If $\epsilon\in C$, return false, since $\epsilon$ has both an empty and a one-word factorization. If $C=\emptyset$, return true. Henceforth every codeword is nonempty.
+
 Define $S(C) = \set{v| xv = c, c\in C}$, the set of suffixes of $C$. $I(C) = \set{ v| c'v = c, c'\neq c, c',c\in C}$, we call those initial suffix.
 
 ::: Lemma
@@ -25,7 +27,7 @@ Define $S(C) = \set{v| xv = c, c\in C}$, the set of suffixes of $C$. $I(C) = \se
 ::: Proof    
   If there exist such $v$ so $vs,s\in C^*$. $c'v=c$ for some $c,c'\in C$. Consider the string $cs=c'(vs)$. It has at least two factorization, one start with $c$, the other start with $c'$, and $c'\neq c$.
 
-  Let no such $v$ exists. Consider some $u\in C^*$. It can be written as $cs$ and $c's'$ for $c,c'\in C$, $s,s'\in C^*$. Assume there is more than one factorization, then $c'\neq c$ and wlog $c'v=c$. We arrive $vs=s'\in C^*$, a contradiction.
+  Let no such $v$ exists. Consider some $u\in C^*$. Choose two distinct factorizations and cancel their longest common sequence of initial codewords. Both remainders are nonempty since the codewords are nonempty. Their first words $c,c'$ differ, so we can write the remaining string as $cs=c's'$ with $c,c'\in C$, $s,s'\in C^*$ and wlog $c'v=c$. We arrive $vs=s'\in C^*$, a contradiction.
 :::
 Consider a $G=(V,A)$ a directed graph. $V=S(C)$. There is an arc from $a$ to $b$ iff $ab=c$ or $cb=a$ for some $c\in C$.
 
@@ -57,7 +59,7 @@ The main difficulty lies in two suffix of two different code word might correspo
 If we number the code words and name the suffixes by their length, then we can construct a $O(n)$ size table that maps each pair $(i,j)$, which represents the suffix of length $j$ in the $i$th string, to a vertex that represent the string. Simply build a trie for the reverse of the strings, and do some bookkeeping. This map allow us to add an edge in constant time.
 
 The graph $G$ has at most $O(nk)$ arcs. We add a new vertex that has an arc to each initial vertices and apply a DFS from the new vertex.
-If it reaches the $\epsilon$ vertex, we return true, else we return false.
+Return false if DFS reaches $\epsilon$, and true otherwise.
 
 ::: Theorem
   There exist an algorithm to test if $C$ is a uniquely decodable code in $O(nk)$ time, where $k=|C|$ and $n=\sum_{c\in C} |c|$.

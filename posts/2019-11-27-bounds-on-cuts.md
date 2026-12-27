@@ -10,9 +10,9 @@ Consider we have an undirected graph $G=(V,E)$ of $n$ vertices, and there are _p
 Let $\mathcal{P}$ be a partition of $V$ where each partition class is non-empty. We define $E(\mathcal{P})$ to be the set of edges with end points in two different partition classes. 
 A set of edges $F$ is called a _$k$-cut_, if $F=E(\mathcal{P})$ for some $\mathcal{P}$ such that $|\mathcal{P}|\geq k$.
 
-We stress that by this definition, a $k$-cut is always a $j$-cut for $j\leq k$. A _cut_ is defined as a $2$-cut. A min-$k$-cut is a $k$-cut of minimum value (cost). We let $\lambda_k$ to denote the value of the min-$k$-cut. A $\alpha$-approximate $k$-cut is a cut of value at most $\alpha\lambda_k$.
+We stress that by this definition, a $k$-cut is always a $j$-cut for $j\leq k$. A _cut_ is defined as a $2$-cut. A min-$k$-cut is a $k$-cut of minimum value (cost). We let $\lambda_k$ to denote the value of the min-$k$-cut. An $\alpha$-approximate $k$-cut is a $k$-cut of value at most $\alpha\lambda_k$.
 
-It is well known that the number of min-cuts in a graph is ${n\choose 2}$. [@KargerS96] 
+It is well known that the number of min-cuts in a graph is at most ${n\choose 2}$. [@KargerS96] 
 
 Unless specifically stated, we assume $k$ is a fixed integer at least $2$, and $\alpha$ is a fixed value at least $1$.
 
@@ -92,7 +92,7 @@ Unlike $\alpha$-approximate min-cuts, there is no floor function in the exponent
 
 # Bounds on (approximate) parametric cuts
 
-Consider we have $d$ weight functions $c_1,\ldots,c_d:E\to \R_{\geq 0}$. Define $c^\mu(e) = \sum_{i=1}^d \mu_i c_i(e)$ for $\mu\in \R_{\geq 0}^d$. We are interested in knowing about cuts $F$ such that $c^\mu(F)$ is bounded by $\alpha \lambda_{\mu,k}$, where $\lambda_{\mu,k}$ is the min-$k$-cut value when the cost function is $c^\mu$.
+Consider we have $d$ weight functions $c_1,\ldots,c_d:E\to \R_{\geq 0}$. Define $c^\mu(e) = \sum_{i=1}^d \mu_i c_i(e)$ for $\mu\in \R_{\geq 0}^d$. We are interested in knowing about cuts $F$ such that $c^\mu(F)$ is bounded by $\alpha \lambda_{\mu,k}$, where $\lambda_{\mu,k}$ is the min-$k$-cut value when the cost function is $c^\mu$. Throughout this section $d$ is fixed. We only consider parameters for which the edges of positive combined cost form a connected spanning subgraph.
 
 Karger showed the following [@Karger16].
 
@@ -114,15 +114,15 @@ Of course, knowing the current result for number of $\alpha$-approximate $k$-cut
 
 ::: Conjecture
 
-  The number of cuts $F$ such that $c^\mu(F) \leq \alpha \lambda_{\mu,k}$ for $\mu\in \R_{\geq 0}^d$ is $O(n^{\alpha k+d-1})$.
+  The number of cuts $F$ such that $c^\mu(F) \leq \alpha \lambda_{\mu,k}$ for some admissible $\mu\in \R_{\geq 0}^d$ is $O(n^{\alpha k+d-1})$.
 
 :::
 
-Note, we might relax the requirement that all $c_i$ and $\mu$ are non-negative. Aissi et al. showed the following [@AissiMMQ15], only assuming $c^\mu \geq 0$.
+Note, we might relax the requirement that all $c_i$ and $\mu$ are non-negative. Aissi et al. showed the following [@AissiMMQ15], only assuming $c^\mu \geq 0$ (with the same positive-support connectivity condition).
 
 ::: Theorem
 
-  The number of cuts $F$ such that $c^\mu(F)\leq \lambda_{\mu}$ for some $c^\mu\geq 0$ is $O(m^d n^2\log^{d-1} n)$.
+  The number of cuts $F$ such that $c^\mu(F)\leq \lambda_{\mu,2}$ for some admissible $c^\mu\geq 0$ is $O(m^d n^2\log^{d-1} n)$.
 
 :::
 

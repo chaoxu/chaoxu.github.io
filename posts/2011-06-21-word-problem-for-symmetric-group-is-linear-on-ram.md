@@ -7,7 +7,7 @@ tags: BSU REU, computational complexity, group theory
 
 ::: {.Problem title="The word problem for symmetric groups"}
 **Input:**
-$w$ is a word of length $l$ from the presentation $S_n = \langle x_1,x_2,\ldots,x_n \mid x_i^2 = 1, x_{i+1}x_ix_{i+1} = x_ix_{i+1}x_i, x_ix_j = x_jx_i \rangle$ where $|i-j|\neq 1$.
+$w$ is a word of length $l$ from the presentation $S_n = \langle x_1,x_2,\ldots,x_{n-1} \mid x_i^2 = 1\ (1\le i<n),\ x_{i+1}x_ix_{i+1} = x_ix_{i+1}x_i\ (1\le i<n-1),\ x_ix_j = x_jx_i\ (|i-j|\ge 2) \rangle$.
  
 **Output:**
 Return `true` if $w$ is the identity, else return `false`.
@@ -24,7 +24,7 @@ The following is a $O(n+l)$ algorithm for the word problem for symmetric groups 
 ::: Proof
 The algorithm takes $O(n+l)$ time is obvious. The correctness needs to be justified.
 
-$x_i$ can be represented as the transposition $(i~i+1)$. Define $(n~n+1) = (n~1)$.
+$x_i$ can be represented as the transposition $(i~i+1)$ for $1\le i<n$.
 
 Represent a element of the group as a permutation $\pi$ in the 2 line notation. wlog, assume $\pi(j) = i$ and $\pi(k) = i+1$.
 
@@ -42,14 +42,14 @@ This proves the correctness of the algorithm.
 
 The algorithm can be modified so it runs in $O(\ell n!)$ time for a Turing machine. For each fixed $n$, a Turing machine $M$ can construct another Turing machine $M_n$, such that it store the state of the array as the state of the Turing machine.
 
-This proves every symmetric group is automatic. For any fixed $S_n$, the Turing machine $M_n$ can solve the problem in $O(\ell)$ time without writing anything to the tape and can only move to the right, which is equivalent to a finite state automata.
+This proves every symmetric group is automatic. For any fixed $S_n$, the Turing machine $M_n$ can solve the problem in $O(\ell)$ time without writing anything to the tape and can only move to the right, which is equivalent to a finite state automata. Choose one representative per permutation: the resulting word acceptor and every padded pair language $\{(u,v):\bar{u}x=\bar{v}\}$ over these representatives, including $x=1$, are finite and hence regular.
 
 ::: Remark
 Automatic is a property of a group, not a set of groups. That's why $n$ is ignored in the $O(\ell n!)$, because it's fixed for each $S_n$. I was confused for a while before I read a concrete definition. 
 :::
  
 # Algorithms on reduce the word to normal form
-The normal form of a word $w\in S_n$ is $w = u_1u_2\ldots u_n$, such that $u_i\in U_i$, and $U_i = \{1, x_n, x_nx_{n-1}, \ldots, x_n\ldots x_1\}$.
+The normal form of a word $w\in S_n$ is $w = u_1u_2\ldots u_{n-1}$, such that $u_i\in U_i$, and $U_i = \{1, x_i, x_ix_{i-1}, \ldots, x_i\ldots x_1\}$.
 
 One can construct a purely symbolic algorithm that apply only the group relations. We measure the time by the amount of group relations used.
 
@@ -59,7 +59,7 @@ If there exist an algorithm $A(w)$ that write the word $w$ of length $l$ in norm
 
 Observe that $w = w'yz$ where $y$ and $z$ are words in normal form, and the length of $|z|$ is maximized. $A(w) =A(w'A(yz))$. Here $y$ can be worst case, one single letter, it doesn't change the complexity. Let's introduce two algorithms. A' and A''.
 
-$A'(w)$ first find the $z$ in the description, then returns the value of $A''(w',A(x_iz))$, where $w = w'x_iz$.
+If $w$ is already in normal form, $A'(w)$ returns $w$. Otherwise, $A'(w)$ first finds the $z$ in the description, then returns the value of $A''(w',A(x_iz))$, where $w = w'x_iz$ (equivalently $A'(w)=A''(w,1)$).
 
 Recursively calculate $A''(w,z)$ with the following definition.
 $A''(1,z) = z$.

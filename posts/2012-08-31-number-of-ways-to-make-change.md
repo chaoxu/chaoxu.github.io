@@ -8,11 +8,11 @@ A famous dynamic programming problem ask one to find how many ways to make chang
  \left|\{ (c_1,\ldots,c_m) | c_i\in \N , \sum_{i=1}^m c_i d_i = n\} \right|.
 \]
 
-The dynamic programming solution can solve this problem in $O(nm)$ time and $O(\min(n,\max(d_1,\ldots,d_m)))$ space. 
+For positive denominations and $n\ge 1$, the standard DP takes $O(nm)$ arithmetic operations and $O(\min(n,\sum_i d_i))$ auxiliary words.
 
 Is it efficient? It's a very efficient pseudo-polynomial time algorithm. 
 
-However if we fixed the denominations, this runs in $O(n)$ time, and it is no longer the fastest algorithm. Since if denominations are fixed, we can find the solution in $O(1)$ time (assuming addition and multiplication of integers can be done in constant time.)
+However if we fixed the denominations, this runs in $O(n)$ time, and it is no longer the fastest algorithm. Since if denominations are fixed, we can find the solution in $O(1)$ time (assuming addition and multiplication of integers can be done in constant time; we also assume unit-cost quotient and remainder by fixed positive integers).
 
 So we want to come up with a closed formula by generating functions.
 
@@ -35,7 +35,7 @@ Now, notice the first part can be precomputed as some polynomial with finite deg
 \sum_{k=0}^\infty P(x) { k+m-1 \choose m-1  } x^{lk}
 \]
 
-This is of course easy as we only need to test $k$'s where $n-lk \leq \deg(P)$. There are only constant number of them. 
+This is of course easy as we only need to test $k\ge 0$ with $0\le n-lk\le\deg(P)$. There are only constant number of them. 
 
 Also notice those binomial coefficient need at most $m-1$ multiplications.
 Thus we can find the solution in $O(1)$ time. 

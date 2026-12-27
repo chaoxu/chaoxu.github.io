@@ -18,11 +18,11 @@ We can generalize it and put it in terms of modules, as $\Z$ is only a ring but 
 ::: Proof
   $\Rightarrow$
   If $\det(M)=0$, then $v_1,\ldots,v_n$ are not linearly independent.
-  If $|\det(M)|\geq 2$, then the parallelepiped formed by $v_1,\ldots,v_n$ has volume $\geq 2$. If there is any integer point not on the corners of the parallelepiped, then that point can't be written as linear combination of $v_1,\ldots,v_n$. Notice that it must contain some lattice points not on the corners of the parallelepiped. One can see why by consider a large box that contain volume of $m$ such parallelepiped, but contain at least $2m$ lattice points.
+  If $|\det(M)|\geq 2$, then the parallelepiped formed by $v_1,\ldots,v_n$ has volume $\geq 2$. If there is any integer point not on the corners of the parallelepiped, then that point can't be written as linear combination of $v_1,\ldots,v_n$. Notice that it must contain some lattice points not on the corners of the parallelepiped. Choose a nonintegral column $u=M^{-1}e_j$ as below. Then $M(u-\lfloor u\rfloor)$ is a nonzero integer point of the half-open parallelepiped, hence not a corner.
 
   This shows if $M$ is not unimodular, then $v_1,\ldots,v_n$ can't be a basis. 
 
-  Alternative proof: $M$ is not unimodular then $M^{-1}$ contain a non-integer entry. This shows there exist a $b$, such that the solution $x$ to $Mx=b$ contain a non-integer entry. (proposed by [Thao Do](https://math.mit.edu/wim/members/thao-do/))
+  Alternative proof: If $M$ is singular it cannot be a basis matrix. Otherwise, if $|\det M|>1$, then $M^{-1}$ has a nonintegral entry since its determinant is a nonintegral reciprocal. Take $b=e_j\in\mathbb{Z}^n$ for the corresponding column. The unique solution $M^{-1}b$ is not integral. (proposed by [Thao Do](https://math.mit.edu/wim/members/thao-do/))
 
   $\Leftarrow$
   $|\det(M)|=1$ implies it has a inverse over $\Z$, thus $Mx = b$ for any $b\in \Z^n$ always has a solution. 

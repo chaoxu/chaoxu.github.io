@@ -8,20 +8,18 @@ normal form.
 
 ::: Theorem
   The Garside normal form is unique in $B_3$, and is in the form 
-  $\Delta^m\sigma_{a_1}^{e_1}\ldots\sigma_{a_k}^{e_k}$, such that $a_i \neq a_{i+1}$,
+  $\Delta^m\sigma_{a_1}^{e_1}\ldots\sigma_{a_k}^{e_k}$, allowing $k=0$ for the empty positive part; for $k>0$ we require $a_i \neq a_{i+1}$,
   $e_1,e_k\geq 1$ and $e_2,\ldots,e_{k-1} \geq 2$.
 :::
 
 ::: Proof
-  For any word $w\in B_n$, the Garside normal form $\Delta^m p$ is unique up
-  to elements $p$ in $B_n^+$ and $p$ does not have a factor of $\Delta$.
-  Now we show that there is only one way to write $p$. 
+  For $w\in B_3$ write its Garside decomposition as $\Delta^m p$, with $p\in B_3^+$ not divisible by $\Delta$. The exponent and positive element are unique. We show its positive spelling is unique.
 
   Every $p$ must be in this form. If for some $k>i>1$, $e_i=1$, then 
-  $a_{i-1}^{e_{i-1}}a_i^{e_i}a_{i+1}^{e_{i+1}} = a_{i-1}^{e_{i-1} -1}\Delta a_{i+1}^{e_{i+1}-1}$, 
+  $\sigma_{a_{i-1}}^{e_{i-1}}\sigma_{a_i}\sigma_{a_{i+1}}^{e_{i+1}} = \sigma_{a_{i-1}}^{e_{i-1}-1}\Delta\sigma_{a_{i+1}}^{e_{i+1}-1}$, 
   which is a contradiction because $p$ doesn't have a factor of $\Delta$.
 
-  Every word in that form is also in $B_n^+$, and without $\Delta$ factor.
+  Every word in that form is also in $B_3^+$, and without $\Delta$ factor.
 
   It's impossible to rewrite any word in this form with the relations
   $\sigma_1\sigma_2\sigma_1 = \sigma_2\sigma_1\sigma_2$. Therefore this form is
@@ -37,7 +35,7 @@ normal form.
   The Garside normal form is a regular language over $A$ because they exist 
   an explicit regular expression $R$ that matches it.
 
-  $R = (\Delta^*\cup(\Delta^{-1*}))(X\cup X')$
+  $R = (\Delta^*\cup(\Delta^{-1})^*)(X\cup X')$
   where $X = \sigma_1^*(\sigma_2\sigma_2\sigma_2^*\sigma_1\sigma_1\sigma_1^*)^* 
   ((\sigma_2\sigma_2\sigma_2^*\sigma_1^*)\cup \sigma_2^*)$ and $X'$ is the same
   except the $\sigma_2$ and $\sigma_1$ are switched.
@@ -59,26 +57,19 @@ Note that every generator has a constant distance from another generator.
 
 Consider $x$ case by case:
 
-- $\Delta$: The words differ in 1 $\Delta$ are $\Delta^mp$ and
-    $\Delta^{m+1}R(p)$.Assume $m$ is non-negative.
-    At time $|m|+1$, one encounters $\Delta^m\sigma_{a_1}$ and $\Delta^{m+1}$, which
-    has a distance of $2$. At time $|m|+2$, $\Delta^m\sigma_{a_1}\sigma_{a_2}$
-    and $\Delta^{m+1}\sigma_{3-a_1} = \Delta^m\sigma_{a_1}\Delta$, which also
-    has distance 2. By induction, the distance is 2 till the end, where one has
-    $\Delta^m\sigma_{a_1}\ldots\sigma_{a_k}$ and
-    $\Delta^m\sigma_{a_1}\ldots\sigma_{a_{k-1}}\Delta$. With one more step,
-    it decrease the distance to $1$. When $m$ is negative, it's similar.
+- $\Delta$: The words differing by one $\Delta$ are $\Delta^m p$ and
+    $\Delta^{m+1}R(p)$. At equal times the distance is at most two. During the
+    powers the paths agree until one power ends. For any positive prefix $q$ of
+    $p$, $\Delta^{m+1}R(q)=\Delta^m q\Delta$. The lengths of the initial powers
+    differ by one, so aligning the positive prefixes costs at most one more
+    generator, including padding at the ends.
 - $\Delta^{-1}$: Similar to $\Delta$ case.
-- $\sigma_1$: There are two cases. If the word end with $\sigma_1$, or
-    end with $\sigma_2^b$, where $b\geq 2$, then the two words are exactly 
-    the same until the end. Thus implies the fellow traveler property. 
-    If the word end with a single $\sigma_2$, then the words are
-    $\Delta^mp\sigma_1^k\sigma_2$ and $\Delta^mp\sigma_1^k\sigma_2\sigma_1$.
-    The second word in normal form is $\Delta^{m+1}R(p\sigma_1^{k-1})$. Note
-    the first word is $\Delta^mp\sigma_1^{k-1} \cdot \sigma_1\sigma_2$ We can
-    use the fact that adding the $\Delta$ have fellow traveler property to 
-    prove this also have that property.
-- $\sigma_2$: Similar to $\sigma_2$ case.
+- $\sigma_1$: For right multiplication by $\sigma_1$, append it unless the
+    positive part ends in $\sigma_1\sigma_2$. This includes the empty positive
+    part and $\sigma_2$ alone among the append cases. For $q\sigma_1\sigma_2$
+    the new normal form is $\Delta^{m+1}R(q)$. Compare first with $\Delta^m q$
+    using the $\Delta$ case, then allow distance two for the final two letters.
+- $\sigma_2$: Similar to the $\sigma_1$ case.
 
 The fellow traveler property is true for each generator.
 

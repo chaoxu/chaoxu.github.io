@@ -15,13 +15,13 @@ We can also solve the problem in $O(t^2+n)$ time, where $t$ is the number of ver
 
 There is an $O(n^{3/2})$ algorithm [@vanKreveldD91], using this $O(n^2)$ algorithm as subroutine.
 
-We consider the set of vertical lines that contains at least $2$ points. This give us two set of vertical lines, $S$ are the lines with at most $\sqrt{n}$ points and $L$ are the lines contain at least $\sqrt{n}+1$ lines.
+We consider the set of vertical lines that contains at least $2$ points. This give us two set of vertical lines, $S$ are the lines with at most $\sqrt{n}$ points and $L$ are the lines that contain more than $\sqrt{n}$ points.
 
 There are 3 possibilities. There is a rectangle with two sides contained in $S$, or one side in $S$ one in $L$, or both in $L$.
 
-For the first case, just use our $O(ln)$ algorithm, which gives us $O(n^{3/2})$ time.
+For the first case, rotate the points on small columns by $90^\circ$ and use our $O(ln)$ algorithm, which gives us $O(n^{3/2})$ time.
 
-For the second case, consider we pick one line in $S$ and the union of all the points in the lines in $L$. For each point in $S$, we will find if this point is in some line in $L$, if it is, we increment a counter for that line. We would increment at most $\sqrt{n}$ counters. The running time is therefore $\sum_{l\in S} |l\cap P|(\log n + \sqrt{n}) = O(n^{3/2})$.
+For the second case, index large columns by height, listing the columns with a point at each height. For each small column reset the counts. For each of its points $(x,y)$ increment the count of every large column on the list for $y$. Return yes at count two. The running time is therefore $O(n^{3/2})$.
 
 Once we are done with the first two case, consider remove all the points lying on the small lines. Now we only have large lines. Since there are at most $\sqrt{n}$ large lines, we can rotate the plane and run the algorithm again, but this time, we know all the lines are small.
 
@@ -30,7 +30,7 @@ In the same article, some stronger bounds were established. First, if the graph 
 
 We briefly mention how this is done.
 
-First, it is known that if $m \geq c n^{1/2}$, then there exists a $C_4$. 
-If $d\geq c n^{3/2}$, then one can find a subgraph that has degree at least $d$ in $O(m)$ time. Note this implies in the subgraph, there exists a $C_4$, which there is a particular algorithm to solve for it.
+First, it is known that if $m \geq c n^{3/2}$ (for a sufficiently large constant $c$, where $n,m$ count graph vertices and edges), then there exists a $C_4$. 
+If $d<4m^{1/3}$ use the $O(md)$ algorithm. Otherwise extract a minimum-degree-$d$ core by peeling. Its order $N$ is at most $2m/d$. From one vertex enumerate two-edge walks without immediate backtracking. Two ending at the same vertex give a $C_4$. There are at least $d(d-1)>N-1$ such walks.
 
 

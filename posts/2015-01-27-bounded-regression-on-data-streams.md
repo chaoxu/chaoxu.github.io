@@ -12,7 +12,7 @@ tags: flow, circulation, algorithms
 
   1. $(a_1,\ldots,a_n)\in \R^n$,
   2. $(w_1,\ldots,w_n)\in \R^n_+$,
-  3. $(l_1,\ldots,l_{n-1})\leq (u_1,\ldots,u_{n-1}) \in \R^n$.
+  3. $(l_1,\ldots,l_{n-1})\leq (u_1,\ldots,u_{n-1}) \in \R^{n-1}$.
 
   Output $(x_1,\ldots,x_n)\in \R^n$ such that $l_i \leq x_{i+1}-x_i\leq u_i$ for all $1\leq i<n$, and minimize $\sum_{i=1}^n w_i |a_i-x_i|$.
 :::

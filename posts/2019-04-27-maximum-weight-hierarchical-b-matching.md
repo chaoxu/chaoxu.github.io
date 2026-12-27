@@ -32,7 +32,7 @@ The above theorem can be found in [@Schrijver03, chap. 36]. Note that in Schrijv
 We will express the maximum weight hierarchical $b$-matching problem as an integer program over a polytope defined over a bidirected matrix. The integer program is a modification of the integer program in [@KaparisLM17]. The integer program here is simpler, because we are not trying to reduce to *perfect* $b$-matching.
 
 We define $F_i' = F_i \setminus \bigcup_{j: F_j\subsetneq F_i} F_j$.
-We also define $C_i$ to be the indices $j$, such that for all $k$, $F_j\subseteq F_k \subsetneq F_i$ implies $j=k$.
+We also define $C_i$ to be the indices $j$, such that $F_j\subsetneq F_i$ and there is no $\ell\in[k]$ with $F_j\subsetneq F_\ell\subsetneq F_i$ (discarding any empty sets, whose constraints are redundant).
 $y_e$ denote the amount of capacities we assign to $e$, $x_v$ denotes the capacitated degree, hence $x_v = \sum_{e:v\in e\in E} y_e$. We define $z_i = \sum_{v\in F_i} x_v$, which can be transformed to $z_i = \sum_{v\in F_i'} x_v + \sum_{j\in C_i} z_j$. Therefore we obtain the following integer program by directly applying substitutions.
 
 \[

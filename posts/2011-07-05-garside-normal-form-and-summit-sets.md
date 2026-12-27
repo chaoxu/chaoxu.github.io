@@ -8,7 +8,7 @@ Note: This is just some notes I organized after reading the survey on [computati
 # The Garside Normal Form
 
 ::: {.Definition title="The Positive Braid Monoid"}
-The positive braid monoid of $n$ strands is denoted as $B_n^+$. Such that $B_n^+\in B_n$ and $B_n^+$ contain only word in the form $\sigma_{a_1}\ldots\sigma_{a_l}$.
+The positive braid monoid of $n$ strands is denoted as $B_n^+$. Such that $B_n^+\subseteq B_n$ and $B_n^+$ contain only word in the form $\sigma_{a_1}\ldots\sigma_{a_l}$.
 :::
 
 ::: {.Definition title="The order relation"}
@@ -33,7 +33,7 @@ The Garside normal form of a word $w\in B_n$ is $w = \Delta_n^m p$. $p\in B^+_n$
 
 If $w\in B^+_n$, find the largest $k$, such that $\Delta^k \leq w$, then $w = \Delta^k p'$, and it's a unique form.
 
-If $w\in B_n$, first rewrite every $\sigma_i^{-k}$ in $w$ by $(x_i)^k\Delta^{-k}$, move all the $\Delta$ to the front, and we will have $w = \Delta^{-n} p$, where $p$ is a positive word. Then $p$ must have a normal form, let it be $\Delta^{m}q$. $w = \Delta^{m-n}q$, and it is uniquely determined.
+If $w\in B_n$, first rewrite every $\sigma_i^{-k}$ in $w$ by $(x_i\Delta^{-1})^k$, where $r$ counts negative letters with multiplicity. Moving all the twists to the front (applying $R$ past generators) gives $w = \Delta^{-r} p$, where $p$ is a positive word. Then $p$ has a normal form $\Delta^{m}q$, so $w = \Delta^{m-r}q$, and it is uniquely determined.
 
 Note the length of the positive word $p$ in the garside normal form is a constant, because all equivalent elements in $B^+_n$ have the same length.
 
@@ -54,7 +54,7 @@ The index of $w$ is also $h-g$, where $h,g$ are the number of positive and negat
 # The Summit Set
 Let $[w]$ be the conjugacy class of $w$, in other words, $w'\in[w]$ if and only if $w = c^{-1}w'c$ for some $c\in B_n$. One write $w\sim w'$ if $w'\in[w]$
 
-How can one check if $w\sim w'$? This is the conjugacy problem. Note $[w]$ is not finite unless $w=1$. Search through the entire set is impossible. The solution is similar to the word problem, it's also about finding a "normal form" for $[w]$. There are special subsets of $[w]$, such that there exist an algorithm with input $w'$. The algorithm output the subset if and only if $w'\in [w]$.
+How can one check if $w\sim w'$? This is the conjugacy problem. A conjugacy class can be infinite; central elements, for example $\Delta^2$, have singleton classes. Search through the entire set is impossible. The solution is similar to the word problem, it's also about finding a "normal form" for $[w]$. There are special subsets of $[w]$, such that there exist an algorithm with input $w'$. The algorithm output the subset if and only if $w'\in [w]$.
 
 One of the first set with this property is the summit set.
 
@@ -74,8 +74,7 @@ The summit set of $w$ is finite, and the size is bounded by $n^{\lambda(w) - |\D
 ::: Theorem
 $w\sim w'$, $w,w'\in B_n$, then there exist a $c\in B_n^+$, such that $w=c^{-1}w'c$.
 :::
-$w=(\Delta^m p)^{-1} w' (\Delta^m p)$, which means $w=q^{-1} w' q$, where 
-$q = \Delta R(p)$ or $p$, both are positive.
+Write $m=2j+\epsilon$ with $\epsilon\in\{0,1\}$. Since $\Delta^{2j}$ is central, $w=(\Delta^m p)^{-1} w' (\Delta^m p) = q^{-1} w' q$, where $q=\Delta^\epsilon p$ is positive.
 
 ::: Theorem
 $w\in B_n$ and $x\in B_n^+$. For $a \in SS(w)$, if $x^{-1}ax\in SS(w)$, then $c^{-1}ac \in SS(w)$, where $c=\gcd(x,\Delta)$.
@@ -100,11 +99,8 @@ Given the theorems, one can devise the following algorithm to solve the conjugac
 2. Find $SS(w)$ and $SS(w')$. 
 3. Test if $SS(w) = SS(w')$
  
-The algorithm to find $SS(w)$
+The algorithm to find $SS(w)$:
 
-1. conjugate the input $w$ with every simple element.
-2. Pick the set of produced elements, such that the $\Delta$ exponent is the largest.
-3. For each one of those elements, go through 1 again.
-4. If the process doesn't produce more elements with larger $\Delta$ exponent, the summit set has been found.
+Start a queue and a visited set with $w$. For each removed braid $a$, try all simples $s$. Insert $s^{-1}as$ if unseen and its infimum is at least $\inf(w)$. When the queue is empty return all visited elements of largest infimum. Use equality of braid elements when detecting repeats.
 
-The main complexity depend on the size of $SS(w)$. It is known $SS(w)$ could be exponential in $l$ and $n$.
+This search is finite by the index formula, which bounds both the exponent and the positive length at or above the starting level. Put $k=\inf(w)$. If $a=\Delta^k p$ and $x^{-1}ax=\Delta^k q$ with $p,q,x$ positive, then $px=R^k(x)q$. For $c=\gcd(x,\Delta)$, $R^k(c)$ left-divides both $px$ and $p\Delta=\Delta R(p)$. Hence it divides their left gcd $pc$, by cancellation in the positive braid lattice. Thus $c^{-1}ac=\Delta^k(R^k(c)^{-1}pc)$ stays at level at least $k$. Strip this simple prefix from $x$ and repeat. Every nonidentity positive $x$ has a nontrivial simple prefix. By the theorem above every summit element is reachable this way. Work depends on the visited set, potentially larger than $SS(w)$, which itself can be exponential in $l$ and $n$.

@@ -36,9 +36,9 @@ There is a cute characterization of when $(Q,\preccurlyeq)$ is also a partial or
 
   3. $x\preccurlyeq y$, $y\preccurlyeq x$, then $x=y$. 
      
-      - $x\leq y$, then $y\leq x$. Assume not, then $y\in D(Z)\cup \{q\}$ and $x\in U(Z)\cup \{q\}$. $x\in D(z)$ because $x\leq y$. This implies $x\in D(Z)\cap U(Z)$, a contradiction. Thus $x\leq y$ implies $x=y$. 
+      - $x\leq y$, then $y\leq x$. Assume not, then $y\in D(Z)\cup \{q\}$ and $x\in U(Z)\cup \{q\}$. $x\in D(Z)$ because $x\leq y$. This implies $x\in D(Z)\cap U(Z)$, a contradiction. Thus $x\leq y$ implies $x=y$. 
       
-      - If $x\in D(Z)\cup \{q\}$ and $y\in U(Z)\cup \{q\}$, and we also have $x\in U(Z)\cup \{q\}$ and $y\in U(Z)\cup \{q\}$. This shows $x=q=y$. 
+      - If $x\in D(Z)\cup \{q\}$ and $y\in U(Z)\cup \{q\}$, and we also have $x\in U(Z)\cup \{q\}$ and $y\in D(Z)\cup \{q\}$. This shows $x=q=y$. 
       
       - By symmetry, it take care of the remaining cases.
 ::: 

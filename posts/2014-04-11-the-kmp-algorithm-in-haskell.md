@@ -21,8 +21,7 @@ Half of the KMP algorithm implementations are actually [the MP algorithm](http:/
 [Twan van Laarhoven's implementation](http://twanvl.nl/blog/haskell/Knuth-Morris-Pratt-in-Haskell), the earlier version of the [KMP](http://hackage.haskell.org/package/KMP-0.1.0.2) package and even [Wikipedia's page](http://en.wikipedia.org/wiki/Knuth%E2%80%93Morris%E2%80%93Pratt_algorithm). 
 Although both KMP and MP runs in $O(n)$ time, KMP uses at most $O(\log m)$ time to advance to match the next element in the list when MP could take $O(m)$ comparisons. More concretely, KMP could output the sequence $m_0,\ldots,m_{n-1}$ in $O(n)$ time, where $m_i=1$ iff $pat$ is a suffix of $text[0..i]$, and the time between output is $O(\log m)$.  
 This added benefit comes at a cost.
-In the MP algorithm, the failure table has only one $-1$. The failure table for KMP, there is no $-1$, and everything just goes to $0$ instead.
-If one tries to not use any indices, and want to separates the searching and the table building, one would need a special element to treat the $0$ positions.
+In the MP algorithm, the failure table has only one $-1$. KMP can have several $-1$ entries. If the next test at a fallback state repeats the failed test, we skip that state. We use `Null` for $-1$.
 
 Comparing to the [KMP package](http://hackage.haskell.org/package/KMP-0.1.0.2), the implementation here doesn't use any array.
 
@@ -34,7 +33,7 @@ The automaton consist of states $nil,s_0,\ldots,s_{m-1}$.
 Because of laziness, it is built incrementally.
 The total running time is $O(n)$, even if $m$ is much larger than $n$.
 
-$\delta$ is the transition function, $\delta(s_i,a_i)=s_{i+1}$, and $\delta(s_i,x)=f_i$ for $x\neq a_i$, where $f_i$ is the failure state associated with state $s_i$. 
+At $s_i$ a mismatch follows $f_i$ without consuming the character. At $nil$ consume it and return to $s_0$. A match consumes it and advances to $s_{i+1}$ for $i<m-1$. At $s_{m-1}$ a match reports success and continues at the state for $b(S)$. 
 We call $a_i$ the value of $s_i$.
 
 One would also want to know if an state is accepting state or not. This prompt us to use the following declaration for the automaton.  
@@ -86,28 +85,23 @@ b(s) &= \max(Border(s)\backslash \{s\})\\
 b'(sa) &= \max(Border'(sa))
 \end{aligned}\]
 
-Assume we try to compute $b(x)$ for a string $x$, we first build the function $next$, such that $next$ iterates through $Prefix(x)$ by length, and $last$ is a function that returns the last element in the string.
-We have the following relation for $sa$ a prefix of $x$, where $s$ is a string and $a$ is in the alphabet.
+Assume we try to compute $b(x)$ for a string $x$, we first build the function $next$, such that $next$ iterates through $Prefix(x)$ by length, and $last$ is a function that returns the last element in the string. Use $\max\emptyset=\bot$ for $Border'$, and set $b(a)=\epsilon$ and $b'(a)=\bot$.
+We have the following relation for a nonempty prefix $s$ of $x$ and a character $a$ in the alphabet (with $u=next(b(s))$):
 
 \[
 b(sa) = \begin{cases} next(b(s)) & last(next(b(s))) = a\\
-        next(b(b(s)a)) & otherwise \end{cases}
+        b(b(s)a) & otherwise \end{cases}
 \]
 
 \[
-b'(sa) = \begin{cases} b'(next(b(s))) & last(b'(next(b(s)))) = a\\
-        b'(b'(next(b(s))a)) & otherwise \end{cases}
+b'(sa) = \begin{cases} b'(u) & last(u) = a\\
+        b(s) & otherwise \end{cases}
 \]
 In fact, one can see the failure function is precisely $b'$. What's not clear is how can one compute this function without keep track of the entire history of $b$.
 
 The essential function is `build ys s`. It builds the automaton by consume the remaining string, and `s` records essential information to compute the transition of the failure function.
 
-1. $value s = value t$, then $b(t) = b(s)$, and we would know $b'(next(t)) = next(s)$.
-2. $value s \neq value t$, then $b(t) = s$, and we would compute $b'(next(t))$ by searching back through failure edges.
-
-Note we have also computed $b'(next(t))$, which allow us to compute the next node $next(t)$.
-
-So in `build ys s`, `s` will precisely store the state $b'(t)$.
+Let $t$ be the nonempty prefix already read, $x$ the next pattern character and $s$ the state for $b(t)$. The new node tests $x$. Its failure is $b'(tx)$, namely `failure s` if `x == value s` and `s` otherwise. The state passed to the next build represents $b(tx)$. It is `success s` on equality. Otherwise follow failure links until a match or `Null`, then take `success`.
 
 ```haskell
 buildAutomaton :: Eq a => [a] -> Automaton a

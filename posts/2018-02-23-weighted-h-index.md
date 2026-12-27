@@ -23,6 +23,6 @@ An $O(n)$ time algorithm still exists.
 For simplicity, we assume all $a_i$'s are distinct, so the input is a set. The case where $a_i$'s are not distinct is left as an exercise to the reader.
 
 Define $f(t) = \sum_{i:a_i\geq t} w_i$. We want to find the largest $t$ such that $f(t)\geq t$. First, we can find the median of $a_1,\ldots,a_n$, say $t$. 
-If $f(t) < t$, then we recurse on $\set{(w_i-f(t),a_i) \mid a_i< t}$. Assume the optimum in the recursed solution is $t'$, we return $t'+f(t)$ as the solution.
-If $f(t)\geq t$, then we recurse and output the solution with input $\set{(w_i,a_i) \mid a_i\geq t}$.
+If $f(t) < t$, then we recurse on $\set{(w_i,a_i-f(t)) \mid f(t)<a_i<t}$. Assume the optimum in the recursed solution is $t'$, we return $t'+f(t)$ as the solution.
+If $f(t)\geq t$, then return $\max\{t, H(\set{(w_i,a_i) \mid a_i>t})\}$, where $H$ denotes our algorithm and $H(\emptyset)=0$.
 The running time satisfies $T(n)=T(n/2)+O(n)$, which is $O(n)$.

@@ -35,7 +35,7 @@ We do not allow empty intervals, so we cannot have $a=b$.
 # Previous Works
 
 Note this is a common interview problem, [LeetCode 56. Merge Intervals](https://leetcode.com/problems/merge-intervals/). There is a $\Omega(n\log n)$ running time lower bound. There is an $O(n\log p)$ upper bound, where $p$ is the number of points required to stab all intervals. 
-In higher dimension, this is called the [Klee's measure problem](https://en.wikipedia.org/wiki/Klee%27s_measure_problem). 
+Computing the volume of the union of axis-parallel boxes is [Klee's measure problem](https://en.wikipedia.org/wiki/Klee%27s_measure_problem). 
 
 However, one would wonder how efficient can we solve the problem in SQL. I was surprised find a [very short solution on stackoverflow](https://stackoverflow.com/a/8120432/303863). 
 
@@ -75,7 +75,7 @@ WITH
     SELECT a, Sum(d) AS d
     FROM   (SELECT a,  1 AS d FROM t
             UNION ALL
-            SELECT b, -1 AS d FROM t) e
+            SELECT b AS a, -1 AS d FROM t) e
     GROUP  BY a),
   endpoints_with_coverage AS (
     SELECT *, Sum(d) OVER (ORDER BY a) - d AS c
@@ -100,9 +100,9 @@ WITH largest_prev AS (SELECT
                       FROM t),
      gaps AS (SELECT * FROM largest_prev WHERE b<a
               UNION ALL
-              SELECT min(a), min(a) from t
+              SELECT min(a) AS b, min(a) AS a from t
               UNION ALL
-              SELECT max(b), null from t),
+              SELECT max(b) AS b, CAST(NULL AS INT) AS a from t),
      intervals AS (SELECT a, LEAD(b) OVER (ORDER BY b) as b FROM gaps)
 SELECT * FROM intervals WHERE a IS NOT null;
 ```
@@ -122,14 +122,14 @@ WITH largest_prev AS (SELECT
                       FROM ${input}),
      gaps AS (SELECT * FROM largest_prev WHERE b<a
               UNION ALL
-              SELECT ${key}, min(a), min(a) from ${input} GROUP BY ${key}
+              SELECT ${key}, min(a) AS b, min(a) AS a from ${input} GROUP BY ${key}
               UNION ALL
-              SELECT ${key}, max(b), null from ${input} GROUP BY ${key}),
+              SELECT ${key}, max(b) AS b, CAST(NULL AS INT) AS a from ${input} GROUP BY ${key}),
      intervals AS (SELECT ${key}, 
                           a,
                           LEAD(b) OVER (PARTITION BY ${key} ORDER BY b) as b
                    FROM gaps)
-SELECT ${key}, SUM(b-a) as score
+SELECT ${key}, SUM(CAST(b AS BIGINT)-CAST(a AS BIGINT)) as score
 FROM intervals
 GROUP BY ${key};
 ```

@@ -12,13 +12,7 @@ We want to know something about $k\oplus [a..b]$.
 
 ::: Proof
   $x\oplus y \leq x+y$ is easy to see as $\oplus$ is binary addition without carries.
-  Assume $x\oplus y < x-y$ for some $x$ and $y$, then
-  \[
-  x = x\oplus(y\oplus y)
-  = (x\oplus y) \oplus y <
-  (x-y)\oplus y\leq (x-y)+y = x
-  \]
-  A contradiction. Therefore $x-y \leq x\oplus y$.
+  Applying this gives $x=(x\oplus y)\oplus y\le (x\oplus y)+y$, hence $x-y \leq x\oplus y$.
 :::
 
 ::: Remark
@@ -28,13 +22,13 @@ We want to know something about $k\oplus [a..b]$.
   If $f:\mathbb{N}\to \mathbb{N}$ a surjection such that $x-n\leq f(x)\leq x+m$, then
 
   1. $[a+m..b-n] \subseteq f([a..b])$
-  2. $[0..b-n] \subseteq f([b])$
+  2. $[0..b-n] \subseteq f([0..b])$
 :::
 
 ::: Proof
   $f$ is a surjection implies all values in any integer interval gets taken. $f^{-1}(y)=\min(\{x|f(x)=y\})$
   \[
-  x-n\leq f(x)\leq x+m \implies y+m\leq f^{-1}(y)\leq y-n.
+  x-n\leq f(x)\leq x+m \implies y-m\leq f^{-1}(y)\leq y+n.
   \]
 
   1. If $y\in [a+m..b-n]$, $f^{-1}(y) \in [(a+m)-m.. (b-n)+n] = [a..b]$.

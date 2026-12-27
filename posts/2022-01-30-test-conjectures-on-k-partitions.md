@@ -17,7 +17,7 @@ A $k$-partition $\mathcal{X}$ and a $j$-partition $\mathcal{Y}$ are **noncrossin
 
 ::: Conjecture
 
-Let $f:2^V\to \R$ be a submodular function with $|V|\geq k$. Let $\mathcal{X}$ be a minimum $(k-1)$-partition. Then there exists a minimum $k$-partition $\mathcal{Y}$ such that $\mathcal{X}\lhd \mathcal{Y}$.
+Let $f:2^V\to \R$ be a submodular function with $|V|\geq k\geq 3$. Let $\mathcal{X}$ be a minimum $(k-1)$-partition. Then there exists a minimum $k$-partition $\mathcal{Y}$ such that $\mathcal{X}\lhd \mathcal{Y}$.
 
 :::
 
@@ -25,7 +25,7 @@ One way to prove the conjecture is to start with a minimum $k$-partition that do
 
 For two partitions $\mathcal{X}$ and $\mathcal{Y}$, define
 \[
-\mathcal{X}\sqcap \mathcal{Y} = \set{X\cap Y \mid X\in \mathcal{X},\, Y\in\mathcal{Y}}.
+\mathcal{X}\sqcap \mathcal{Y} = \set{X\cap Y \mid X\in \mathcal{X},\, Y\in\mathcal{Y},\, X\cap Y\ne\emptyset}.
 \]
 That is, the new partition is obtained by intersecting every part of $\mathcal{X}$ with every part of $\mathcal{Y}$.
 
@@ -35,7 +35,7 @@ Now consider the following stronger conjecture, which implies the previous one.
 
 ::: Conjecture
 
-Let $f:2^V\to \R$ be a submodular function with $|V|\geq k$. Let $\mathcal{X}$ be a minimum $(k-1)$-partition, and let $\mathcal{Y}$ be a minimum $k$-partition. Then there exists a minimum $k$-partition $\mathcal{Y}'$ such that $\mathcal{X}\lhd \mathcal{Y}'$ and $\mathcal{X}\sqcap \mathcal{Y} \leq \mathcal{Y}'$.
+Let $f:2^V\to \R$ be a submodular function with $|V|\geq k\geq 3$. Let $\mathcal{X}$ be a minimum $(k-1)$-partition, and let $\mathcal{Y}$ be a minimum $k$-partition. Then there exists a minimum $k$-partition $\mathcal{Y}'$ such that $\mathcal{X}\lhd \mathcal{Y}'$ and $\mathcal{X}\sqcap \mathcal{Y} \leq \mathcal{Y}'$.
 
 :::
 
@@ -49,14 +49,14 @@ Given $\mathcal{X} = \set{X_1,\ldots,X_{k-1}}$ and $\mathcal{Y} = \set{Y_1,\ldot
 \[
 Z_{i,j} = X_i\cap Y_j,
 \qquad
-\mathcal{Z} = \{Z_{i,j}\} = \mathcal{X}\sqcap \mathcal{Y}.
+\mathcal{Z} = \{Z_{i,j}\mid Z_{i,j}\ne\emptyset\} = \mathcal{X}\sqcap \mathcal{Y}.
 \]
 
-We want to show that some minimum $k$-partition $\mathcal{Y}'$ satisfies $\mathcal{Z}\leq \mathcal{Y}'$.
+We want to show that some minimum $k$-partition $\mathcal{Y}'$ satisfies both $\mathcal{X}\lhd\mathcal{Y}'$ and $\mathcal{Z}\leq \mathcal{Y}'$.
 
 Observe that it does not matter whether $Z_{i,j}$ contains $100$ vertices or $1$ vertex -- only whether it is empty. Hence, we can consider a matrix $M$ where
 \[
-M_{i,j} = \max(1, |Z_{i,j}|).
+M_{i,j} = \min(1, |Z_{i,j}|).
 \]
 Such a matrix is called a **configuration** of $\mathcal{Z}$, and it encodes the information we care about. $\mathcal{X}$ and $\mathcal{Y}$ is called a realization of $M$. The goal is to prove the conjecture for each configuration. That is, all realizations of the configuration.
 
@@ -74,25 +74,17 @@ The Sage function requires the permutation group $P$ defining the desired equiva
 
 One might think we can take $S_{k-1}\times S_k$ to obtain $P$, where $S_k$ is the symmetric group on $k$ letters. Unfortunately, this is not correct: it describes the action on rows and columns, but we need the induced action on the *entries* of the matrix.
 
-The correct way is to use wreath products. We want $(S_{k-1} \wr S_k)\cap (S_k \wr S_{k-1})$. However, we must ensure that the element labeling is consistent. The following is Sage code where the elements are labeled $1$ to $k(k-1)$. We ensure the same labeling via the permutation `pi`.
+Generate the action on entries by adjacent row and column swaps.
 
-    a = SymmetricGroup(k-1)
-    b = SymmetricGroup(k)
-    
-    matrix = [[k*x+y+1 for y in range(k-1)] for x in range(k)]
-    pi = list(itertools.chain.from_iterable(map(list, zip(*matrix))))
-    
-    # we have to use SAGE to access GAP
-    GG = gap.WreathProduct(gap(a),gap(b))
-    HH = gap.WreathProduct(gap(b),gap(a))
-    
-    G = PermutationGroup(gap_group = GG.AsPermGroup())
-    Hbad = PermutationGroup(gap_group = HH.AsPermGroup())
-    # make sure the elements are labelled correctly.
-    H = PermutationGroup([perm_replace(pi,g) for g in Hbad.gens()])
-    
-    # The correct permutation group
-    P = H.intersection(G)
+```python
+r, c = k-1, k
+def cell(i, j):
+    return i*c+j+1
+gens = [[(cell(i,j), cell(i+1,j)) for j in range(c)] for i in range(r-1)]
+gens += [[(cell(i,j), cell(i,j+1)) for i in range(r)] for j in range(c-1)]
+P = PermutationGroup(gens)
+vectors = IntegerVectorsModPermutationGroup(P, max_part=1)
+```
 
 At this point, we obtain all matrices, some of which correspond to configurations. In particular, for $k=3,4,5,6$, the numbers of configurations are $13, 87, 1053, 28576$.
 
@@ -102,7 +94,7 @@ We can further observe that for some configurations, we already have $\mathcal{X
 
 # Test if there exists a noncrossing $\mathcal{Y}'$ for a configuration $M$
 
-Fix a configuration $M$. We now construct a linear program to decide whether there always exists a minimum $k$-partition $\mathcal{Y}'$ that is noncrossing with the minimum $(k-1)$-partition $\mathcal{X}$. For a given $M$, one can recover (a minimal) $\mathcal{X}$ and $\mathcal{Y}$ that realize $M$. It is easy to see that if our argument works for these particular $\mathcal{X}$ and $\mathcal{Y}$, it works for all $\mathcal{X}$ and $\mathcal{Y}$ realizing $M$.
+Fix a configuration $M$. We now construct a linear program to decide whether there always exists a minimum $k$-partition $\mathcal{Y}'$ that is noncrossing with the minimum $(k-1)$-partition $\mathcal{X}$. For a given $M$, one can recover (a minimal) $\mathcal{X}$ and $\mathcal{Y}$ that realize $M$. Contract each nonempty cell to one element and evaluate a set by the union of its cells. This preserves submodularity and the optimality of $\mathcal{X}$ and $\mathcal{Y}$. Every partition of the contracted set lifts to a coarsening of $\mathcal{Z}$.
 
 Let $V$ be the vertex set, with $|V|$ equal to the number of $1$'s in $M$. Let $P_k(V)$ be the set of $k$-partitions of $V$. For each $U\subseteq V$, create a variable $x_U$ representing the value $f(U)$, and also create a variable $z$.
 
@@ -113,13 +105,14 @@ Consider the following linear program:
 \begin{aligned}
 & \max        & & z \\
 & \text{s.t.} & & x_{S\cup \{a\}} + x_{S\cup \{b\}} \geq x_{S\cup \{a,b\}} + x_{S}
-&& \forall S\subseteq V,\ a,b\in V\setminus S\\
+&& \forall S\subseteq V,\ a,b\in V\setminus S,\ a\ne b\\
 &             & & x_\mathcal{X} \leq x_{\mathcal{X}'} && \forall \mathcal{X}'\in P_{k-1}(V)\\
 &             & & x_\mathcal{Y} \leq x_{\mathcal{Y}'} && \forall \mathcal{Y}'\in P_{k}(V)\\
 &             & & x_\mathcal{Y} = 1 \\
 &             & & z \leq x_{\mathcal{Y}'} && \forall \mathcal{Y}'\in P_{k}(V)\ \text{with}\ \mathcal{X} \lhd \mathcal{Y}'.
 \end{aligned}
 \]
+All variables are unrestricted in sign.
 
 The first set of constraints are the submodular inequalities, which enforce that $x_S=f(S)$ for some submodular function $f$. The next constraints enforce that $\mathcal{X}$ is a minimum $(k-1)$-partition and $\mathcal{Y}$ is a minimum $k$-partition. We normalize the optimal $k$-partition value to be $1$. Finally, among all $k$-partitions that are noncrossing with $\mathcal{X}$, the variable $z$ is a lower bound on their objective values.
 
@@ -160,7 +153,7 @@ Thus, $|\mathfrak{F}|=(2^a-2)+(2^b-2)+1=2^a+2^b-3$.
 
 Next, we show that $\mathfrak{F}$ is $(a,b)$-complete. Consider any $(X_1,X_2)\notin \mathfrak{F}$ and its intersection with $(Y_1,Y_2)$. Let $Z_{i,j}=X_i\cap Y_j$.
 
-Let $|Z_{1,1}|=x$ and $|Z_{2,1}|=y$. Then $|Z_{1,2}|=a-x$ and $|Z_{2,2}|=b-y$. Consider the case where all $Z_{i,j}$ are non-empty. Then
+Consider the case where all $Z_{i,j}$ are non-empty. Then
 \begin{align*}
 \sum_{i=1}^2 \sum_{j=1}^2 \bigl(f(X_i)+f(Y_j)\bigr)
   &= 2\bigl(f(X_1)+f(X_2)+f(Y_1)+f(Y_2)\bigr)\\
@@ -170,7 +163,7 @@ Let $|Z_{1,1}|=x$ and $|Z_{2,1}|=y$. Then $|Z_{1,2}|=a-x$ and $|Z_{2,2}|=b-y$. C
 \end{align*}
 which implies $f(X_1)+f(X_2)\ge f(Y_1)+f(Y_2)$.
 
-Otherwise, if some $Z_{i,j}$ is empty, then necessarily $(X_1,X_2)=(Y_1,Y_2)\in \mathfrak{F}$.
+Otherwise, if some $Z_{i,j}$ is empty, then $X_i\subseteq Y_{3-j}$. A proper inclusion puts the partition in $\mathfrak{F}$ by construction, and equality gives $\mathcal{Y}$ up to order. Either contradicts our choice of the partition.
 :::
 
 Currently, I do not know much about $\lambda(s)$ in general, so let us look at a special case. Define

@@ -9,16 +9,16 @@ Our divide and conquer algorithm basically partition the numbers by throwing the
 
 This gives us a recurrence relation, and the crucial part of the recurrence involves the following function.
 
-Let $p_i$ be the $i$th smallest prime number, and $p_0$ defined as $1$. If we know that $f_0(x) = x$ and $f_k(x) = \sum_{i=0}^k f_i(x/p_i)$, then we can show that 
+Let $p_i$ be the $i$th smallest prime number, and $p_0$ defined as $1$. If we know that $f_0(x) = x$ and $f_k(x) = \sum_{i=0}^k f_i(x/p_i)$, and for $x>0$ assume $\lim_{x\downarrow 0} f_k(x)=0$ for each $k$, then we can show that 
 \[
-f_k(x) = x \prod_{i=1}^{k} \left(1+\frac{1}{p_j-1}\right)
+f_k(x) = x \prod_{i=1}^{k} \left(1+\frac{1}{p_i-1}\right)
 \]
 by induction.
 
 First, we would need a small lemma.
 
 ::: Lemma
-  Let $a_1,\ldots,a_k$ be real numbers such that none of them is $0$ or $1$, then
+  Let $p_1,\ldots,p_k$ be real numbers other than $0$ and $1$, then
   \[
   1+\sum_{j=1}^k \frac{1}{p_j} \prod_{i=1}^j \left(1+\frac{1}{p_i -1}\right) = \prod_{j=1}^k \left(1+\frac{1}{p_j-1}\right)
   \]
@@ -29,7 +29,7 @@ First, we would need a small lemma.
 
   \[\begin{aligned}
   1+\sum_{j=1}^k \frac{1}{p_j} \prod_{i=1}^j \left(1+\frac{1}{p_i -1}\right) &= \prod_{j=1}^{k-1}\left(1+\frac{1}{p_j-1}\right) + \frac{1}{p_k}\prod_{j=1}^{k}\left(1+\frac{1}{p_j-1}\right)\\
-  &= \left(1+\frac{1}{p_k} \left(1 + \frac{1}{p_{k-1}}\right) \right)\prod_{j=1}^{k-1}\left(1+\frac{1}{p_j-1}\right)\\
+  &= \left(1+\frac{1}{p_k} \left(1 + \frac{1}{p_k-1}\right) \right)\prod_{j=1}^{k-1}\left(1+\frac{1}{p_j-1}\right)\\
   &= \left(1+\frac{1}{p_k -1}\right)\prod_{j=1}^{k-1}\left(1+\frac{1}{p_j-1}\right)\\
   \end{aligned}\]
 :::
@@ -42,7 +42,7 @@ First, we would need a small lemma.
 ::: Proof
   \[\begin{aligned}
   	f_k(x)            &= \sum_{i=0}^k f_i(x/p_i)\\
-  	f_k(x)-f_k(x/p_i) &= \sum_{i=0}^{k-1} f_i(x/p_i)\\
+  	f_k(x)-f_k(x/p_k) &= \sum_{i=0}^{k-1} f_i(x/p_i)\\
   	                  &= x \sum_{i=0}^{k-1} \frac{1}{p_i} \prod_{j=1}^i \left(1+\frac{1}{p_j-1}\right)\\
   	                  &= x \left(1 + \sum_{i=1}^{k-1} \frac{1}{p_i} \prod_{j=1}^i \left(1+\frac{1}{p_j-1}\right)\right)\\
   	                  &= x \prod_{i=1}^{k-1} \left(1+\frac{1}{p_i-1}\right)\\
@@ -51,8 +51,9 @@ First, we would need a small lemma.
   We can substitute $f_k(x) = x \prod_{i=1}^{k} \left(1+\frac{1}{p_i-1}\right)$, and see the result matches.
 
   \[\begin{aligned}
-  	x\left(1-\frac{1}{p_i}\right) \prod_{i=1}^{k} \left(1+\frac{1}{p_i-1}\right) = x \prod_{i=1}^{k-1} \left(1+\frac{1}{p_i-1}\right)
+  	x\left(1-\frac{1}{p_k}\right) \prod_{i=1}^{k} \left(1+\frac{1}{p_i-1}\right) = x \prod_{i=1}^{k-1} \left(1+\frac{1}{p_i-1}\right)
   \end{aligned}\]
+  By induction the difference $h$ from the proposed solution satisfies $h(x)=h(x/p_k)$, hence $h(x)=\lim_{r\to\infty}h(x/p_k^r)=0$.
 :::
 It's also useful to bound $f_k(x)$.
 

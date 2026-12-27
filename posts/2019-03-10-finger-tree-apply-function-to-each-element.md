@@ -11,10 +11,13 @@ The functions satisfies the following property.
 
 $f_1(x_1)+\ldots+f_n(x_n) = f_1(y_1)+\ldots+f_n(y_n)$ if $\sum_{i=1}^n x_i = \sum_{i=1}^n y_i$.
 
-The sequence $f$ is given implicitly, where it has two methods:
+The sequence $f$ is given implicitly, with the following operations on every represented segment:
 
  - `evaluate(X)`: It returns $f_1(x_1) + \ldots +f_n(x_n)$ for any sequence $x_1,\ldots,x_n$ such that $\sum_{i=1}^n x_i = X$. 
- - `split(j)`: returns a representation for $f_1,\ldots,f_j$ and $f_{j+1},\ldots,f_n$.
+ - `split(j)`: returns a representation for $f_1,\ldots,f_j$ and $f_{j+1},\ldots,f_n$. Each returned update must itself satisfy the aggregate property on its segment.
+ - `compose(g,f)`: for two updates on the same segment, represents $(g_i\circ f_i)_i$, applying $f$ first.
+
+Assume bounded-size representations and constant-time evaluation, splitting and composition.
 
 We are interested in implementing `FunctionUpdate(a,f)`, the output would be a representation of the sequence $f_1(a_1),\ldots,f_n(a_n)$.
 

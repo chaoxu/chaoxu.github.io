@@ -11,7 +11,7 @@ A continued fraction is implemented as a list of `Integral`. Infinite continued 
 
 It is possible to create formal continued fractions that doesn't correspond to any real number. No one know what will the arithmetic outcomes be.
  
-A continued fraction is canonical if the sign of all the numbers are the same. One can create non-canonical continued fractions that does converge to a real number. For example, `ContinuedFraction [1,1,-2]` is actually `ContinuedFraction [3]`. Conversion to canonical version is easy, add it by `ContinuedFraction [0]`. 
+Here I use a same-sign convention. For comparison, in a regular simple continued fraction the first coefficient is an integer and the later ones are positive integers. For a unique finite expansion of length greater than one, require the last coefficient to exceed $1$. One can create non-canonical continued fractions that does converge to a real number. For example, `ContinuedFraction [1,1,-2]` is actually `ContinuedFraction [3]`. Conversion to canonical version is easy, add it by `ContinuedFraction [0]`. 
 
 Order operations does not work with non-canonical representations. 
 

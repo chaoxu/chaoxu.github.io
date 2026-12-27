@@ -13,7 +13,7 @@ When $k=1$, if $M$ minimizes the sum of the function $\sum_{v\in B} f(\deg_M(v))
 
 When $k=3$, the problem is NP-hard, since it would imply we have to maximized $g_M(3)$, and this is already NP-hard because exact cover by $3$-sets. That is, given a collection of sets of size $3$ each. Decide if there exists a subcollection that forms a partition of the universe. 
 
-The only unresolved case is $k=2$. Interestingly, we can show it is also polynomial time solvable. First, one can see that maximizing $(g_M(2),g_M(3),\ldots,g_M(n))$ is equivalent to minimize $\sum_{v, \deg_M(v)\geq 2} f(\deg_M(v))$ for some strictly convex increasing function $v$, and $M$ range through all semi-matchings so each vertex in $B$ has degree exactly $2$ (Assuming it exists). 
+The only unresolved case is $k=2$. Here is a polynomial algorithm for the first coordinate when $k=2$. The primary objective is to maximize the number of papers with degree at least two over all semi-matchings, with $\deg_M(a)=1$ for every $a\in A$. A convex sum over only those papers may favor moving a fourth review to a paper with no reviews, decreasing $g_M(4)$. 
 
 Apollonio and Sebő shown the following problem is polynomial time solvable [@ApollonioS09].
 
@@ -26,16 +26,13 @@ It's not hard to generalize it a bit further by requiring $M$ to respect some up
 
 Now, we are going to reduce the problem. The reduction is similar to the [one for $2$-or-$0$ matching](https://cstheory.stackexchange.com/questions/33857/is-two-or-zero-matching-in-a-bipartite-graph-np-complete/33859). 
 
-For each vertex $v\in B$, split into two vertices $v_1$ and $v_2$. Define $B_i=\set{v_1|v\in B}$.
+For each vertex $v\in B$, split into two vertices $v_1$ and $v_2$. Define $B_i=\set{v_i\mid v\in B}$ for $i=1,2$.
 The new input graph consists of vertices $B_1\cup B_2 \cup A$.
-$v_1$ and $v_2$ connects to the same vertices as $v$. We add an edge between $v_1$ and $v_2$, with very large cost $C$. Say $C=mn^2+1$.
+$v_1$ and $v_2$ connects to the same vertices as $v$. We add an edge between $v_1$ and $v_2$.
 $v_1$ has both an upper and lower bound of $1$. $v_2$ has a lower bound of $1$. For each vertex in $A$, add an upper and lower bound of $1$.
-We have a strict convex function $f_{v_2}(x)=x^2$ on each vertex $v_2$. 
+Set all edge costs and vertex functions to $0$ for the primary objective.
 
-Let $r=|A|$, $p=|B|$. We solve [@prob] repeatedly for each $k$ from $r$ to $r+p$. 
-
-Say there exists an optimal solution to the original problem with exactly $t$ vertices in $B$ with degree smaller than $2$. Find the optimal solution to the new problem with $k=r+t$. Let it be $M'$.
-We obtain $M$ from $M'$ by identify pairs of vertices $v_1$ and $v_2$. $M$ would be the solution to the original problem.
+Let $r=|A|$ and $p=|B|$. Find the smallest $t\in\{0,\ldots,p\}$ for which a feasible solution of size $r+t$ exists. Report infeasibility if there is none. Delete its $t$ internal edges and identify the two copies of each paper. Every paper without an internal edge gets at least two reviews, so $g_M(2)\ge p-t$. Conversely, given a semi-matching, use an internal edge at each paper with fewer than two reviews and send its possible single review to the second copy. At each other paper send one review to the first copy and the rest to the second. This proves that $p-t$ is the maximum possible $g_M(2)$. The reduction alone gives no guarantee on later coordinates.
 
 # Extensions
 
@@ -44,4 +41,4 @@ We can add degree upper and lower bounds to all vertices, and only look at subgr
 This is possible but more tricky, as we have to do some reduction from capacitated $b$-matching to $b$-matching. 
 
 There is a little more generalization. Assume for each paper, we have a lower bound of reviews $d_v$. That is, it has to be reviewed by at least $d_v$ person to be useful. So translating to the graph case, we can impose the constraint that $\deg_M(v)=0$ or $\deg_M(v)\geq d_v$. 
-One can see maximizing $(g_M(2),g_M(3),\ldots,g_M(n))$ is equivalent to maximizing $(g_M(1),g_M(2),\ldots,g_M(n))$ where $d_v=2$ for all vertices. Again, one can modify the reduction to handle the case when $d_v$ is either $1$ or $2$.
+If we allow reviewers to remain unmatched, discard all singleton assignments. With degrees zero or at least two we have $g_M(1)=g_M(2)$. To recover a semi-matching, assign each unused reviewer to any eligible paper, assuming one exists for every reviewer. This cannot decrease any coordinate. The split reduction above addresses only the first threshold.

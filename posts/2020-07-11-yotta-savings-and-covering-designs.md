@@ -14,11 +14,11 @@ To actually find the optimum, you can write a huge optimization problem. Assume 
 
 There are many ways to win, but we only need to concentrate on the following, the rest are not helpful with meeting the bottom line. Let $u=(X,y), v=(A,b)$.
 
-- If $b=y$ and $|X\cap Y|=0$, then $f(u,v)=0.1$.
-- If $b=y$ and $|X\cap Y|=1$, then $f(u,v)=0.2$.
-- If $b=y$ and $|X\cap Y|=2$, then $f(u,v)=0.8$.
-- If $b=y$ and $|X\cap Y|=3$, then $f(u,v)=10$.
-- If $b\neq y$ and $|X\cap Y|=3$, then $f(u,v)=0.4$.
+- If $b=y$ and $|X\cap A|=0$, then $f(u,v)=0.1$.
+- If $b=y$ and $|X\cap A|=1$, then $f(u,v)=0.2$.
+- If $b=y$ and $|X\cap A|=2$, then $f(u,v)=0.8$.
+- If $b=y$ and $|X\cap A|=3$, then $f(u,v)=10$.
+- If $b\neq y$ and $|X\cap A|=3$, then $f(u,v)=0.4$.
 
 It is easy to see just by looking at $y$, if you have 25 tickets, you can win at least \$0.1 weekly by picking each possible $y$. This gives you already a 0.83\% APR by simply saving \$625.
 
@@ -30,30 +30,21 @@ How about $X$? Let $a_0=.1, a_1=.2, a_2=.8$. If we can find a small family of $6
 
 :::
 
-So we are looking for a $(70,6,k)$ design of small size. [Dan Gordon](https://dmgordon.org/) has curated a good [collection of covering designs](https://dmgordon.org/covering-designs/). The smallest known covering designs for each $k$ are $12, 172, 3258$. The last one is too large to be useful, but gives an indication on the size we are looking at. In fact, we can ask for stronger property. 
+So we are looking for a $(70,6,t)$ design of small size. [Dan Gordon](https://dmgordon.org/) has curated a good [collection of covering designs](https://dmgordon.org/covering-designs/). The smallest known covering designs for $t=1,2,3$, respectively, are $12, 172, 3258$. The last one is too large to be useful, but gives an indication on the size we are looking at. In fact, we can ask for stronger property. 
 
 ::: Definition
 
-  A $n$-block $(v,k,t)$-design is called *nice*, if for each $t'\leq t$ subset, it is covered by at least $\left\lfloor n{v\choose k}/{v\choose t'} \right\rfloor$ blocks.
+  A $n$-block $(v,k,t)$-design is called *nice*, if for each $t'\leq t$ subset, it is covered by at least $\left\lfloor n{k\choose t'}/{v\choose t'} \right\rfloor$ blocks.
 
 :::
 
 [The $(70,6,2)$-covering design by Jan de Heer and Steve Muir](https://web.archive.org/web/20260129205329/https://ljcr.dmgordon.org/show_cover.php?v=70&k=6&t=2) is a nice design.
 
-At $12\times 25=300$ tickets, we can guarantee a win of $.2+11\times .1=1.3$ by creating 25 copies of the $(70,6,1)$-covering design. This is 0.9\% APR if you put in \$7500.
+Give each possible $y$ one copy of the design. In the copy with $y=b$, put $r=|X\cap A|$. Assume each ticket pays at least $0.1+0.1r+0.5\binom{r}{2}$ dollars. This follows from the listed prizes for $r\le 3$ and requires at least \$3.50, \$5.60 and \$8.20 for $r=4,5,6$, respectively.
 
-Similarly, at $172\times 25=4300$ tickets, one can guarantee at least a win of $.8$ by creating 25 copies of the $(70,6,2)$-covering design. Due to it is also a nice design, each element appears at least 14 times. So we are looking at $.8+13\times .2 + 158\times .1=19.2$, which is a 0.93\% APR for an investment of \$107,500.
+With 300 tickets, each of the six drawn numbers occurs at least once in the matching copy. I get at least $12(0.1)+6(0.1)=1.80$ dollars a week, or 1.248% a year on \$7,500. With 4,300 tickets, each number occurs at least $\lceil 69/5\rceil=14$ times since it must meet 69 others. Each of the 15 drawn pairs occurs at least once. I get at least $172(0.1)+84(0.1)+15(0.5)=33.10$ dollars a week, or about 1.60% a year on \$107,500. Adding 0.2% gives about 1.45% and 1.80%, respectively.
 
-This is only a lower bound to the optimization problem, so maybe even more APR can be obtained through better design. Together with the 0.2\% interest you earn a guaranteed 1.13\% APR for having a lot of money. 
-
-We can do more if certain design exists. If we can find a $(70,6,3)$-covering design of $25 \times n$ blocks that can be partitioned into 25 nice $(70,6,2)$-covering designs, then we can do more. In theory, a nice $(70,6,2)$-covering design has a lower bound of 164 blocks. So taking $n=164$, we are looking at:
-
- 1. 1 ticket of .8 winning,
- 2. 1 ticket of .4 winning,
- 3. 13 tickets of .2 winning,
- 4. 150 tickets of .1 winning.
-
-So you get 0.96\% APR for \$102,500 in savings. 
-My guess is there is a potential of finding a spot of 1\% APR by solving the optimization problem exactly. 
+We can do more if certain design exists. If we can find a $(70,6,3)$-covering design of $25 \times n$ blocks that can be partitioned into 25 nice $(70,6,2)$-covering designs, then we can do more. In theory, a nice $(70,6,2)$-covering design has a lower bound of 164 blocks. If $n=164$ is attainable, the matching copy alone gives at least $164(0.1)+84(0.1)+15(0.5)=32.30$ dollars a week, about 1.64% a year on \$102,500 before base interest.
+Under these payout assumptions even 300 tickets suffice for 1% APR from prizes alone. 
 
 Input the entire design into the Yotta system every week is *a crazy amount* of work, and clearly not worth the time. It is better to be not paranoid and let the algorithm give you random numbers. Or hope one day Yotta allows one to import a list of numbers.

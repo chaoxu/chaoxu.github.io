@@ -19,7 +19,7 @@ Yes, but the formula is not so pretty.
 \]
 
 This article shows how we can prove this result, and easily infer a more general theorem.
-First, we see there is a group isomorphism from the naturals to it's prime factors $f:\mathbb{N} \to \mathbb{N}^\infty$, $f(p_1^{e_1} \ldots p_n^{e^n}) = (e_1,\ldots,e_n,0,0,\ldots)$, where $p_n$ is the $n$th prime.
+First, prime exponents give a monoid isomorphism $f:(\mathbb{Z}_{>0},\cdot)\to(\bigoplus_{i\ge 1}\mathbb{Z}_{\ge 0},+)$, $f(p_1^{e_1} \ldots p_n^{e_n}) = (e_1,\ldots,e_n,0,0,\ldots)$, where $p_n$ is the $n$th prime.
 
 It's easy to show
 \[\begin{aligned}

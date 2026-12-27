@@ -11,25 +11,13 @@ We define a variation of the subset sum problem. The _balanced subset sum proble
   Each subset sum problem on $n$ elements can be reduced to a balanced subset sum problem in $n$ elements in $O(n)$ time. 
 :::
 ::: Proof
-  Consider the input to the subset sum problem $S$ and $t$. Greedily find a subset of elements $S'$, such that adding any other element will exceed $t$. Let $\|S'\|_1=t'$. Now, we negate all the elements in $S'$, and ask for balanced subset sum with input set $-S' \cup (S\setminus S')$ and target number $t-t'$.
+  Consider the input to the subset sum problem $S$ and $t$. Return yes for $t=0$ and no for $t>\sum_{x\in S}x$. Greedily find a subset of elements $S'$, such that adding any other element will exceed $t$. Let $\|S'\|_1=t'$. If the greedy sum equals $t$, return yes. Now, we negate all the elements in $S'$, and ask for balanced subset sum with input set $-S' \cup (S\setminus S')$ and target number $t-t'$.
 :::
-We partition $S$ into $A = [-M..0]\cap S$ and $B=S\setminus A$. We also define $A_i = \set{a_1,\ldots,a_i}$ and $B_i=\set{b_1,\ldots,b_i}$.
+Discard zeroes. Write the negative and positive entries as $A=(a_1,\ldots,a_{n_a})$ and $B=(b_1,\ldots,b_{n_b})$. Use prefixes $A_i,B_j$ and distinguish equal entries by index. Start with the empty sequence. If its current sum is at most $t$, append a positive entry. Otherwise append a negative entry. Within each list the indices used must increase. We may stop at any time.
 
-A set is balanced by the following recursive definition.
-Let $S$ be a set.
+For $0\le t\le M$, given a subset summing to $t$, take the first remaining selected entry of the required sign and stop on reaching $t$. Below $t$ some positive entry must remain and above $t$ some negative entry must remain. Every prefix sum lies in $[t-M,t+M]$.
 
-  - $S=\emptyset$ is balanced.
-  - $\|S\|_1> t$, then $S\cup \set{a}$ is balanced, where $a\in A$.
-  - $\|S\|_1\leq t$, then $S\cup \set{b}$ is balanced, where $b\in B$.
-
-Consider a set $T$, such that $(i,j,k)\in T$ if and only if $k$ is a subset sum of $A_i\cup B_j$. 
-Certainly, we are interested if $(|A|,|B|,t)$ is in $T$.
-However, the state space is already $O(n^2M)$, which is no better than the standard dynamic programming algorithm. 
-
-There is a nice dominance relation. If $(i,j,k)\in T$, then for $(i',j')\geq (i,j)$, we have $(i',j',k)\in T$.
-We can ask for each $k$, what are all the minimal $(i,j)$ pairs where $(i,j,k)\in T$. Such value will be $g(j,k)$.
-Formally, $g(j,k) = \min \set{i | (i,j,k)\in T}$, one can see that $g(j,k) \geq g(j+1,k)$. 
-Also, we know the solution corresponding to $g(j,k)$ must contain $a_{g(j,k)}$ as an element.
+Let $g(j,k)$ be the least $i$ such that a balanced sequence from $A_i,B_j$ sums to $k$, or $\infty$ if none exists. Then $g(j+1,k)\le g(j,k)$. For $0<i=g(j,k)<\infty$ a witness must use $a_i$.
 
 One can get a recurrence relation for $g$ as below.
 
@@ -41,15 +29,34 @@ i & \text{if }k-a_i > t \text{ and } i>g(j,k-a_i)
 \end{cases}
 \]
 
-Fix a $k$ and $j$, let $i$ to be as small as possible, such that there is $A_i'\subset A_i$ and $B_j'\subset B_j$ such that $A_i'\cup B_j'$ is balanced and sums to $k$. Note that $a_i\in A_i'$.
-
-We obtained $A_i'\cup B_j'$ by inserting an element in $B$ or $A$ to another balanced set. If the inserted element is in $B$, but not $b_j$, then we know $i=g(j-1,k)$. If it is $b_j$, then $i=g(j-1,k-b_j)$.
-If the last inserted is $a_i$, then $g(j,k)=i$. Note we observe in this case, $g(j,k-a_i)<i$.
+Set $g(0,0)=0$ and all other row-zero or out-of-range entries to $\infty$. For $j>0$, omit $b_j$, append it as the last entry, or end with a negative $a_i$. In the last case the preceding sequence uses negative indices strictly below $i$. Conversely each finite candidate in the recurrence gives such a sequence.
 A direct dynamic programming implementation seems to imply a $O(n^2M)$ time algorithm, since there does not seem to be a quick way to obtain $i$. 
 
 On the other hand, if we think bottom up instead of top down, we can obtain a better result. Below is the algorithm.
 
-![The algorithm](/files/balanced_subsetsum.png)
+```text
+BalancedSearch(v,t):
+    if t == 0: return true
+    a, b = negative and positive subsequences of v (1-based)
+    n_a, n_b = len(a), len(b)
+    if b is empty: return false
+    M = max(abs(x) for x in v)           # assume 0 < t <= M
+    inf = n_a + 1
+    D[0..n_b, t-M..t+M] = inf
+    D[0,0] = 0
+    for j = 0..n_b:
+        for k = t+M down to t-M:
+            if D[j,k] == inf: continue
+            if j < n_b:
+                D[j+1,k] = min(D[j+1,k], D[j,k])
+                if k <= t:
+                    h = k + b[j+1]
+                    D[j+1,h] = min(D[j+1,h], D[j,k])
+            if j > 0 and k > t:
+                for i = D[j,k]+1 .. min(n_a,D[j-1,k]):
+                    D[j,k+a[i]] = min(D[j,k+a[i]], i)
+    return D[n_b,t] < inf
+```
 
 The value $D[j,k]$ eventually equals $g(j,k)$. Note we can argue the running time is $O(nM)$, since for each fixed $k$, the final for loop can ran at most $n$ times. 
 It is frustrating that the DP algorithm cannot be inferred directly from the recurrence relation. 

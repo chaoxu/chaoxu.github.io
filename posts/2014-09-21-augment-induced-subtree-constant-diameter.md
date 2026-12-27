@@ -25,24 +25,24 @@ This bound is in fact best possible by considering a complete binary tree and th
   If $G=(V,E)$ is a graph with diameter $2$, then for any cut $\delta(U)$, we have $|\delta(U)|\geq \min(|U|,|V\setminus U|)$.
 :::
 ::: Proof
-  wlog, let $|U|\leq |V\setminus U|$. If all vertex in $U$ has an neighbor in $V\setminus U$, then $|\delta(U)|\geq |U|$ and we are done. Otherwise, there is an vertex $u\in U$ has no neighbor in $V\setminus U$, then for any $v\not\in U$, there is an $u'\in U$, and there is a path $uu'v$. This implies there are at least $|V|$ edges in $\delta(U)$. 
+  wlog, let $|U|\leq |V\setminus U|$. If all vertex in $U$ has an neighbor in $V\setminus U$, then $|\delta(U)|\geq |U|$ and we are done. Otherwise, there is an vertex $u\in U$ has no neighbor in $V\setminus U$, then for any $v\not\in U$, there is an $u'\in U$, and there is a path $uu'v$. This implies there are at least $|V\setminus U|$ edges in $\delta(U)$. 
 :::
 Is this the best possible for general $G_T^k$ too? Not at all. To show this, we introduce an algorithmic problem.
 
 ::: Problem
-  Preprocess a rooted tree $T$ where the elements in the tree $T$ has weights from a semigroup $(S,+)$, such that we can answer the following query in $k$ semigroup operations. 
+  Preprocess a rooted tree $T$ where the elements in the tree $T$ has weights from a semigroup $(S,+)$, such that we can answer the following query as a concatenation of at most $k$ stored path products. 
 
   **Query Input**: $x$ and $y$ where $x$ is an ancestor of $y$.
 
   **Query Output**: The sum of weights of the unique simple path between $x$ and $y$.
 :::
-Alon and Schieber showed this problem can be solved by precompute $O(n\lambda(k,n))$ path sums [@Alon87optimalpreprocessing]. Where $\lambda(k,n)$ is related to the inverse Ackermann function, and $\lambda(4,n)=O(n\log^*n)$. 
+Alon and Schieber showed this problem can be solved by precompute $O(n\lambda(k,n))$ path sums [@Alon87optimalpreprocessing]. Where $\lambda(k,n)$ is related to the inverse Ackermann function, and $\lambda(4,n)=O(\log^*n)$. 
 
 ::: Theorem
-  If $T$ has $n$ vertices, then $G_T^k$ have $O(n \lambda(k,n))$ edges.
+  If $T$ has $n$ vertices, then $G_T^{2k}$ has $O(n \lambda(k,n))$ edges.
 :::
 ::: Proof
-  A simple reduction from our tree problem by input our rooted tree $T$ into Alon and Schieber's algorithm. For each path sum they preprocess, we create an edge in our $G$. The diameter of all $G_v$ is at most $2k$, since for any 2 vertices $x$ and $y$, we find it's lowest common ancestor $w$ in $T$, then there is a path of length $k$ from $x$ to $w$ and another of length at most $k$ from $w$ to $y$. 
+  A simple reduction from our tree problem by input our rooted tree $T$ into Alon and Schieber's algorithm. Represent each tree edge by its child. For a stored nonempty ancestor-to-descendant block from $a$ through $b$ below the root, add the edge from the parent of $a$ to $b$. Include singleton blocks. Query from the child of the LCA on each nonempty branch through its endpoint. The diameter of all $G_v$ is at most $2k$, since for any 2 vertices $x$ and $y$, we find it's lowest common ancestor $w$ in $T$, then there is a path of length $k$ from $x$ to $w$ and another of length at most $k$ from $w$ to $y$. 
 :::
 Their paper argued an lower bound of preprocess $\Omega(n\lambda_k(n))$ path sums for a single rooted path. In our model, we can add $O(n)$ edges is sufficient. An edge from the leaf to every other vertex, making the diameter only $2$. This is because we have a lot more freedom in our diameter problem. 
 
@@ -51,16 +51,16 @@ In their problem, their path sum is actually divide the path into $k$ subpaths, 
 One might to think the reason we can do it in $O(n)$ edges comes directly from in the undirected model we can traverse back from the leaf and allow overlaps. Maybe the following problem might give us an lower bound. 
 
 ::: Problem
-  Preprocess a rooted tree $T$ where the elements in the tree $T$ has weights from a semigroup $(S,+)$, such that we can answer the following query in $k$ semigroup operations. 
+  Preprocess a rooted tree $T$ where the elements in the tree $T$ has weights from a semigroup $(S,+)$, such that we can answer the following query using at most $k$ stored products. 
 
   **Query Input**: $x$ and $y$ where $x$ is an ancestor of $y$ and $y$ is a leaf.
 
   **Query Output**: The sum of weights of any walk lies strictly in between $xy$ and that start at $x$ and ends at $y$.
 :::
 
-Unfortunately, this does not give us an lower bound. Following the proof in Alon's and Schieber's paper, we can show any algorithm would need to precompute at least $O(n\lambda_k(n))$ paths in order to output the solution using $k$ semigroup operations on this particular tree: $T$ is a rooted tree consist of one single path of length $n$, and for each vertex, we add one single dangling leaf. 
+Unfortunately, this does not give us an lower bound. Following the proof in Alon's and Schieber's paper (using set union on distinct backbone labels, with empty labels on the dangling leaves), we can show any algorithm would need to precompute $\Omega(n\lambda(k,n))$ stored products in the worst case for answers using at most $k$ stored products on this particular tree: $T$ is a rooted tree consist of one single path of length $n$, and for each vertex, we add one single dangling leaf. 
 
-Again, for this graph, we can add at most $n$ edges and force diameter to be at most $2$. Take the lowest leaf and add edge to all other vertices. Here would be an formulation that could result an lower bound.
+Again, for this graph, we can use $O(n)$ edges and force diameter to be at most $2$. Take the lowest leaf and add edge to all other vertices. Here would be an formulation that could result an lower bound.
 
 ::: Problem
   Preprocess a rooted tree $T$ where the elements in the tree $T$ has weights from a semigroup $(S,+)$, such that we can answer the following query in $k$ semigroup operations. 
@@ -78,5 +78,5 @@ Finally, here is a conjecture. Instead of using tree, we use Laminar family to s
 
 If diameter is $3$, then we can show there is a $\Omega(n\log \log n)$ lower bound by consider the Laminar family such that a set of size $n$ gets partitioned into $\sqrt{n}$ children each with $\sqrt{n}$ vertices, and it is applied recursively.
 
-The idea is at any level, say has $n$ elements and $\sqrt{n}$ subsets. A vertex is called interior if it does not connect to any vertex outside the subset, and exterior otherwise. A subset is shy if it contains a interior vertex. We show there is at least $1/5 n$ edges in between the subsets. If there are at least $1/2n$ exterior vertices, then we are done. Otherwise, there are at least $1/2n$ interior vertices. At least $\sqrt{n}/2$ of those subsets are shy. Consider any two distinct shy subset and pick a interior vertex from each. In order to have a distance 3 path between two interior vertices, the path has to contain two exterior vertex, one in each shy subset. But this shows if we contract all the shy subsets to one vertex, we get a clique. This means there has to be at least $(\sqrt{n}/2-1)^2>1/5n$ edges in between the subsets (for large enough $n$). 
+The idea is at any level, say has $n$ elements and $\sqrt{n}$ subsets. A vertex is called interior if it does not connect to any vertex outside the subset, and exterior otherwise. A subset is shy if it contains a interior vertex. Write $r=\sqrt{n}$ and suppose $s$ children are shy. Each pair of shy children requires a crossing edge, since a path of length at most three joining their interior vertices must cross directly between those children. Each of the other $r-s$ children has $r$ exterior vertices. Their incident crossing edges are distinct from the shy-pair edges and each accounts for at most two such vertices. Hence there are at least $\binom{s}{2}+r(r-s)/2\ge 3n/8-\sqrt{n}/2>n/5$ crossing edges for large $n$. 
 

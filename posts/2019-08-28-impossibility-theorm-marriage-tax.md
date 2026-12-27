@@ -3,13 +3,13 @@ title: Impossibility theorem of marriage tax
 tags: Tax
 ---
 
-It is well known that there could be [marriage penalty or marriage bonus](https://en.wikipedia.org/wiki/Marriage_penalty). For example, in 2019, if two people each make more than $306,175, then they have to pay more tax after getting married. In the worst case, they have to pay $8,165 more. Not that bad. However, if one person make all the money, and the other has no income, then together they will always pay a smaller amount of tax. 
+It is well known that there could be [marriage penalty or marriage bonus](https://en.wikipedia.org/wiki/Marriage_penalty). For example, in 2019, if two people each make more than $306,175, then they have to pay more tax after getting married. In the worst case, they have to pay $8,165 more. Not that bad. However, if one person make all the money, and the other has no income, then in this comparison of regular federal rate schedules on fixed taxable incomes they pay no more jointly, and sometimes pay less. 
 
 I always thought this is because the tax code is designed to advocate sole breadwinner in a family, and the other person is stay at home husband/wife. Recently, I realized it is just mathematically impossible to have anything other than a linear tax and preserve some other nice properties.
 
 Indeed, this was shown by Lovell [@Lovell82].
 
-Let $\R_+$ be the positive reals.
+Write $\R_+=[0,\infty)$.
 Consider functions $S:\R_+ \to \R_+$ and $J:\R_+ \to\R_+$. The first is for tax paid for a single person and tax paid for a married couple file jointly. The input for married file jointly is a single number, which is the combination of the taxable income of the couple. This is called horizontal equity in marriage.
 
 Marriage neutral is precisely when $S(x)+S(y) = J(x+y)$.
@@ -31,5 +31,5 @@ I personally think there should not be a marriage penalty at any income level to
 Anyway, consider the world where there can only be marriage bonus. That is we have the property $S(x)+S(y)\geq J(x+y)$.
 An *easy tax function* is a function that has reasonable tax property, and is a piecewise-linear convex that has at least $1$ breakpoint larger than $0$. This is strictly stronger than principle of progressiveness. This is satisfied by the current personal income tax function used by the IRS.
 
-Let $S$ be a easy tax function, then we can obtain an easy tax function $J$ that always gives a marriage bonus. Indeed, let $J = \inf_{a+b=x,a,b\geq 0} S(a)+S(b)$. $J$ is extreme in a way that any function greater than it at any point will cause marriage penalty. $J$ is the infimal convolution of $S$ and itself, which would also be piecewise-linear convex. 
-If $S$ is the personal income tax function for 2019, then $J$ matches the 2019 IRS married file jointly function up to \$612,350! For some reason I do not know, the IRS decide to cut this $J$ off at \$612,350, and then impose a higher rate just to penalize families with two very high income earners. 
+Let $S$ be a easy tax function, then we can obtain an easy tax function $J$ that never gives a marriage penalty. Indeed, let $J(x)=\inf_{a+b=x,\ a,b\ge 0}\bigl(S(a)+S(b)\bigr)=2S(x/2)$. $J$ is extreme in a way that any function greater than it at any point will cause marriage penalty. $J$ is the infimal convolution of $S$ and itself, which would also be piecewise-linear convex. 
+If $S$ is the personal income tax function for 2019, then $J$ matches the 2019 IRS married file jointly function up to \$612,350! Congress set the rate schedule. For 2019 the 37% joint bracket began above \$612,350. 

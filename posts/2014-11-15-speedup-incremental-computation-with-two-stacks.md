@@ -19,7 +19,7 @@ The rest of the article describe the idea of decomposable function, which lead t
 
 ::: Definition
 
-  A function $f:\cup_{i=1}^\infty X^i \to Y$ is called $(\triangleright,\bowtie,\triangleleft)$-decomposable, if for all $1 \leq k \leq n$,
+  A function $f:\bigcup_{i=0}^\infty X^i \to Y$ is called $(\triangleright,\bowtie,\triangleleft)$-decomposable, if for all $0 \leq k \leq n$,
   \[
   f(x_1,\ldots,x_n)=(x_1 \triangleright \ldots \triangleright x_k \triangleright id_{\triangleright}) \bowtie (id_{\triangleleft} \triangleleft x_{k+1}\triangleleft \ldots \triangleleft x_n)
   \]
@@ -33,7 +33,7 @@ The rest of the article describe the idea of decomposable function, which lead t
 ::: Problem
   Let $f$ be a $(\triangleright,\bowtie,\triangleleft)$-decomposable function. Let $S$ be a finite sequence of elements, such that $S$ is in the domain of $f$. Dynamically output $f(S)$ after every deque operation on $S$, such that we call $\triangleright,\bowtie$ and $\triangleleft$ amortized constant number of times per operation. 
 :::
-We will use $\bigtriangleright_{i=1}^n x_i$ to mean $x_1 \triangleright \ldots \triangleright x_n \triangleright id_{\triangleright}$, and $\bigtriangleleft_{i=1}^n x_i$ to mean $id_{\triangleright} \triangleleft x_1 \triangleleft \ldots \triangleleft x_n$. 
+We will use $\bigtriangleright_{i=1}^n x_i$ to mean $x_1 \triangleright \ldots \triangleright x_n \triangleright id_{\triangleright}$, and $\bigtriangleleft_{i=1}^n x_i$ to mean $id_{\triangleleft} \triangleleft x_1 \triangleleft \ldots \triangleleft x_n$. 
 
 $f$ is called decomposable if there exist $(\triangleright,\bowtie,\triangleleft)$ such that it's decomposable.
 
@@ -54,7 +54,7 @@ Say $S=x_1,\ldots,x_n$. We store $\bigtriangleleft_{i=1}^k x_i$ for all $1\leq k
 
 But this requires us to store $O(n)$ values after the fold. We can decrease the extra space to store only $O(\sqrt{n})$ prefix sums.
 
-Let $S(k) = \bigtriangleleft_{i=1}^k x_i$. Originally we store $S(k)$ for all $1 \leq k\leq n$. We show how we store only when $k$ is a perfect square and around $\sqrt{n}$ other elements. If $k^2\leq n<(k+1)^2$, we make sure we store $S(i)$ for all $i$ between $k^2$ and $n$, and do not store any non perfect square $i$ smaller than $(k-1)^2$(this means we actively clean them up as $n$ grows large). Assume we are deleting, we can delete around $\sqrt{n}$ elements before we hit a perfect square, in that case we would need to recompute the sums from the previous perfect square. It's not hard to see some amortized analysis, the extra space can be made into $O(\sqrt{n})$.
+Let $S(k) = \bigtriangleleft_{i=1}^k x_i$. Originally we store $S(k)$ for all $1 \leq k\leq n$. We show how we store only when $k$ is a perfect square and around $\sqrt{n}$ other elements. If $k^2\leq n<(k+1)^2$, we make sure we store $S(i)$ for all $i$ between $k^2$ and $n$, and do not store any non perfect square $i$ smaller than $(k-1)^2$(this means we actively clean them up as $n$ grows large). Always keep square checkpoints and every prefix in the current block $[k^2,(k+1)^2)$ through the stack top. When popping into an uncached block, reconstruct it from its square checkpoint. On growth keep the preceding block as well and evict older nonsquare entries only when the next block has been fully traversed. It's not hard to see some amortized analysis, the extra space can be made into $O(\sqrt{n})$.
 
 Actually, there is a entire range of space/time trade-offs possible. $O(1/\epsilon)$ amortized time per operation and $O(n^{\epsilon})$ extra space [@swamy1983].
 
@@ -82,13 +82,13 @@ Our common dynamic programming formulation is to sequentially compute tables $D_
 
 Usually, we order the objects as $x_1,\ldots,x_n$, and $S_i=\{x_1,\ldots,x_i\}$. We compute table $D_{S_{i+1}}$ from $D_{S_i}$ in $O(C)$ time. This should be the operation for $\triangleright$ and $\triangleleft$. To get the particular entry $D_{S\cup T}[C]$, $O(C)$ time suffice if we are given table for $D_S$ and $D_T$. This would be the $\bowtie$ operation.  
 
-This implies if the sequence size is at most $n$, then for any sequence of $m$ operations, we can dynamically compute all $f$ in $O(mC)$ time using only $O(\sqrt{n}C)$ space. Notice once we convert the general algorithm to work in this special case, it is essentially the [solution by Lei Huang](http://codeforces.com/blog/entry/14366#comment-193779). In fact, this general data structure is inspired by his solution. 
+This implies if the sequence size is at most $n$ ($n\ge 1$), then for any sequence of $m$ operations, we can dynamically compute all $f$ in $O(mC)$ time using $O(\sqrt{n}(C+1))$ extra words for rows and $O(n+\sqrt{n}(C+1))$ words in total. Notice once we convert the general algorithm to work in this special case, it is essentially the [solution by Lei Huang](http://codeforces.com/blog/entry/14366#comment-193779). In fact, this general data structure is inspired by his solution. 
 
 ## Maximum subarray sum
 
 The common dynamic programming problem of finding the maximum sum in an array(or, here we consider as a sequence) with both negative and positive numbers. One can compute it in linear time with Kadane's algorithm. This is a decomposable function, too. 
 
-Let $\bigtriangleright_{i=j}^k x_i=(a,b,c,d)$, where $a$ is the maximum sum using the beginning, $b$ is the sum of all elements from the beginning, $c$ is the maximum using the current element and $d$ is the maximum seen so far. $\triangleleft$ is defined similarly. One can see that $(a,b,c,d')\bowtie (a',b',c',d') = \max(a+a',d,d')$. 
+Let $\bigtriangleright_{i=j}^k x_i=(a,b,c,d)$, where $a$ is the maximum sum using the beginning, $b$ is the sum of all elements from the beginning, $c$ is the maximum using the current element and $d$ is the maximum seen so far. Use $a$ for the best suffix of the left half and $a'$ for the best prefix of the right half, both adjacent to the split. One can see that $(a,b,c,d)\bowtie (a',b',c',d') = \max(a+a',d,d')$. 
 
 ## Dynamic sum of a sequence of elements
 

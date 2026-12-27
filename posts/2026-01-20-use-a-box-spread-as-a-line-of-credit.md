@@ -37,7 +37,7 @@ However, we can simulate it as a LOC. Just put unused borrowed cash in a bank.
 So consider I start with \$100, and what happens in different scenarios.
 
 1. I borrow \$100 and "return" it immediately. I gain \$10 of interest, and lose \$10 from execute the box spread. The \$100 I did not use was put in stock. I now have \$120 (with \$20 unrealized gain), and incurs a \$10 ordinary income and \$10 capital loss.
-1. I borrow \$100 and used them all. I lose \$10 from execute the box spread. The \$100 I did not use was put in stock. I now have \$120 (with \$20 unrealized gains), and a \$10 capital loss.
+1. I borrow \$100 and used them all. I lose \$10 from execute the box spread. The \$100 I did not use was put in stock. My stock is now worth \$120, including \$20 of unrealized gains. I owe \$110 on the box, including the \$10 financing cost. If my \$100 paycheck arrives now, I have \$110 net after repayment.
 2. I \$100 in the bank in the beginning, I get \$110 in the end, with tax-wise \$10 ordinary income.
 
 Now this means if I do believe there is something with higher performance than EFFR, I should always borrow for my cash needs.

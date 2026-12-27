@@ -14,13 +14,19 @@ Torsten Gross and Nils Blüthgen posted [a $O(k^2)$ time solution on arXiv](http
 
 We show a $O(k\log k)$ time algorithm, which is optimal if we want to output the numbers in order.
 
-We list the sums one by one by maintaining a priority queue of sums. We start with the empty set. Assume that we added the sum induced by $I\subset [n]$ (that is, $\sum_{i\in I} x_i$) into the output, let $j=1+\max I$. Now we can consider two possibilities by extending the current solution: the sum induced by $I\cup \set{j}$ or the sum induced by $I\cup \set{k}$ where $k>j$. We will add both possibilities to the queue so that one can inspect them later. We can avoid storing the sets, only the values are required.
+We list the sums one by one by maintaining a priority queue of sums. Output the empty sum first and queue $\{1\}$ if it exists. For each nonempty $I$ popped, put $j=1+\max I$. If $j\le n$, queue $I\cup\{j\}$ and $(I\setminus\{\max I\})\cup\{j\}$. Store the sum and largest index.
 
 Here is a python implementation. 
 
 ```python
+import heapq
+
 def first_k_subset_sums(x,k):
     n = len(x)
+    if k <= 0:
+        return []
+    if n == 0:
+        return [0]
     h = []
     output = [0] # need to account for the empty set
     heapq.heappush(h,(x[0],0))
@@ -35,7 +41,7 @@ def first_k_subset_sums(x,k):
 
 If we want to output the sets themselves, not just the values, does the running time change? If a set $I$ is in the output, then all subsets of $I$ must also be in the output. Hence the largest set we can ever output has size $O(\log k)$. Therefore the total output length is at most $O(k\log k)$.
 
-This is also a lower bound. Consider when $x_i=2^i$, then we will output all subsets of $\set{x_1,\ldots,x_{\log k}}$, and we know that $\sum_{i=1}^{\log k} i{\log k\choose i} = \Omega(\log k)$.
+This is also a lower bound. For $x_i=2^i$ put $r=\lfloor\log_2 k\rfloor$ and assume $k\le 2^n$. The first $2^r$ sums use every subset of the first $r$ items. Their total size is $\sum_{i=1}^r i\binom{r}{i}=r2^{r-1}=\Omega(k\log k)$.
 
 If we don't have to list the smallest $k$ subset sum values in order, then $O(k)$ is possible, see [this mathoverflow answer](https://mathoverflow.net/a/222341/6886) by [David Eppstein](https://www.ics.uci.edu/~eppstein/).
 

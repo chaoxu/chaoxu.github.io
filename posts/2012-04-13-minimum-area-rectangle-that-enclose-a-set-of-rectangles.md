@@ -6,11 +6,13 @@ tags: computational complexity, NP
 I was asked the following question by a friend who seeks an algorithm to the problem. I'm sure it is well studied but I can't find any relevant information:
 
 ::: Problem
-  Given a set of axis-aligned rectangles, one want to arrange them on the plane by translations, such that the smallest rectangle covering them is minimized. What is the minimum area of such a covering rectangle?
+  Translate the given axis-aligned rectangles, without rotations, so their interiors are disjoint. Minimize the area of an enclosing axis-aligned rectangle.
 :::
 
-The problem have this NP-Hard feel to it. Indeed I am able to reduce it to set partition.
+The problem have this NP-Hard feel to it. Indeed, we reduce PARTITION to this problem.
 
-Consider the set of blocks are of the size $1\times a_1,\ldots,1\times a_n$, $1\times (\frac{1}{2}\sum_{i=1}^n a_i)$. It is easy to show there is a set partition of $\{a_1,\ldots,a_n\}$ iff the minimum area of the covering rectangle is $3(\frac{1}{2}\sum_{i=1}^n a_i)$. (As long as the sum is larger than 3.)
+Scale the positive integers $a_i$ by $8$ first, so $H=\frac{1}{2}\sum_i a_i$ is integral and $H>3$. Take height-one blocks of widths $a_1,\ldots,a_n,H$ and a block of height $3$ and width $1$. Their total area is $3(H+1)$. A partition gives two rows of width $H$, the extra block gives a third row and the barrier sits beside them.
+
+Conversely, area $3(H+1)$ forces an exact tiling. The width is at least $H$, so the height is at most $3+3/H<4$ and at least $3$. A vertical line missing all vertical edges cuts a stack of integer heights, so the height is $3$. Hence the width is $H+1$. The barrier spans the height and the width-$H$ block forces it to one side. Every vertical section of the remaining strip away from edges has three unit intervals. The width-$H$ block fills one row and the other two rows give a partition.
 
 I particularly liked this reduction so I posted it here. 

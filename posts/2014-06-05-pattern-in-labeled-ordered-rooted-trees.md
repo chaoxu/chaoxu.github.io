@@ -4,7 +4,7 @@ tags: algorithm
 ---
 
 ::: Problem
-  Let $T$ be a rooted ordered labeled tree. Find all the vertices where all it's subtrees are equal.
+  Let $T$ be a rooted ordered labeled tree. Find all the vertices with at least two children whose rooted subtrees are all equal (vertices with fewer than two children can be output separately if desired).
 :::
 Let $T(v)$ to denote the subtree rooted at $v$. The two trees are equal if they have the same shape and the same label. 
 
@@ -12,20 +12,16 @@ Let $T(v)$ to denote the subtree rooted at $v$. The two trees are equal if they 
 
 This problem is interesting because one solution can demonstrate the technique of linearize the ordered tree to a string, and apply string algorithms.
 
-First, we replace every edge in the tree with two directed edges $uv$ and $vu$, where $u$ is closer to the root than $v$. We label $uv$ with $($ and $vu$ with $)$. This will be the new tree we work with.
-
-Let $s(T)$ be a string defined by concatenating the labels on the path by traverse the tree with an euler tour by following the edges in a DFS like manner starting from the root of $T$.
-
-Note $s(T)$ would be a balanced set of parenthesis when $l$ maps vertices to the empty string. Indeed, there is a bijection between unlabeled ordered trees and balanced parenthesis. It's not hard to see this generalizes to the labeled setting.
+Use one token $\ell(v)$ for each label, disjoint from the parentheses. For the ordered children $u_1,\ldots,u_d$ of $v$ put $C(v)=B(u_1)\cdots B(u_d)$ and $B(v)=\texttt{(}\ell(v)C(v)\texttt{)}$. Encode $T$ by $s(T)=B(\mathrm{root})$. Matching parentheses recover each child and its label.
 
 ::: Theorem
   If $s(T)=s(T')$, then $T=T'$.
 :::
-A run in a string is a maximal string of the form $a^nb$, where $b$ is a prefix of $a$ and $n\geq 2$. The runs theorem states there are at most $O(n)$ runs, and all of them can be found in $O(n)$ time[@Crochemore_computinglongest]. Let $a^nb$ be a run in a string, then we call the $a^n$ part the complete repetitions.
+A run in a string of length $N$ is a maximal interval of least period $p$ and length at least $2p$, meaning neither one-symbol extension has period $p$. Write its word as $a^q b$, where $a$ is the primitive block of length $p$, $q\ge 2$ and $b$ is a possibly empty proper prefix of $a$. The runs theorem states there are at most $O(N)$ runs, and all of them can be found in $O(N)$ time (assuming constant-size integer label tokens)[@Crochemore_computinglongest].
 
-Define the vertices with at least $2$ child and all it's subtrees are equal as good vertices. It's easy to $s(T(v))$ for some good vertex $v$ is going to be a complete repetition! 
+A vertex $v$ with $d\ge 2$ children is good exactly when $C(v)=B(u_1)^d$, which forms a maximal run in $s(T)$.
 
-Now if we found a run, it's easy to check if it actually correspond to a good vertex in $O(1)$ time once we did a $O(n)$ time preprocessing.
+Store each nonempty child range's endpoints, its first block length and its child count, indexed by the start. For each run check exact range equality, period equal to the first block length and total length equal to $d$ times that length.
 
 This allows us to solve the problem in $O(n)$ time.
 

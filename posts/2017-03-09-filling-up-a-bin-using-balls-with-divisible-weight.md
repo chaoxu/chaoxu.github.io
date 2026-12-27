@@ -12,9 +12,9 @@ This post shows how to solve the special case for [this problem](http://cs.stack
   \text{subject to:} & \sum_{i=1}^n w_i x_i = c\\
   & 0\leq x_i \leq b_i \text{ for all } 1\leq i \leq n.
   \end{aligned}\]
-  where each $w_i$ is a power of $2$ for all $1\leq i\leq n$. Assume $w_i\leq w_{i+1}$.
+  where each $w_i$ is a power of $2$ for all $1\leq i\leq n$. Assume $w_i\leq w_{i+1}$. Assume $a_i,b_i$ are integers with $0\le a_i\le b_i$.
 :::
-In fact, we do not require the $w_i$s are powers of $2$. We can establish polynomial time as long as $w_{i+1}/w_i$ is bounded by a polynomial in terms of the input size for all $i$. However, for simplicity of exposition, assume $w_i$s are powers of $2$. We do not know the case when $w_{i+1}/w_i$ is unbounded.
+In fact, we do not require the $w_i$s are powers of $2$. We can establish polynomial time as long as each ratio $w_{i+1}/w_i$ is an integer bounded by a polynomial in terms of the input size for all $i$. For successive distinct weight magnitudes of ratio $r$, keep $b$ unit groups if $b<r$; otherwise keep $r-1+((b-r+1)\bmod r)$ unit groups and carry the remaining copies in groups of $r$ to the next magnitude (continuing separately for each type, using radix $2$ beyond the last magnitude). However, for simplicity of exposition, assume $w_i$s are powers of $2$. We do not know the case when $w_{i+1}/w_i$ is unbounded.
 
 Consider a more natural problem without the absolute values.
 
@@ -26,7 +26,7 @@ Consider a more natural problem without the absolute values.
   & x_i \in \{0,1\} \text{ for all } 1\leq i \leq n\\
   \end{aligned}\]
 
-  where $w_i|w_{i+1}$ for all $1\leq i\leq n$. $w_i$ can be negative.
+  where $w_1,\ldots,w_n$ are nonzero integral weights with $w_i\mid w_{i+1}$ for $1\le i<n$. $w_i$ can be negative.
 :::
 
 We show [@prob:1] reduces to [@prob:2] with polynomial blow up, and [@prob:2] can be solved in polynomial time.
@@ -79,7 +79,7 @@ This is an integer program as a bounded exact knapsack problem.
 & 0 \leq x_i \leq b_i \text{ for all } 1\leq i \leq n\\
 \end{aligned}\]
 
-Finally, apply the standard technique that rewrites a bounded knapsack problem to $0$-$1$-knapsack problem (see Section 7.1.1 of [@9783540402862]). The blow up in problem size is at most a factor of $O(\log \max_i b_i)$. We can get the integer program in [@prob:2], and also the weights are all powers of $2$. The reduction runs in polynomial time with respect to input size.
+Finally, for a bound $b$ put $q=\lfloor\log_2(b+1)\rfloor$. Take groups $1,2,\ldots,2^{q-1}$ in powers of two and add one group for each set bit of $b-(2^q-1)$. Each group of size $d$ gives one binary item of weight $dw_i$ and cost $d$. Sort by absolute weight. The blow up in problem size is at most a factor of $O(\log \max_i b_i)$. We can get the integer program in [@prob:2], and also the weights are all powers of $2$. The reduction runs in polynomial time with respect to input size.
 
 # Solving [@prob:2]
 
@@ -93,10 +93,10 @@ Let $D[m,k]$ to be the optimal value to the following problem
 & x_j \in \{0,1\} \text{ for all } 1\leq j \leq m\\
 \end{aligned}\]
 
-The claim is that $D[m,k]$ can be expressed by the following recurrence relation.
+Use nonnegative remainders. Take $|w_0|=1$, $D[0,0]=0$ and all other row-zero entries infinite. The claim is that $D[m,k]$ can be expressed by the following recurrence relation.
 
 \[
-D[m,k] = \min_{x_m\in \{0,1\}} D\left[m-1,\frac{|w_m|k- w_m x_m+(t\bmod |w_m| - t\bmod |w_{m-1}|)}{|w_{m-1}|}\right]
+D[m,k] = \min_{x_m\in \{0,1\}}\left(c_m x_m+D\left[m-1,\frac{|w_m|k- w_m x_m+(t\bmod |w_m| - t\bmod |w_{m-1}|)}{|w_{m-1}|}\right]\right)
 \]
 
-Note that $|k|$ is at most $m$. Therefore the table has at most $O(n^2)$ entries. To obtain the solution to the original equation, we find the minimum overall $D[n, k]$. Clearly, this runs in polynomial time.
+Note that $|k|$ is at most $m$. Therefore the table has at most $O(n^2)$ entries. To obtain the solution to the original equation, read $D[n,\lfloor t/|w_n|\rfloor]$, with out-of-range or impossible entries equal to $+\infty$. Clearly, this runs in polynomial time.

@@ -31,21 +31,21 @@ Let $f:M^*\to M$, such that
 
 - $f(ab) = f(a)f(b)$,
 - $f(Atom(a)) = a$,
-- $f(Power(a,n)) = a^n$.
+- $f(Power(a,n)) = f(a)^n$.
 
 ::: Problem
   Given $a\in M$, we want to find $a'\in M^*$, such that $f(a') = a$ and $w(a')$ is minimized.
 :::
 The input is $a_1\ldots a_n$.
 
-Let $D(i,j)$ represent the minimum weight representation for $a_i\ldots a_j$. Let $P(i,j)$ represent the set of all possible $Power(x,k)$, such that $f(Power(x,k)) = a_i\ldots a_j$ for some $k\neq 1$. 
+Let $D(i,j)$ represent the minimum weight representation for $a_i\ldots a_j$ (using the empty expression for empty input). For $L=j-i+1$, let $P(i,j)$ contain $Power(D(i,i+h-1),k)$ for each divisor $k\ge 2$ of $L$ with $h=L/k$ and $a_i\ldots a_{j-h}=a_{i+h}\ldots a_j$.
 
 \[\begin{aligned}
-D(i,i) &= a_i\\
-D(i,j) &= \min(P(i,j)\cup \{ D(i,k)+D(k+1,j)| i\leq k\leq j-1\})
+D(i,i) &= Atom(a_i)\\
+D(i,j) &= \min(P(i,j)\cup \{ D(i,k)\cdot D(k+1,j)\mid i\leq k\leq j-1\})
 \end{aligned}\]
 
-Here $\min$ return any of the expressions that achieves the minimum weight. This allows a $O(n^3)$ algorithm if one uses suffix tree for finding $P(i,j)$. One can naively try all possible $Power(x,k)$ instead, where $k|n$.
+Here $\min$ returns any of the expressions that achieves the minimum weight. This allows an $O(n^3)$ algorithm if one uses suffix tree / longest common prefix queries (or precomputes all suffix-pair LCPs by a quadratic DP) for finding $P(i,j)$. One can naively try all divisors $k\mid (j-i+1)$ instead.
 
 Here is an Haskell code for it. It is designed to show the algorithm instead of been efficient. This has real life usage to [compress regular expressions](/posts/2013-03-21-regular-expression-for-a-interval-of-non-negative-integers.html).
  

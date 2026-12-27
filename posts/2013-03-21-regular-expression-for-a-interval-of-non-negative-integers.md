@@ -3,7 +3,7 @@ title: Regular expression for a interval of non-negative integers
 tags: Haskell, regular expression
 ---
 
-Let $m,n \in \N$ and $m\leq n$. I wrote [a program in Haskell that generate a regular expression that matches all decimal representation of some number in between $a$ and $b$ inclusive](https://gist.github.com/chaoxu/5210853). The regular expression would have length $O(\log n \log \log n)$. I also included a simple version, which shows how the algorithm is done.
+Let $m,n \in \N$ and $m\leq n$. I wrote [a program in Haskell that generate a regular expression that matches all decimal representation of some number in between $m$ and $n$ inclusive](https://gist.github.com/chaoxu/5210853). The regular expression would have length $O(\log n \log \log n)$. I also included a simple version, which shows how the algorithm is done.
 
 The code was made for the decimal system, but of course it can be generalized to any base.  
 

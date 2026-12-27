@@ -27,8 +27,8 @@ D(v,k) = \min \begin{cases}
 \end{cases}
 \]
 
-Where $i$ taken over all the numbers that make sense. Other cases are similar and simpler. 
-Note that $D(v,k)$ for a particular $k$ can be computed $O(k \min\{W(u),W(w)\})$ time. So computing $D(v,k)$ for all $1\leq k\leq W(v)$ takes $O(W(u)W(w))$ time.
+Where $i$ taken over all the numbers that make sense. For a leaf $v$, set $D(v,w(v))=0$ and all other entries to $\infty$. Other cases are similar and simpler. 
+Note that $D(v,k)$ for a particular $k$ can be computed in $O(1+\min\{k,W(u),W(w)\})$ time. So computing $D(v,k)$ for all $0\leq k\leq W(v)$ takes $O((1+W(u))(1+W(w)))$ time.
 
 Hence the running time would obey $T(n) \leq \max_{a+b=n} T(a)+T(b)+O(ab)$. One can show $T(n)=O(n^2)$ is a solution by induction.
 

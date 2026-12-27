@@ -12,8 +12,7 @@ import           Control.Arrow (first)
 import           Data.Function (on)
 import           Data.List     (lookup, partition)
 import           Data.Maybe    (fromMaybe, Maybe (..))
-import           Data.Monoid   (All (..), Monoid, getAll, mappend, mconcat,
-                                mempty)
+import           Data.Monoid   (Any (..), Monoid, mappend, mconcat, mempty)
 data Automaton a b = Node {delta  :: a -> Automaton a b,
                            output :: b
                          }
@@ -27,7 +26,8 @@ equivalentClasses eq = foldl parts []
 
 buildAutomaton :: (Monoid b,Eq a) => [([a],b)] -> Automaton a b
 buildAutomaton xs = automaton
-  where automaton = build (const automaton) xs mempty
+  where (empty, nonempty) = partition (null . fst) xs
+        automaton = build (const automaton) nonempty (mconcat (map snd empty))
 
 build :: (Monoid b,Eq a)=> (a -> Automaton a b) -> [([a],b)] -> b -> Automaton a b
 build trans xs out = node
@@ -45,5 +45,6 @@ match' :: Eq a => [[a]] -> [a] -> [[[a]]]
 match' pat = match (buildAutomaton $ map (\x-> (x,[x])) pat)
 
 isInfixOf' :: Eq a => [a] -> [a] -> Bool
-isInfixOf' xs ys = getAll $ mconcat $ match (buildAutomaton [(xs, All True)]) ys
+isInfixOf' [] _ = True
+isInfixOf' xs ys = getAny $ mconcat $ match (buildAutomaton [(xs, Any True)]) ys
 ```

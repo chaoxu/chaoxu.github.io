@@ -17,7 +17,7 @@ The naive algorithm would have running time $O(n^2m)$. The complexity of the pro
 First, we define some equivalent classes on the strings in $W$.
 
 1. $x\equiv^i y$, if $x[1..i-1]=y[1..i-1]$. Namely, if the first $i-1$ elements of $x$ and $y$ match.
-2. $x\equiv_i y$ if $x[i+1..m]=y[i+1..m]$. Namely, if the last $m-i+1$ elements of $x$ and $y$ match.
+2. $x\equiv_i y$ if $x[i+1..m]=y[i+1..m]$. Namely, if the last $m-i$ elements of $x$ and $y$ match.
 
 The algorithm uses the following idea. For each $i$, decide if there are any strings $x$ and $y$ such that differs in precisely position $i$. 
 
@@ -46,7 +46,7 @@ As a corollary, consider $\mathcal{A}=\mathcal{P}_i$ and $\mathcal{B}=\mathcal{S
   Finding $\mathcal{P}_1,\ldots,\mathcal{P}_m$ and $\mathcal{S}_1,\ldots,\mathcal{S}_m$ can be done in $O(mn)$ time.
 :::
 ::: Proof
-  To find the equivalent classes, build two tries for the strings. Trie $T_\mathcal{P}$ for strings in $W$ and trie $T_\mathcal{S}$ for the reversal of strings in $W$. Building the tries takes $O(mn)$ time. Inspect the nodes at depth $i-1$ in $T_P$ and nodes at depth $m-i+1$ in $T_S$ to recover $\mathcal{P}_i$ and $\mathcal{S}_i$ in $O(n)$ time. 
+  To find the equivalent classes, build two tries for the strings. Trie $T_\mathcal{P}$ for strings in $W$ and trie $T_\mathcal{S}$ for the reversal of strings in $W$. Building the tries takes $O(mn)$ time. Inspect the nodes at depth $i-1$ in $T_P$ and nodes at depth $m-i$ in $T_S$ to recover $\mathcal{P}_i$ and $\mathcal{S}_i$ in $O(n)$ time. 
 :::
 ::: Theorem
   There is an $O(mn)$ time algorithm that solves [@prob].
@@ -57,7 +57,7 @@ As a corollary, consider $\mathcal{A}=\mathcal{P}_i$ and $\mathcal{B}=\mathcal{S
 # Remarks
 
 [Ruosong Wang](https://dblp.uni-trier.de/pers/hd/w/Wang:Ruosong) communicated another $O(mn)$ solution. It is much easier to describe. 
-Let $\diamond$ be a symbol not in the alphabet. Build a [generalized suffix tree](https://en.wikipedia.org/wiki/Generalized_suffix_tree) over the set of strings $S'=\set{x\diamond x| x\in W}$. Traverse the suffix tree, up to level $m$, and output `true` if a path that contains $\diamond$ was traversed, and can lead to more than $2$ leaves. Indeed, this means the substring $x\diamond y$ appears at least twice. Hence there are at least two strings of the form $yax$ and $ybx$ in $W$. 
+Let $\diamond$ be a symbol not in the alphabet. Build a [generalized suffix tree](https://en.wikipedia.org/wiki/Generalized_suffix_tree) over the set of strings $S'=\set{x\diamond x| x\in W}$. Return true if a path of string depth exactly $m$ contains $\diamond$ and leads to at least two leaves from distinct strings (using distinct terminators). Include implicit positions on compressed edges. Indeed, this means the substring $x\diamond y$ appears at least twice. Hence there are at least two strings of the form $yax$ and $ybx$ in $W$. 
 This definitely hits the optimal running time, but implementing a generalized suffix tree is fairly hard.  
 
 We do assume the alphabet size is constant. If the alphabet size is $\sigma$ and ordered, then there is an extra factor of $\log \sigma$ in building the tries. The final running time will be $O(mn\log \sigma)$. 
