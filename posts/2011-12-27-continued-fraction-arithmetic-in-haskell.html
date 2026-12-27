@@ -71,9 +71,11 @@ two infinite continued fractions.</p>
 <p>It is possible to create formal continued fractions that doesn’t
 correspond to any real number. No one know what will the arithmetic
 outcomes be.</p>
-<p>A continued fraction is canonical if the sign of all the numbers are
-the same. One can create non-canonical continued fractions that does
-converge to a real number. For example,
+<p>Here I use a same-sign convention. For comparison, in a regular
+simple continued fraction the first coefficient is an integer and the
+later ones are positive integers. For a unique finite expansion of
+length greater than one, require the last coefficient to exceed <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="katex-base"><span class="katex-strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>. One can create non-canonical continued
+fractions that does converge to a real number. For example,
 <code>ContinuedFraction [1,1,-2]</code> is actually
 <code>ContinuedFraction [3]</code>. Conversion to canonical version is
 easy, add it by <code>ContinuedFraction [0]</code>.</p>
