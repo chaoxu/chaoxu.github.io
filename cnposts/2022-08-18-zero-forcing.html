@@ -3,21 +3,24 @@
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="艺术画廊守护者">
+    <meta name="description" content="axpokl 3年前写下了点灯游戏Flip Game的O(n³)算法，感觉颇为神奇。文章的算法很巧妙，但是算法的正确性并不显然。想象整个算法抽象成为了两个矩阵A和B。 用了Light Chasing操作得到了B和b&#39;. 解方程找到By=b&#39;中的y. 然后对y进行light chasing操作获得Ax=b的解。…">
     <meta name="author" content="许超">
     <meta name="google-site-verification" content="YE2oeW4OwVOPdVVfdpYIakOuD0A2Qo80W_sUbMJDGok">
+    <link rel="canonical" href="https://chaoxu.prof/cnposts/2022-08-18-zero-forcing.html">
     <meta property="og:title" content="逼零集，点灯游戏和解线性方程组">
+    <meta property="og:description" content="axpokl 3年前写下了点灯游戏Flip Game的O(n³)算法，感觉颇为神奇。文章的算法很巧妙，但是算法的正确性并不显然。想象整个算法抽象成为了两个矩阵A和B。 用了Light Chasing操作得到了B和b&#39;. 解方程找到By=b&#39;中的y. 然后对y进行light chasing操作获得Ax=b的解。…">
     <meta property="og:type" content="article">
+    <meta property="og:url" content="https://chaoxu.prof/cnposts/2022-08-18-zero-forcing.html">
     <meta property="og:site_name" content="艺术画廊守护者">
     <meta property="article:tag" content="">
     <title>逼零集，点灯游戏和解线性方程组 — 许超</title>
 
     <link rel="stylesheet" href="/files/katex/katex.min.css">
     <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico">
-    <link rel="stylesheet" href="/css/theme.css?v=20261226">
-    <link rel="stylesheet" href="/css/essay.css?v=20261226">
-    <link rel="stylesheet" href="/css/site-blog.css?v=20261226-2">
-    <script src="/files/js/essay.js?v=20261226"></script>
+    <link rel="stylesheet" href="/css/theme.css?v=20261227">
+    <link rel="stylesheet" href="/css/essay.css?v=20261227">
+    <link rel="stylesheet" href="/css/site-blog.css?v=20261227">
+    <script src="/files/js/essay.js?v=20261227"></script>
     <link rel="alternate" type="application/rss+xml" title="RSS" href="https://chaoxu.prof/cnrss.xml">
   </head>
   <body class="pf-essay">
@@ -25,7 +28,7 @@
     <header class="pf-essay-topnav hide-on-print">
       <a class="pf-essay-brand" href="/">chaoxu.prof</a>
       <nav class="pf-essay-navlinks" aria-label="主导航">
-              <a lang="en" href="/#publications">Publications</a>
+              <a lang="en" href="/publications.html">Publications</a>
       <a lang="en" href="/blog.html">Writing</a>
       <a lang="en" href="/pages/open-problems.html">Open Problems</a>
       <a lang="en" href="/files/cv.pdf">CV</a>
